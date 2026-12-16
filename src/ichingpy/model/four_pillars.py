@@ -1,6 +1,7 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Self
 
+from ichingpy.calendar import get_sexagenary_year_month, to_beijing_time
 from ichingpy.enum.branch import EarthlyBranch
 from ichingpy.enum.stem import HeavenlyStem
 from ichingpy.model.sexagenary_cycle import SexagenaryCycle
@@ -26,9 +27,16 @@ class FourPillars:
     def from_datetime(cls, dt: datetime, month_adjust: int | None = None) -> Self:
         """Create a new instance of the FourPillars class from a datetime object.
 
+        The year pillar changes at the moment of 立春, the month pillar at the moment of each 节,
+        and the day pillar at 23:00.
+
         Args:
-            dt (datetime): The datetime object.
+            dt (datetime): The datetime object. Without a time zone, it is Beijing time (UTC+8).
+                With a time zone, it is converted to Beijing time.
+            month_adjust (int | None): Months to add to the month pillar. In February the year pillar
+                moves by the same number. The solar terms are exact, so this is normally not needed.
         """
+        dt = to_beijing_time(dt)
         year_pillar = cls.get_year_pillar(dt)
         month_pillar = cls.get_month_pillar(dt, year_pillar.stem)
         if month_adjust:
@@ -46,20 +54,8 @@ class FourPillars:
         Args:
             dt (datetime): The datetime object.
         """
-        year = dt.year
-        year_pillar_int = (year - 3) % 60
-        # It should also work for BC dates, but datetime does not support that
-        # if year > 0:
-        #     year_pillar_int = (year - 3) % 60
-        # elif year < 0:
-        #     year_pillar_int = 60 - (-year + 2) % 60
-        # else:
-        #     raise ValueError("Year cannot be 0.")
-
-        if dt < datetime(year, 2, 4):
-            year_pillar_int -= 1
-
-        return SexagenaryCycle.from_int(year_pillar_int)
+        year, _ = get_sexagenary_year_month(dt)
+        return SexagenaryCycle.from_int((year - 3) % 60)
 
     @staticmethod
     def get_month_pillar(dt: datetime, year_stem: HeavenlyStem) -> SexagenaryCycle:
@@ -89,39 +85,24 @@ class FourPillars:
 
     @staticmethod
     def get_month_pillar_int(dt: datetime) -> int:
-        month_starts = [
-            (12, 7),
-            (1, 6),
-            (2, 4),
-            (3, 6),
-            (4, 5),
-            (5, 6),
-            (6, 6),
-            (7, 7),
-            (8, 8),
-            (9, 8),
-            (10, 8),
-            (11, 7),
-        ]
-        for i, (month, day) in enumerate(month_starts):
-            if (  # Check if the date is in the current month and on or after the start day
-                dt.month == month and dt.day >= day
-            ) or (  # Check if the date is in the next month and before the start day of the next month
-                dt.month == month_starts[(i + 1) % 12][0] and dt.day < month_starts[(i + 1) % 12][1]
-            ):
-                return i + 1
-        raise NotImplementedError  # Should never reach here
-
-    @staticmethod
-    def get_day_pillar(dt: datetime) -> SexagenaryCycle:
-        """Get the day pillar from a datetime.
+        """Get the month branch from a datetime, from 1 (子) to 12 (亥).
 
         Args:
             dt (datetime): The datetime object.
         """
-        reference_date = datetime(2000, 2, 4, 0, 0, 0)  # this is not precise,
+        _, month_branch = get_sexagenary_year_month(dt)
+        return month_branch
+
+    @staticmethod
+    def get_day_pillar(dt: datetime) -> SexagenaryCycle:
+        """Get the day pillar from a datetime. The day begins at 23:00, the start of 子时.
+
+        Args:
+            dt (datetime): The datetime object.
+        """
+        reference_date = datetime(2000, 2, 4)
         reference_day = SexagenaryCycle(stem=HeavenlyStem.Ren, branch=EarthlyBranch.Chen)
-        return reference_day + (dt - reference_date).days
+        return reference_day + (to_beijing_time(dt) - reference_date + timedelta(hours=1)).days
 
     @staticmethod
     def get_hour_pillar(dt: datetime, day_stem: HeavenlyStem) -> SexagenaryCycle:
@@ -129,6 +110,7 @@ class FourPillars:
 
         Args:
             dt (datetime): The datetime object.
+            day_stem (HeavenlyStem): The stem of the day pillar. From 23:00 it is the stem of the next day.
         """
         # 甲己还生甲，乙庚丙作初
 
@@ -148,7 +130,7 @@ class FourPillars:
             case HeavenlyStem.Wu | HeavenlyStem.Gui:
                 first_stem = HeavenlyStem.Ren
 
-        hour_int = (dt.hour + 1) // 2 % 12 + 1
+        hour_int = (to_beijing_time(dt).hour + 1) // 2 % 12 + 1
         stem = HeavenlyStem(first_stem + hour_int - 1)
         branch = EarthlyBranch(hour_int)
         return SexagenaryCycle(stem, branch)
