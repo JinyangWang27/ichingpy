@@ -29,9 +29,12 @@ def test_year_and_month_at_the_ends_of_the_year():
     assert get_sexagenary_year_month(datetime(2026, 1, 1)) == (2025, 1)
     assert get_sexagenary_year_month(datetime(2026, 1, 31)) == (2025, 2)
     assert get_sexagenary_year_month(datetime(2026, 12, 31)) == (2026, 1)
-    assert get_sexagenary_year_month(datetime(9999, 12, 31)) == (9999, 1)
+    # 小寒 of 9999 is on 31 December 9998 at 15:31
+    assert get_sexagenary_year_month(datetime(9998, 12, 31, 15, 0)) == (9998, 1)
+    assert get_sexagenary_year_month(datetime(9998, 12, 31, 16, 0)) == (9998, 2)
 
 
-def test_before_the_first_supported_solar_term():
+@pytest.mark.parametrize("dt", [datetime(1, 1, 1), datetime(9999, 12, 31, 23, 30)])
+def test_outside_the_supported_solar_terms(dt: datetime):
     with pytest.raises(ValueError):
-        get_sexagenary_year_month(datetime(1, 1, 1))
+        get_sexagenary_year_month(dt)

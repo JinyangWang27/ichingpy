@@ -69,8 +69,9 @@ def get_sexagenary_year_month(dt: datetime) -> tuple[int, int]:
         tuple[int, int]: The solar year in which the sexagenary year began, and the month branch from 1 (子) to 12 (亥).
     """
     dt = to_beijing_time(dt)
-    # In the far future 小寒 moves into December, so start from the next year.
-    for year in range(min(dt.year + 1, datetime.max.year), dt.year - 2, -1):
+    # In the far future 小寒 moves into December, so in December start from the next year.
+    last_year = dt.year + 1 if dt.month == 12 else dt.year
+    for year in range(last_year, dt.year - 2, -1):
         for index in reversed(range(len(MONTH_START_TERMS))):
             if get_term_start(year, MONTH_START_TERMS[index]) <= dt:
                 return (year if index > 0 else year - 1), (index + 1) % 12 + 1
