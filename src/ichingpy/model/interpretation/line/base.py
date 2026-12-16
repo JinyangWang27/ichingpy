@@ -25,6 +25,6 @@ class LineInterpretationBase(InterpretationBase):
         return True if self.status in [LineStatus.CHANGING_YIN, LineStatus.CHANGING_YANG] else False
 
     @classmethod
-    def set_language(cls, language: str):
+    def set_language(cls, language: str) -> None:
         """Set the display language for the Line class."""
         cls.display_language = Language(language)

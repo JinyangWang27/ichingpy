@@ -101,8 +101,6 @@ def test_six_clashes(a: EarthlyBranch, b: EarthlyBranch):
         (EarthlyBranch.Chou, EarthlyBranch.Si, EarthlyBranch.You, FivePhase.METAL),
     ],
 )
-def test_three_harmony(
-    branch: EarthlyBranch, other1: EarthlyBranch, other2: EarthlyBranch, phase: FivePhase
-):
+def test_three_harmony(branch: EarthlyBranch, other1: EarthlyBranch, other2: EarthlyBranch, phase: FivePhase):
     result = branch.three_harmony
     assert result == (other1, other2, phase)

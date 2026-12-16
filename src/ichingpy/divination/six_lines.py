@@ -102,17 +102,17 @@ class SixLinesDivinationEngine(DivinationEngineBase):
         self._assign_branches(inner_interp, outer_interp)
         return SixLineHexagramInterp(inner=inner_interp, outer=outer_interp)
 
-    def _assign_stems(self, inner_interp: SixLineTrigramInterp, outer_interp: SixLineTrigramInterp):
+    def _assign_stems(self, inner_interp: SixLineTrigramInterp, outer_interp: SixLineTrigramInterp) -> None:
         """Assign stems to the both inner and outer trigrams of the hexagram."""
         self._assign_stems_for_trigram(inner_interp, inner=True)
         self._assign_stems_for_trigram(outer_interp, inner=False)
 
-    def _assign_branches(self, inner_interp: SixLineTrigramInterp, outer_interp: SixLineTrigramInterp):
+    def _assign_branches(self, inner_interp: SixLineTrigramInterp, outer_interp: SixLineTrigramInterp) -> None:
         """Assign branches to the both inner and outer trigrams of the hexagram."""
         self._assign_branches_for_trigram(inner_interp, inner=True)
         self._assign_branches_for_trigram(outer_interp, inner=False)
 
-    def _assign_stems_for_trigram(self, trigram: SixLineTrigramInterp, inner: bool):
+    def _assign_stems_for_trigram(self, trigram: SixLineTrigramInterp, inner: bool) -> None:
         """Assign stems to the trigram based on the trigram's value."""
         # 乾内甲外壬，艮丙坎戊震庚；
         # 坤内乙外癸，兑丁离己巽辛
@@ -136,7 +136,7 @@ class SixLinesDivinationEngine(DivinationEngineBase):
             case _:  # pragma: no cover
                 raise ValueError(f"Invalid trigram {trigram.value}")
 
-    def _assign_branches_for_trigram(self, trigram: SixLineTrigramInterp, inner: bool):
+    def _assign_branches_for_trigram(self, trigram: SixLineTrigramInterp, inner: bool) -> None:
         """Assign branches to the trigram based on the trigram's value."""
         v1, v2, v3 = trigram.value
         trigram_values = (v1 % 2, v2 % 2, v3 % 2)

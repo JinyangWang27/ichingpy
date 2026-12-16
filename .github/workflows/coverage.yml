@@ -30,6 +30,38 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
 
+  checks:
+    name: Lint, types and docs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the locked dependencies
+        run: |
+          pip install uv
+          uv sync --locked --extra dev
+
+      - name: Lint
+        run: uv run --no-sync ruff check
+
+      - name: Check formatting
+        if: ${{ !cancelled() }}
+        run: uv run --no-sync ruff format --check
+
+      - name: Check types
+        if: ${{ !cancelled() }}
+        run: uv run --no-sync mypy
+
+      - name: Build the docs
+        if: ${{ !cancelled() }}
+        run: uv run --no-sync mkdocs build --strict
+
   packaging:
     name: Verify built distributions ship package data
     runs-on: ubuntu-latest
@@ -55,7 +87,7 @@ jobs:
           import tarfile
           import zipfile
 
-          expected = ["iching_zh.json"]
+          expected = ["data/iching_zh.json", "py.typed"]
 
           wheel = glob.glob("dist/*.whl")[0]
           wheel_names = zipfile.ZipFile(wheel).namelist()
@@ -65,15 +97,15 @@ jobs:
           missing = [
               f"{name} missing from {kind}"
               for kind, names, prefix in (
-                  ("wheel", wheel_names, "ichingpy/data/"),
-                  ("sdist", sdist_names, "src/ichingpy/data/"),
+                  ("wheel", wheel_names, "ichingpy/"),
+                  ("sdist", sdist_names, "src/ichingpy/"),
               )
               for name in expected
               if not any(n.endswith(prefix + name) for n in names)
           ]
           if missing:
               sys.exit("\n".join(missing))
-          print("wheel and sdist both ship ichingpy/data/*.json")
+          print("wheel and sdist both ship the data and py.typed")
           PY
 
       - name: Smoke test the installed wheel

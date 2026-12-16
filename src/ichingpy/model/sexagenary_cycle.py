@@ -92,9 +92,7 @@ class SexagenaryCycle:
         """
         if isinstance(other, int):
             return SexagenaryCycle(self.stem + other, self.branch + other)
-        return SexagenaryCycle(
-            self.stem + int(other.stem), self.branch + int(other.branch)
-        )
+        return SexagenaryCycle(self.stem + int(other.stem), self.branch + int(other.branch))
 
     def __radd__(self, other: Self | int) -> "SexagenaryCycle":
         return self.__add__(other)
@@ -126,9 +124,7 @@ class SexagenaryCycle:
         """
         if isinstance(other, int):
             return SexagenaryCycle(self.stem - other, self.branch - other)
-        return SexagenaryCycle(
-            self.stem - int(other.stem), self.branch - int(other.branch)
-        )
+        return SexagenaryCycle(self.stem - int(other.stem), self.branch - int(other.branch))
 
     def __rsub__(self, other: Self | int) -> "SexagenaryCycle":
         return self.__sub__(other)

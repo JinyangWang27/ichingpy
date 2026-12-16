@@ -77,7 +77,7 @@ def test_sexagenary_cycle_value_is_its_position():
 
 def test_sexagenary_cycle_equality_and_hash():
     jia_zi = SexagenaryCycle(HeavenlyStem.Jia, EarthlyBranch.Zi)
-    assert jia_zi != None
+    assert jia_zi != None  # noqa: E711
     assert jia_zi != 1
     assert {jia_zi, jia_zi + 60, jia_zi + 1} == {jia_zi, jia_zi + 1}
 

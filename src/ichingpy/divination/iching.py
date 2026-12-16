@@ -9,8 +9,7 @@ from ichingpy.model.interpretation.hexagram.iching_hexagram import IChingHexagra
 
 
 class IChingDivinationEngine(DivinationEngineBase):
-
-    def __init__(self):
+    def __init__(self) -> None:
         self._load_interpretation_data()
 
     def _load_interpretation_data(self) -> None:

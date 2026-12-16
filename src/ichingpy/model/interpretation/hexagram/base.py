@@ -9,7 +9,6 @@ TTrigramInterp = TypeVar("TTrigramInterp", bound=TrigramInterpretationBase[LineI
 
 
 class HexagramInterpretationBase(InterpretationBase, Generic[TTrigramInterp, TLineInterp]):
-
     @abstractmethod
     def get_lines(self) -> list[TLineInterp]:
         pass

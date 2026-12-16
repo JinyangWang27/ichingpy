@@ -39,12 +39,12 @@ class Hexagram(BaseModel):
         """
         return [line.value for line in self.lines]
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         if self.interpretation is not None:
             return repr(self.interpretation)
         return "\n".join(repr(line) for line in self.lines[::-1])
 
-    def __str__(self):
+    def __str__(self) -> str:
         return repr(self)
 
     def to_dict(self) -> dict[str, Any]:

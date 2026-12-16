@@ -5,7 +5,6 @@ from ichingpy.model.interpretation.trigram.six_line_trigram import SixLineTrigra
 
 
 class SixLineHexagramInterp(HexagramInterpretationBase[SixLineTrigramInterp, SixLineLineInterp]):
-
     inner: SixLineTrigramInterp
     outer: SixLineTrigramInterp
 
@@ -30,7 +29,7 @@ class SixLineHexagramInterp(HexagramInterpretationBase[SixLineTrigramInterp, Six
         raise AttributeError("Transformed Hexagram interpretation not set.")
 
     @transformed.setter
-    def transformed(self, value: "SixLineHexagramInterp"):
+    def transformed(self, value: "SixLineHexagramInterp") -> None:
         self._transformed = value
 
     @property

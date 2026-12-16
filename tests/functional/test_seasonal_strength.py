@@ -1,5 +1,5 @@
-from ichingpy.enum.seasonal_strength import SeasonalStrength
 from ichingpy.enum.five_phase import FivePhase
+from ichingpy.enum.seasonal_strength import SeasonalStrength
 
 
 class TestSeasonalStrengthMembers:
@@ -96,4 +96,5 @@ class TestSeasonalStrengthMetalMonth:
 class TestSeasonalStrengthPublicImport:
     def test_seasonal_strength_importable_from_enum_package(self):
         from ichingpy.enum import SeasonalStrength
+
         assert SeasonalStrength.PROSPEROUS.label == "旺"

@@ -3,7 +3,6 @@ from ichingpy.enum.mixed_enum import MixEnum
 
 
 class Palace(MixEnum):
-
     HEAVEN = 1, "乾"
     LAKE = 2, "兑"  # TODO: find a better name in English
     FIRE = 3, "离"

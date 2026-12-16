@@ -27,20 +27,20 @@ class SixLineTrigramInterp(TrigramInterpretationBase[SixLineLineInterp]):
             raise ValueError("Stems of all lines in a Trigram should be the same")
         return [line.stem for line in self.lines]
 
+    @stem.setter
+    def stem(self, value: HeavenlyStem) -> None:
+        self.lines[0].stem = value
+        self.lines[1].stem = value
+        self.lines[2].stem = value
+
     @property
     def branch(self) -> list[EarthlyBranch]:
         if not all(hasattr(line, "_branch") for line in self.lines):
             raise ValueError("Branches have not been assigned for all lines in the Trigram")
         return [line.branch for line in self.lines]
 
-    @stem.setter
-    def stem(self, value: HeavenlyStem):
-        self.lines[0].stem = value
-        self.lines[1].stem = value
-        self.lines[2].stem = value
-
     @branch.setter
-    def branch(self, value: list[EarthlyBranch]):
+    def branch(self, value: list[EarthlyBranch]) -> None:
         self.lines[0].branch = value[0]
         self.lines[1].branch = value[1]
         self.lines[2].branch = value[2]

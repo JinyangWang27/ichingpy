@@ -53,7 +53,7 @@ class LineStatus(Enum):
         return {"name": self.name, "value": self.value, "label": self.label}
 
     @property
-    def opposite(self):
+    def opposite(self) -> "LineStatus":
         """Get the opposite status of the current status."""
         match self:
             case LineStatus.CHANGING_YIN:

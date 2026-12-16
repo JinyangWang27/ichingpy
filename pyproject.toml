@@ -16,6 +16,7 @@ Homepage = "https://github.com/JinyangWang27/ichingpy"
 
 [project.optional-dependencies]
 dev = [
+  "mypy",
   "ruff",
   "pytest",
   "pytest-cov",
@@ -35,10 +36,19 @@ include-package-data = true
 where = ["src"]
 
 [tool.setuptools.package-data]
-ichingpy = ["data/*.json"]
+ichingpy = ["data/*.json", "py.typed"]
 
 [tool.ruff]
 line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["UP046"] # the generic base classes need covariant type variables
+
+[tool.mypy]
+files = ["src"]
+python_version = "3.12"
+strict = true
 
 [tool.pytest.ini_options]
 testpaths = "tests/"
