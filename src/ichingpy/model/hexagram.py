@@ -54,7 +54,7 @@ class Hexagram(BaseModel):
         """
         result = self._lines_and_trigrams_to_dict()
         changes = any(line.is_transform for line in self.lines)
-        result["transformed"] = self.transformed._lines_and_trigrams_to_dict() if changes else None
+        result["transformed"] = self.get_transformed()._lines_and_trigrams_to_dict() if changes else None
         return result
 
     def _lines_and_trigrams_to_dict(self) -> dict[str, Any]:
@@ -68,6 +68,14 @@ class Hexagram(BaseModel):
     def transformed(self) -> "Hexagram":
         """Get the transformed Hexagram (变卦)."""
         return Hexagram(inner=self.inner.transformed, outer=self.outer.transformed)
+
+    def get_transformed(self) -> "Hexagram":
+        """Create the transformed Hexagram (变卦) from the current lines.
+
+        Unlike `transformed`, the result is not cached, so it is right even if the status of a line was changed.
+        """
+        lines = [line.get_transformed() if line.is_transform else line for line in self.lines]
+        return Hexagram(inner=Trigram(lines=lines[:3]), outer=Trigram(lines=lines[3:]))
 
     @classmethod
     def from_lines(cls, lines: list[Line]) -> Self:

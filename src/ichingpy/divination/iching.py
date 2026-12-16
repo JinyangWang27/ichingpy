@@ -28,7 +28,7 @@ class IChingDivinationEngine(DivinationEngineBase):
 
     def _create_interpretation(self, hexagram: Hexagram) -> IChingHexagramInterp:
         interpretation = self._execute_inner(hexagram)
-        interpretation.transformed = self._execute_inner(hexagram.transformed)
+        interpretation.transformed = self._execute_inner(hexagram.get_transformed())
         return interpretation
 
     def _execute_inner(self, hexagram: Hexagram) -> IChingHexagramInterp:

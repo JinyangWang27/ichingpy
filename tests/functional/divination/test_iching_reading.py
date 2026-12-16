@@ -58,3 +58,15 @@ def test_reading_to_dict():
         "image": "潜龙勿用，阳在下也。",
     }
     assert result["transformed"]["name"] == "姤"
+
+
+def test_results_use_the_current_status_of_the_lines():
+    hexagram = icp.Hexagram.from_binary([1, 1, 1, 1, 1, 1])
+    hexagram.lines[0].status = icp.LineStatus.CHANGING_YANG
+    reading = icp.IChingDivinationEngine().interpret(hexagram)
+    chart = icp.SixLinesDivinationEngine().interpret(hexagram)
+    assert reading.transformed is not None
+    assert reading.transformed.name == "姤"
+    assert chart.transformed is not None
+    assert chart.transformed.lines[0].status is icp.LineStatus.STATIC_YIN
+    assert hexagram.to_dict()["transformed"]["inner"]["label"] == "巽"

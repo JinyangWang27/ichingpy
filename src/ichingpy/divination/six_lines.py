@@ -89,7 +89,7 @@ class SixLinesDivinationEngine(DivinationEngineBase):
 
     def _create_interpretation(self, hexagram: Hexagram) -> SixLineHexagramInterp:
         interp = self._create_stem_branch(hexagram)
-        interp_transformed = self._create_stem_branch(hexagram.transformed)
+        interp_transformed = self._create_stem_branch(hexagram.get_transformed())
         self._assign_role(interp)
         self._assign_six_relatives(interp)
         self._assign_six_relatives(interp_transformed, self_palace=interp.palace)
