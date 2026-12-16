@@ -10,7 +10,7 @@ description = "I-Ching objects construction using Python type hints."
 readme = "README.md"
 authors = [{name = "Jinyang Wang", email = "jinyang.wang27@outlook.com"}]
 license = {text = "MIT"}
-dependencies = ["pydantic"]
+dependencies = ["lunar-lite~=0.1", "pydantic"]
 [project.urls]
 Homepage = "https://github.com/JinyangWang27/ichingpy"
 

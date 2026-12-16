@@ -64,20 +64,16 @@ ba_zi.get_pillars()
 ba_zi
 #> 庚辰 癸未 甲戌 庚午
 ```
-干支记月的每月第一天（每个月上半月的节气），附近的转换可能不准：准确的转换需要计算黄道面中日地相对位置。
-[香港天文台](https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm)是唯一提供公开准确的节气日期的网站。
+年柱在立春的准确时刻更换，月柱在每个节的准确时刻更换，日柱在23:00更换。节气时刻由 [lunar-lite](https://pypi.org/project/lunar-lite/) 计算。
 
-例如，2025年立春提前一天，在2月3日，而不是平时的2月4日，
+例如，2025年立春在2月3日22:10，而不是平时的2月4日：
 ```python
-icp.FourPillars.from_datetime(datetime(2025, 2,3, 11, 0, 0))
-#> 甲辰 丁丑 癸卯 戊午
+icp.FourPillars.from_datetime(datetime(2025, 2, 3, 22, 0, 0))
+#> 甲辰 丁丑 癸卯 癸亥
+icp.FourPillars.from_datetime(datetime(2025, 2, 3, 22, 30, 0))
+#> 乙巳 戊寅 癸卯 癸亥
 ```
-此时，可以使用以下参数来调整年月干支
-```python
-icp.FourPillars.from_datetime(datetime(2025, 2,3, 11, 0, 0), month_adjust=1)   
-#> 乙巳 戊寅 癸卯 戊午
-```
-若立春在2月5日，则 month_adjust=-1
+没有时区的时间按北京时间（UTC+8）处理，带时区的时间会先换算成北京时间。
 
 
 ### 起卦

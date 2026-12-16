@@ -17,28 +17,46 @@ ba_zi
 #> 庚辰 癸未 甲戌 庚午
 ```
 
-The first day of each month in the FourPillars calendar (the solar term in the first half of each month) may not be accurate: precise conversion requires calculating the relative position of the sun and the earth in the ecliptic plane. [The Hong Kong Observatory](https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.ht) is the only website that provides publicly accurate solar term dates.
+The year pillar changes at the exact moment of the Beginning of Spring (Lichun), and the month pillar at the exact moment of each month's first solar term. The times come from [lunar-lite](https://pypi.org/project/lunar-lite/).
 
-For example, in 2025, the Beginning of Spring (Lichun) is one day earlier, on February 3rd, instead of the usual February 4th.
+年柱在立春的准确时刻更换，月柱在每个节的准确时刻更换。节气时刻由 [lunar-lite](https://pypi.org/project/lunar-lite/) 计算。
 
-干支记月的每月第一天（每个月上半月的节气），附近的转换可能不准：准确的转换需要计算黄道面中日地相对位置。
-[香港天文台](https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm)是唯一提供公开准确的节气日期的网站。
+For example, in 2025 the Beginning of Spring is on February 3rd at 22:10, not on the usual February 4th.
 
-For example, the Beginning of Spring in 2025 is on the Feb. 3, instead of Feb. 4
-
-例如，2025年立春提前一天，在2月3日，而不是平时的2月4日，
+例如，2025年立春在2月3日22:10，而不是平时的2月4日：
 ```python
->>> icp.FourPillars.from_datetime(datetime(2025, 2,3, 11, 0, 0))
-甲辰 丁丑 癸卯 戊午
-```
-The parameter *month_adjust* can be used to adjust the month pillar (the year pillar will be adjusted accordingly).
-
-此时，可以使用以下参数来调整年月干支
-```python
->>> icp.FourPillars.from_datetime(datetime(2025, 2,3, 11, 0, 0), month_adjust=1)   
-乙巳 戊寅 癸卯 戊午
+>>> icp.FourPillars.from_datetime(datetime(2025, 2, 3, 22, 0, 0))
+甲辰 丁丑 癸卯 癸亥
+>>> icp.FourPillars.from_datetime(datetime(2025, 2, 3, 22, 30, 0))
+乙巳 戊寅 癸卯 癸亥
 ```
 
-If the Beginning of Spring falls on Feb. 5, then *month_adjust=-1*
+## Day boundary (换日)
 
-若立春在2月5日，则 month_adjust=-1
+The day pillar changes at 23:00, the start of the Zi hour.
+
+日柱在23:00（子时开始）更换：
+```python
+>>> icp.FourPillars.from_datetime(datetime(2026, 12, 16, 22, 30, 0))
+丙午 庚子 甲子 乙亥
+>>> icp.FourPillars.from_datetime(datetime(2026, 12, 16, 23, 30, 0))
+丙午 庚子 乙丑 丙子
+```
+
+## Time zones (时区)
+
+A datetime without a time zone is Beijing time (UTC+8). A datetime with a time zone is converted to Beijing time first. To use local clock time or true solar time instead, pass that time without a time zone.
+
+没有时区的时间按北京时间（UTC+8）处理，带时区的时间会先换算成北京时间。如需使用当地时间或真太阳时，请传入不带时区的相应时间。
+
+## Dates before 15 October 1582 (1582年10月15日以前)
+
+Python's datetime uses the Gregorian calendar for all years, so convert Julian calendar dates to Gregorian before calling. Solar terms are calculated from the position of the sun; calendars published at the time may have used other dates.
+
+Python 的 datetime 在所有年份都使用格里历，因此儒略历日期需要先换算成格里历。节气按太阳的位置计算，可能与当时颁行的历书不同。
+
+## month_adjust
+
+*month_adjust* moves the month pillar by a number of months, and in February also the year pillar. It was needed when the solar terms were approximate, and normally is not needed now. Remove it from existing code unless you want to override the calculated month.
+
+*month_adjust* 用来调整月柱（2月时年柱也会一起调整）。以前节气日期是近似值，所以需要它，现在一般不再需要。除非想改变计算出的月柱，否则请从现有代码中删除。
