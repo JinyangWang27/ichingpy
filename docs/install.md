@@ -4,7 +4,8 @@ Installation is as simple as:
 pip install ichingpy
 ```
 
-Ichingpy has only one dependency:
+Ichingpy needs Python 3.12 or later and has two dependencies:
+- [lunar-lite](https://pypi.org/project/lunar-lite/): for exact solar terms
 - [pydantic](https://docs.pydantic.dev/latest/): for data validation and later for data transfer object
 
 
@@ -12,7 +13,7 @@ Ichingpy has only one dependency:
 
 Ichingpy has the following optional dependencies for developers:
 
-- [black](https://github.com/psf/black)
+- [ruff](https://docs.astral.sh/ruff/)
 - [pytest](https://docs.pytest.org/en/8.2.x/)
 - [pytest-cov](https://pytest-cov.readthedocs.io/en/latest/)
 - [ipykernel](https://ipython.org/)

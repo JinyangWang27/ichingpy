@@ -68,3 +68,23 @@ def test_kong_wang_non_xun_shou():
     # 乙亥 is in 甲戌旬 (stem offset=1, branch Hai-1=Xu) → void is 申酉
     yi_hai = SexagenaryCycle(HeavenlyStem.Yi, EarthlyBranch.Hai)
     assert yi_hai.kong_wang() == (EarthlyBranch.Shen, EarthlyBranch.You)
+
+
+def test_sexagenary_cycle_value_is_its_position():
+    assert [SexagenaryCycle.from_int(n).value for n in range(1, 61)] == list(range(1, 61))
+    assert SexagenaryCycle(HeavenlyStem.Gui, EarthlyBranch.Hai).value == 60
+
+
+def test_sexagenary_cycle_equality_and_hash():
+    jia_zi = SexagenaryCycle(HeavenlyStem.Jia, EarthlyBranch.Zi)
+    assert jia_zi != None
+    assert jia_zi != 1
+    assert {jia_zi, jia_zi + 60, jia_zi + 1} == {jia_zi, jia_zi + 1}
+
+
+def test_sexagenary_cycle_is_read_only():
+    jia_zi = SexagenaryCycle(HeavenlyStem.Jia, EarthlyBranch.Zi)
+    with pytest.raises(AttributeError):
+        jia_zi.stem = HeavenlyStem.Bing  # type: ignore[misc]
+    with pytest.raises(AttributeError):
+        jia_zi.branch = EarthlyBranch.Yin  # type: ignore[misc]

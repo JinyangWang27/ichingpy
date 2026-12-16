@@ -7,7 +7,7 @@
 An object-oriented Python library for working with the **I-Ching** ☯️ with type annotations.
 
 ## What is I-Ching (the Book of Changes)?
-[Foreword by Carl Jung](books/en//RichardWilhelm//foreword_CG_Jung.md)
+The I-Ching is an ancient Chinese book of 64 hexagrams, each made of six lines that are solid (yang) or broken (yin).
 
 ## Motivation and Goal
 

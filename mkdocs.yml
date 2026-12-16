@@ -47,7 +47,6 @@ extra_javascript:
 nav:
         - Get Started:
                   - Welcome to IChingPy: index.md
-                  - Foreword by Carl Jung: books/en/RichardWilhelm/foreword_CG_Jung.md
                   - Installation: install.md
 
           # - Migration Guide: migration.md

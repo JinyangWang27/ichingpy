@@ -23,7 +23,11 @@ class IChingHexagramInterp(HexagramInterpretationBase[IChingTrigramInterp, IChin
         return self.lines
 
     def __repr__(self) -> str:
-        hexagram_names = f"{self.name} -> {self.transformed.name}" if self.name != self.transformed.name else self.name
+        # The interpretation of a transformed hexagram has no transformed interpretation of its own.
+        transformed: IChingHexagramInterp | None = getattr(self, "transformed", None)
+        hexagram_names = self.name
+        if transformed is not None and transformed.name != self.name:
+            hexagram_names = f"{self.name} -> {transformed.name}"
         graph_repr = "\n".join(repr(line) for line in self.lines[::-1])
         text = ""
         for line in self.lines:
@@ -32,6 +36,10 @@ class IChingHexagramInterp(HexagramInterpretationBase[IChingTrigramInterp, IChin
         return f"{hexagram_names}\n{self.text}\n{self.image}\n{graph_repr}\n{text}"
 
     def get_judgement(self) -> str:
+        """Return the text that decides the judgement, depending on the number of changing lines.
+
+        When two lines are returned, the main one is last.
+        """
         judgement = ""
         number_of_transformed_lines = sum(1 for line in self.lines if line.is_transform)
 
@@ -45,7 +53,7 @@ class IChingHexagramInterp(HexagramInterpretationBase[IChingTrigramInterp, IChin
 
         # 本卦有二爻可变，用上一爻的爻辞为主来判断吉凶；
         if number_of_transformed_lines == 2:
-            text = [line.text for line in self.lines if not line.is_transform]
+            text = [line.text for line in self.lines if line.is_transform]
             judgement = f"{text[0]}\n{text[1]}"
 
         # 三爻可变，则用本卦及之卦的卦辞相结合判断吉凶；
@@ -54,12 +62,12 @@ class IChingHexagramInterp(HexagramInterpretationBase[IChingTrigramInterp, IChin
 
         # 四爻可变，则用之卦中不变的二爻爻辞，并以下爻的爻辞为主来判断吉凶；
         if number_of_transformed_lines == 4:
-            text = [line.text for line in self.transformed.lines if not line.is_transform]
+            text = self._get_unchanged_lines_of_transformed()
             judgement = f"{text[1]}\n{text[0]}"
 
         # 五爻可变，用之卦中不变的一爻爻辞判断吉凶；
         if number_of_transformed_lines == 5:
-            text = [line.text for line in self.transformed.lines if not line.is_transform]
+            text = self._get_unchanged_lines_of_transformed()
             judgement = text[0]
 
         # 六爻皆可变
@@ -71,9 +79,16 @@ class IChingHexagramInterp(HexagramInterpretationBase[IChingTrigramInterp, IChin
                 judgement = self.use.text
             else:  # 其他卦则用之卦的卦辞来判断吉凶
                 judgement = self.transformed.text
-            judgement = self.use.text if self.use is not None else self.text
 
         return judgement
+
+    def _get_unchanged_lines_of_transformed(self) -> list[str]:
+        """Return the texts of the lines of the transformed hexagram (之卦) that did not change, from the bottom."""
+        return [
+            transformed_line.text
+            for line, transformed_line in zip(self.lines, self.transformed.lines)
+            if not line.is_transform
+        ]
 
     @property
     def transformed(self) -> "IChingHexagramInterp":
