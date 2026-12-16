@@ -1,5 +1,6 @@
 # %%
 from ichingpy.divination.base import DivinationEngineBase
+from ichingpy.divination.six_lines_chart import SixLinesChart, SixLinesChartLine
 from ichingpy.enum import HeavenlyStem
 from ichingpy.enum.branch import EarthlyBranch
 from ichingpy.enum.palace import Palace
@@ -10,6 +11,7 @@ from ichingpy.model.hexagram import Hexagram
 from ichingpy.model.interpretation.hexagram.six_line_hexagram import SixLineHexagramInterp
 from ichingpy.model.interpretation.line.six_line_line import SixLineLineInterp
 from ichingpy.model.interpretation.trigram.six_line_trigram import SixLineTrigramInterp
+from ichingpy.model.sexagenary_cycle import SexagenaryCycle
 from ichingpy.model.trigram import Trigram
 
 
@@ -46,21 +48,58 @@ class SixLinesDivinationEngine(DivinationEngineBase):
         lines = [SixLineLineInterp(status=line.status) for line in hexagram.lines]
         return SixLineTrigramInterp(lines=lines[:3]), SixLineTrigramInterp(lines=lines[3:])
 
-    def execute(self, hexagram: Hexagram):
-        interp = self._execute_stem_branch(hexagram)
-        interp_transformed = self._execute_stem_branch(hexagram.transformed)
+    def interpret(self, hexagram: Hexagram, day_pillar: SexagenaryCycle | None = None) -> SixLinesChart:
+        """Return the chart of a hexagram. The hexagram is not changed.
+
+        Args:
+            hexagram (Hexagram): The hexagram.
+            day_pillar (SexagenaryCycle | None): The day pillar, needed for the spirits (六神) and void lines (空亡).
+        """
+        interp = self._create_interpretation(hexagram)
+        if day_pillar is not None:
+            self.assign_spirits(interp, day_pillar.stem)
+        changes = any(line.is_transform for line in interp.lines)
+        transformed = self._create_chart(interp.transformed, day_pillar, transformed=None) if changes else None
+        return self._create_chart(interp, day_pillar, transformed)
+
+    def _create_chart(
+        self, interp: SixLineHexagramInterp, day_pillar: SexagenaryCycle | None, transformed: SixLinesChart | None
+    ) -> SixLinesChart:
+        lines = tuple(
+            SixLinesChartLine(
+                status=line.status,
+                stem=line.stem,
+                branch=line.branch,
+                relative=line.relative,
+                role=line.role,
+                spirit=line.spirit,
+                is_void=line.is_kong_wang(day_pillar) if day_pillar is not None else None,
+            )
+            for line in interp.lines
+        )
+        return SixLinesChart(palace=interp.palace, lines=lines, day_pillar=day_pillar, transformed=transformed)
+
+    def execute(self, hexagram: Hexagram) -> None:
+        """Set the interpretation of a hexagram, replacing any other interpretation."""
+        interp = self._create_interpretation(hexagram)
+        for target, source in ((hexagram, interp), (hexagram.transformed, interp.transformed)):
+            target.inner.interpretation = source.inner
+            target.outer.interpretation = source.outer
+        hexagram.interpretation = interp
+
+    def _create_interpretation(self, hexagram: Hexagram) -> SixLineHexagramInterp:
+        interp = self._create_stem_branch(hexagram)
+        interp_transformed = self._create_stem_branch(hexagram.transformed)
         self._assign_role(interp)
         self._assign_six_relatives(interp)
         self._assign_six_relatives(interp_transformed, self_palace=interp.palace)
         interp.transformed = interp_transformed
-        hexagram.interpretation = interp
+        return interp
 
-    def _execute_stem_branch(self, hexagram: Hexagram) -> SixLineHexagramInterp:
+    def _create_stem_branch(self, hexagram: Hexagram) -> SixLineHexagramInterp:
         inner_interp, outer_interp = self.assign_interpretations(hexagram)
         self._assign_stems(inner_interp, outer_interp)
         self._assign_branches(inner_interp, outer_interp)
-        hexagram.inner.interpretation = inner_interp
-        hexagram.outer.interpretation = outer_interp
         return SixLineHexagramInterp(inner=inner_interp, outer=outer_interp)
 
     def _assign_stems(self, inner_interp: SixLineTrigramInterp, outer_interp: SixLineTrigramInterp):

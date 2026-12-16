@@ -1,4 +1,6 @@
 from ichingpy.divination.iching import IChingDivinationEngine
+from ichingpy.divination.iching_reading import IChingReading
 from ichingpy.divination.six_lines import SixLinesDivinationEngine
+from ichingpy.divination.six_lines_chart import SixLinesChart
 
-__all__ = ["SixLinesDivinationEngine", "IChingDivinationEngine"]
+__all__ = ["SixLinesDivinationEngine", "IChingDivinationEngine", "SixLinesChart", "IChingReading"]
