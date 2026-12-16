@@ -1,4 +1,5 @@
 from enum import Enum
+from typing import Any
 
 
 class MixEnum(Enum):
@@ -35,6 +36,14 @@ class MixEnum(Enum):
             value (str): The string to set as the label of the Enum member.
         """
         self._label = value
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return the name, value and Chinese label, ready for JSON.
+
+        Returns:
+            dict[str, Any]: The same for every display language.
+        """
+        return {"name": self.name, "value": self.value, "label": self.label}
 
     def __int__(self) -> int:
         """Convert the Enum to an integer.

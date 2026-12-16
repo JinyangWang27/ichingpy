@@ -1,10 +1,11 @@
 # %%
 from functools import cached_property
-from typing import ClassVar, Self
+from typing import Any, ClassVar, Self
 
 from pydantic import BaseModel, field_validator
 
 from ichingpy.enum import LineStatus
+from ichingpy.enum.palace import Palace
 from ichingpy.model.interpretation.line.base import LineInterpretationBase
 from ichingpy.model.interpretation.trigram.base import TrigramInterpretationBase
 from ichingpy.model.line import Line
@@ -44,6 +45,10 @@ class Trigram(BaseModel):
     def name(self) -> str:
         # 0: changing yin, 1: static yang, 2: static yin, 3: changing yang
         return self.NAME_MAP[(self.value[0] % 2, self.value[1] % 2, self.value[2] % 2)]
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return the name, 先天 number and Chinese label, ready for JSON. The lines are in Hexagram.to_dict()."""
+        return Palace(self.pre_trigram_number).to_dict()
 
     @cached_property
     def transformed(self) -> "Trigram":

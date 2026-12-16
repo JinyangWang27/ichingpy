@@ -1,5 +1,5 @@
 from datetime import datetime, timedelta
-from typing import Self
+from typing import Any, Self
 
 from ichingpy.calendar import get_sexagenary_year_month, to_beijing_time
 from ichingpy.enum.branch import EarthlyBranch
@@ -19,6 +19,15 @@ class FourPillars:
     def get_pillars(self):
         """Get the Four Pillars of Destiny."""
         return f"{self.year}年 {self.month}月 {self.day}日 {self.hour}时"
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return the four pillars, ready for JSON."""
+        return {
+            "year": self.year.to_dict(),
+            "month": self.month.to_dict(),
+            "day": self.day.to_dict(),
+            "hour": self.hour.to_dict(),
+        }
 
     def __repr__(self) -> str:
         return f"{repr(self.year)} {repr(self.month)} {repr(self.day)} {repr(self.hour)}"
