@@ -58,6 +58,7 @@ nav:
         - Examples:
                 - Datetime to FourPillars (公历时间转八字): examples/four_pillars.md
                 - Export to JSON (导出为 JSON): examples/export.md
+                - Readings and charts (解卦与排盘): examples/readings.md
                 - Hexagram generation (起卦): examples/hexagram_generation.md
                 - SexagenaryCycle (天干地支): examples/sexagenary_cycle.md 
                 - Six Line Divination (六爻占卜): examples/six_line_engine.md
