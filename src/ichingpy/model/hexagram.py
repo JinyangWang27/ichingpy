@@ -1,6 +1,7 @@
 import random
 from datetime import datetime
 from functools import cached_property
+from random import Random
 from typing import Any, Self
 
 from pydantic import BaseModel
@@ -87,22 +88,29 @@ class Hexagram(BaseModel):
         return cls.from_lines(lines=[Line(status=LineStatus(i)) for i in lines])
 
     @classmethod
-    def from_three_coins(cls) -> Self:
+    def from_three_coins(cls, rng: Random | None = None) -> Self:
         """Create a new instance of the Hexagram class from tossing three coins six times (增删卜易).
         two heads:   lesser  yang  少阳
         one head:    lesser  yin   少阴
         zero head:   greater yang  太阳 (变爻)
         three heads: greater yin   太阴 (变爻)
+
+        Args:
+            rng (Random | None): The source of random numbers. The default is the random module.
         """
         # 0: tail, 1: head
-        flip_results = [sum([1 - random.getrandbits(1) for _ in range(3)]) for _ in range(6)]
+        flip_results = [sum([1 - (rng or random).getrandbits(1) for _ in range(3)]) for _ in range(6)]
         lines = [Line(status=LineStatus(res)) for res in flip_results]
         return cls.from_lines(lines=lines)
 
     @classmethod
-    def random(cls) -> Self:
-        """Create a random  Hexagram instance. This will"""
-        return cls.from_lines(lines=[Line.random() for _ in range(6)])
+    def random(cls, rng: Random | None = None) -> Self:
+        """Create a random Hexagram instance. Each of the four line statuses is equally likely.
+
+        Args:
+            rng (Random | None): The source of random numbers. The default is the random module.
+        """
+        return cls.from_lines(lines=[Line.random(rng) for _ in range(6)])
 
     @classmethod
     def from_datetime(cls, dt: datetime) -> Self:
@@ -136,28 +144,32 @@ class Hexagram(BaseModel):
         return cls.from_lines(lines=lines)
 
     @classmethod
-    def from_yarrow_stalks(cls) -> Self:
-        """Create a new instance of the Hexagram class from ... (蓍草起卦)."""
+    def from_yarrow_stalks(cls, rng: Random | None = None) -> Self:
+        """Create a new instance of the Hexagram class from ... (蓍草起卦).
+
+        Args:
+            rng (Random | None): The source of random numbers. The default is the random module.
+        """
         # get_lines 6: old yin, 7: young yang, 8: young yin, 9: old yang
         # status    0: old yin, 1: young yang, 2: young yin, 3: old yang
-        lines = [Line(status=LineStatus(cls.get_line() - 6)) for _ in range(6)]
+        lines = [Line(status=LineStatus(cls.get_line(rng) - 6)) for _ in range(6)]
         return cls.from_lines(lines=lines)
 
     @staticmethod
-    def get_line() -> int:
+    def get_line(rng: Random | None = None) -> int:
         total = 50 - 1  # 大衍之数五十，其用四十有九
-        remaining_stalks_1 = Hexagram.bian(total)
+        remaining_stalks_1 = Hexagram.bian(total, rng)
         assert remaining_stalks_1 in [40, 44]
-        remaining_stalks_2 = Hexagram.bian(remaining_stalks_1)
+        remaining_stalks_2 = Hexagram.bian(remaining_stalks_1, rng)
         assert remaining_stalks_2 in [32, 36, 40]
-        remaining_stalks_3 = Hexagram.bian(remaining_stalks_2)
+        remaining_stalks_3 = Hexagram.bian(remaining_stalks_2, rng)
         return remaining_stalks_3 // 4
 
     @staticmethod
-    def bian(num: int) -> int:
+    def bian(num: int, rng: Random | None = None) -> int:
         # Divide all stalks into 2 piles
         # 分而二以象两
-        left = random.randint(1, num - 1)
+        left = (rng or random).randint(1, num - 1)
         right = num - left
 
         # Subtract a single stalk from left hand and put between little finger and ring finger
