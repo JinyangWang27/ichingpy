@@ -59,6 +59,20 @@ class SexagenaryCycle:
             return f"{self.stem.name}({self.stem.value}) {self.branch.name}({self.branch.value})"
         return f"{self.stem.label}{self.branch.label}"
 
+    def to_dict(self) -> dict[str, Any]:
+        """Return the cycle with its stem and branch, ready for JSON.
+
+        Returns:
+            dict[str, Any]: The same for every display language.
+        """
+        return {
+            "name": f"{self.stem.name}{self.branch.name}",
+            "value": self.value,
+            "label": f"{self.stem.label}{self.branch.label}",
+            "stem": self.stem.to_dict(),
+            "branch": self.branch.to_dict(),
+        }
+
     def __int__(self) -> int:
         """Convert the SexagenaryCycle to an integer.
 

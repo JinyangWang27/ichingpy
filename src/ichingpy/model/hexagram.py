@@ -1,7 +1,7 @@
 import random
 from datetime import datetime
 from functools import cached_property
-from typing import Self
+from typing import Any, Self
 
 from pydantic import BaseModel
 
@@ -45,6 +45,24 @@ class Hexagram(BaseModel):
 
     def __str__(self):
         return repr(self)
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return the lines and trigrams, ready for JSON. Interpretations are not included.
+
+        Returns:
+            dict[str, Any]: "lines" starts from the bottom line. "transformed" is None if no line changes.
+        """
+        result = self._lines_and_trigrams_to_dict()
+        changes = any(line.is_transform for line in self.lines)
+        result["transformed"] = self.transformed._lines_and_trigrams_to_dict() if changes else None
+        return result
+
+    def _lines_and_trigrams_to_dict(self) -> dict[str, Any]:
+        return {
+            "lines": [line.status.to_dict() for line in self.lines],
+            "inner": self.inner.to_dict(),
+            "outer": self.outer.to_dict(),
+        }
 
     @cached_property
     def transformed(self) -> "Hexagram":

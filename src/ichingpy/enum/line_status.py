@@ -1,4 +1,5 @@
 from enum import Enum
+from typing import Any
 
 
 class LineStatus(Enum):
@@ -15,6 +16,23 @@ class LineStatus(Enum):
     STATIC_YANG = 1
     STATIC_YIN = 2
     CHANGING_YANG = 3
+
+    @property
+    def label(self) -> str:
+        """str: The Chinese name of the status."""
+        match self:
+            case LineStatus.CHANGING_YIN:
+                return "老阴"
+            case LineStatus.STATIC_YANG:
+                return "少阳"
+            case LineStatus.STATIC_YIN:
+                return "少阴"
+            case LineStatus.CHANGING_YANG:
+                return "老阳"
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return the name, value and Chinese label, ready for JSON."""
+        return {"name": self.name, "value": self.value, "label": self.label}
 
     @property
     def opposite(self):
