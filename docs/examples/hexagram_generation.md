@@ -33,6 +33,17 @@ The hexagram texts are only available in Chinese. Six Lines divination supports 
 hexagram = icp.Hexagram.from_three_coins()
 ```
 
+## Repeatable results (可重复的结果)
+The random methods accept `rng`. The same seed gives the same hexagram.
+
+随机起卦的方法可以传入 `rng`，相同的种子得到相同的卦。
+```python
+from random import Random
+
+hexagram = icp.Hexagram.from_three_coins(rng=Random(42))
+hexagram = icp.Hexagram.from_yarrow_stalks(rng=Random(42))
+```
+
 ## From datetime
 IChingPy will first convert a datetime object into [FourPillars](../api/model/four_pillars.md)(八字/四柱), and generate a hexagram using the FourPillars.
 ```python

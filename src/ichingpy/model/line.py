@@ -1,4 +1,5 @@
 import random
+from random import Random
 from typing import Self
 
 from pydantic import BaseModel
@@ -68,6 +69,10 @@ class Line(BaseModel):
                 return Line(status=LineStatus.CHANGING_YIN)
 
     @classmethod
-    def random(cls) -> Self:
-        """Create a random Line instance."""
-        return cls(status=LineStatus(random.getrandbits(2)))
+    def random(cls, rng: Random | None = None) -> Self:
+        """Create a random Line instance.
+
+        Args:
+            rng (Random | None): The source of random numbers. The default is the random module.
+        """
+        return cls(status=LineStatus((random if rng is None else rng).getrandbits(2)))

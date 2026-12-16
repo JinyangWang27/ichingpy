@@ -1,5 +1,6 @@
 # %%
 from functools import cached_property
+from random import Random
 from typing import Any, ClassVar, Self
 
 from pydantic import BaseModel, field_validator
@@ -61,8 +62,13 @@ class Trigram(BaseModel):
         return cls(lines=[Line(status=LineStatus(i)) for i in lines])
 
     @classmethod
-    def random(cls) -> Self:
-        return cls(lines=[Line.random() for _ in range(3)])
+    def random(cls, rng: Random | None = None) -> Self:
+        """Create a random Trigram instance.
+
+        Args:
+            rng (Random | None): The source of random numbers. The default is the random module.
+        """
+        return cls(lines=[Line.random(rng) for _ in range(3)])
 
     def __repr__(self):
         return "\n".join(repr(line) for line in self.lines[::-1])
