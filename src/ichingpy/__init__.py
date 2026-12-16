@@ -20,6 +20,8 @@ __all__ = [
     "SexagenaryCycle",
     "SixLinesDivinationEngine",
     "IChingDivinationEngine",
+    "SixLinesChart",
+    "IChingReading",
     "FourPillars",
     "set_language",
 ]

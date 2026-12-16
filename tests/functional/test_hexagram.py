@@ -2,6 +2,7 @@ from collections import Counter
 from datetime import datetime
 from random import Random
 
+from ichingpy.enum import LineStatus
 from ichingpy.model.hexagram import Hexagram
 
 
@@ -28,3 +29,11 @@ def test_yarrow_stalks_have_the_traditional_odds():
     results = Counter(Hexagram.get_line(rng) for _ in range(count))
     for line, sixteenths in {6: 1, 7: 5, 8: 7, 9: 3}.items():
         assert abs(results[line] / count - sixteenths / 16) < 0.01
+
+
+def test_get_transformed_shares_no_lines():
+    hexagram = Hexagram.from_binary([3, 1, 1, 1, 1, 1])
+    transformed = hexagram.get_transformed()
+    assert transformed.values == hexagram.transformed.values == [2, 1, 1, 1, 1, 1]
+    transformed.lines[1].status = LineStatus.STATIC_YIN
+    assert hexagram.values == [3, 1, 1, 1, 1, 1]

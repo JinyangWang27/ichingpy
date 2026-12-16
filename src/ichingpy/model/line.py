@@ -22,13 +22,7 @@ class Line(BaseModel):
         if self.interpretation is not None:
             return repr(self.interpretation)
 
-        representation = f"-----" if self.is_yang else f"-- --"
-        if self.is_transform:
-            if self.is_yin:
-                representation += f" X -> -----"
-            else:
-                representation += f" O -> -- --"
-        return representation
+        return self.status.symbol
 
     @property
     def value(self) -> int:
