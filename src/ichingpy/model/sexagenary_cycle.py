@@ -20,13 +20,23 @@ class SexagenaryCycle:
         if int(stem) % 2 != int(branch) % 2:
             raise ValueError("Invalid combination of HeavenlyStem and EarthlyBranch.")
 
-        self.stem = stem
-        self.branch = branch
+        self._stem = stem
+        self._branch = branch
+
+    @property
+    def stem(self) -> HeavenlyStem:
+        """HeavenlyStem: The stem. It is read-only, so that the hash does not change."""
+        return self._stem
+
+    @property
+    def branch(self) -> EarthlyBranch:
+        """EarthlyBranch: The branch. It is read-only, so that the hash does not change."""
+        return self._branch
 
     @property
     def value(self) -> int:
-        """int: Represents the integer value of the SexagenaryCycle."""
-        return (int(self.stem) - 1) * 12 + int(self.branch)
+        """int: The position in the cycle, from 1 (甲子) to 60 (癸亥)."""
+        return (6 * int(self.stem) - 5 * int(self.branch) - 1) % 60 + 1
 
     @classmethod
     def from_int(cls, value: int) -> Self:
@@ -84,7 +94,12 @@ class SexagenaryCycle:
         Returns:
             bool: True if the SexagenaryCycle is equal to the other SexagenaryCycle.
         """
+        if not isinstance(other, SexagenaryCycle):
+            return NotImplemented
         return self.value == other.value
+
+    def __hash__(self) -> int:
+        return hash(self.value)
 
     def __sub__(self, other: Self | int) -> "SexagenaryCycle":
         """Subtract an integer or a SexagenaryCycle from the SexagenaryCycle.
