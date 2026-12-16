@@ -1,0 +1,12 @@
+{
+  "release-type": "python",
+  "include-component-in-tag": false,
+  "include-v-in-tag": false,
+  "bump-minor-pre-major": true,
+  "bootstrap-sha": "e8abdf5e966e78f0dda557d0fbcb61331c5737ee",
+  "packages": {
+    ".": {
+      "package-name": "ichingpy"
+    }
+  }
+}
