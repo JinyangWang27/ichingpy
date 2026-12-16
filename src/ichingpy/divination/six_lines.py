@@ -55,7 +55,7 @@ class SixLinesDivinationEngine(DivinationEngineBase):
             hexagram (Hexagram): The hexagram.
             day_pillar (SexagenaryCycle | None): The day pillar, needed for the spirits (六神) and void lines (空亡).
         """
-        interp = self._create_interpretation(hexagram)
+        interp = self._create_interpretation(hexagram, hexagram.get_transformed())
         if day_pillar is not None:
             self.assign_spirits(interp, day_pillar.stem)
         changes = any(line.is_transform for line in interp.lines)
@@ -81,15 +81,15 @@ class SixLinesDivinationEngine(DivinationEngineBase):
 
     def execute(self, hexagram: Hexagram) -> None:
         """Set the interpretation of a hexagram, replacing any other interpretation."""
-        interp = self._create_interpretation(hexagram)
+        interp = self._create_interpretation(hexagram, hexagram.transformed)
         for target, source in ((hexagram, interp), (hexagram.transformed, interp.transformed)):
             target.inner.interpretation = source.inner
             target.outer.interpretation = source.outer
         hexagram.interpretation = interp
 
-    def _create_interpretation(self, hexagram: Hexagram) -> SixLineHexagramInterp:
+    def _create_interpretation(self, hexagram: Hexagram, transformed: Hexagram) -> SixLineHexagramInterp:
         interp = self._create_stem_branch(hexagram)
-        interp_transformed = self._create_stem_branch(hexagram.get_transformed())
+        interp_transformed = self._create_stem_branch(transformed)
         self._assign_role(interp)
         self._assign_six_relatives(interp)
         self._assign_six_relatives(interp_transformed, self_palace=interp.palace)

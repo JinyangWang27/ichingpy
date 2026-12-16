@@ -20,15 +20,15 @@ class IChingDivinationEngine(DivinationEngineBase):
 
     def interpret(self, hexagram: Hexagram) -> IChingReading:
         """Return the reading of a hexagram. The hexagram is not changed."""
-        return IChingReading.from_interpretation(self._create_interpretation(hexagram))
+        return IChingReading.from_interpretation(self._create_interpretation(hexagram, hexagram.get_transformed()))
 
     def execute(self, hexagram: Hexagram) -> None:
         """Set the interpretation of a hexagram, replacing any other interpretation."""
-        hexagram.interpretation = self._create_interpretation(hexagram)
+        hexagram.interpretation = self._create_interpretation(hexagram, hexagram.transformed)
 
-    def _create_interpretation(self, hexagram: Hexagram) -> IChingHexagramInterp:
+    def _create_interpretation(self, hexagram: Hexagram, transformed: Hexagram) -> IChingHexagramInterp:
         interpretation = self._execute_inner(hexagram)
-        interpretation.transformed = self._execute_inner(hexagram.get_transformed())
+        interpretation.transformed = self._execute_inner(transformed)
         return interpretation
 
     def _execute_inner(self, hexagram: Hexagram) -> IChingHexagramInterp:

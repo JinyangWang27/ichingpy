@@ -131,3 +131,12 @@ def test_chart_to_dict():
         "is_void": True,
     }
     assert result["transformed"]["lines"][0]["branch"]["label"] == "丑"
+
+
+def test_execute_interprets_the_transformed_hexagram_it_is_attached_to():
+    hexagram = icp.Hexagram.from_binary([3, 1, 1, 1, 1, 1])
+    hexagram.lines[0].status = icp.LineStatus.CHANGING_YIN
+    icp.SixLinesDivinationEngine().execute(hexagram)
+    inner = hexagram.transformed.inner
+    assert inner.interpretation is not None
+    assert [line.status for line in inner.interpretation.lines] == [line.status for line in inner.lines]
