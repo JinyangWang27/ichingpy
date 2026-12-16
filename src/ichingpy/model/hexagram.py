@@ -72,9 +72,9 @@ class Hexagram(BaseModel):
     def get_transformed(self) -> "Hexagram":
         """Create the transformed Hexagram (变卦) from the current lines.
 
-        Unlike `transformed`, the result is not cached, so it is right even if the status of a line was changed.
+        Unlike `transformed`, the result is not cached and shares no lines with this Hexagram.
         """
-        lines = [line.get_transformed() if line.is_transform else line for line in self.lines]
+        lines = [line.get_transformed() if line.is_transform else Line(status=line.status) for line in self.lines]
         return Hexagram(inner=Trigram(lines=lines[:3]), outer=Trigram(lines=lines[3:]))
 
     @classmethod
