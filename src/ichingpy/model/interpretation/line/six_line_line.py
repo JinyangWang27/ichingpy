@@ -1,5 +1,6 @@
 from ichingpy.enum.branch import EarthlyBranch
 from ichingpy.enum.language import Language
+from ichingpy.enum.line_status import LineStatus
 from ichingpy.enum.role import HexagramRole
 from ichingpy.enum.six_relative import SixRelative
 from ichingpy.enum.six_spirit import SixSpirit
@@ -8,36 +9,44 @@ from ichingpy.model.interpretation.line.base import LineInterpretationBase
 from ichingpy.model.sexagenary_cycle import SexagenaryCycle
 
 
+def format_six_line(
+    language: Language,
+    status: LineStatus,
+    stem: HeavenlyStem | None,
+    branch: EarthlyBranch | None,
+    relative: SixRelative | None,
+    role: HexagramRole | None,
+    spirit: SixSpirit | None,
+) -> str:
+    """Return a line of a Six Lines chart as text. Parts that are None are left out."""
+    match language:
+        case Language.ENGLISH:
+            spirit_text = f"{spirit.name.ljust(14)} " if spirit is not None else ""
+            stem_text = f"{stem.name.ljust(4)} ({stem.value}) " if stem is not None else ""
+            branch_text = f"{branch.name_en.ljust(4)} " if branch is not None else ""
+            relative_text = f"{relative.name.ljust(9)}" if relative is not None else ""
+            role_text = f" {role.name.ljust(7)}" if role is not None else ""
+        case Language.CHINESE:
+            spirit_text = f"{spirit.label} " if spirit is not None else ""
+            stem_text = f"{stem.label} " if stem is not None else ""
+            branch_text = f"{branch.label_with_phase} " if branch is not None else ""
+            relative_text = f"{relative.label} " if relative is not None else ""
+            role_text = f" {role.label} " if role is not None else ""
+    return f"{spirit_text}{relative_text}{stem_text}{branch_text}{status.symbol}{role_text}"
+
+
 class SixLineLineInterp(LineInterpretationBase):
 
     def __repr__(self) -> str:
-        representation = f"-----" if self.is_yang else f"-- --"
-
-        if self.is_transform:
-            if self.is_yin:
-                representation += f" X -> -----"
-            else:
-                representation += f" O -> -- --"
-
-        has_stem = hasattr(self, "_stem")
-        has_branch = hasattr(self, "_branch")
-        has_relative = hasattr(self, "_relative")
-        match self.display_language:
-            case Language.ENGLISH:
-                spirit = f"{self.spirit.name.ljust(14)} " if self.spirit is not None else ""
-                stem = f"{self.stem.name.ljust(4)} ({self.stem.value}) " if has_stem else ""
-                branch = f"{self.branch.name_en.ljust(4)} " if has_branch else ""
-                relative = f"{self.relative.name.ljust(9)}" if has_relative else ""
-                role = f" {self.role.name.ljust(7)}" if self.role is not None else ""
-            case Language.CHINESE:
-                spirit = f"{self.spirit.label} " if self.spirit is not None else ""
-                stem = f"{self.stem.label} " if has_stem else ""
-                branch = f"{self.branch.label_with_phase} " if has_branch else ""
-                relative = f"{self.relative.label} " if has_relative else ""
-                role = f" {self.role.label} " if self.role is not None else ""
-
-        representation = f"{spirit}{relative}{stem}{branch}{representation}{role}"
-        return representation
+        return format_six_line(
+            self.display_language,
+            self.status,
+            getattr(self, "_stem", None),
+            getattr(self, "_branch", None),
+            getattr(self, "_relative", None),
+            self.role,
+            self.spirit,
+        )
 
     @property
     def stem(self) -> HeavenlyStem:

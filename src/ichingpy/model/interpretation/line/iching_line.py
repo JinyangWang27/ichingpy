@@ -23,11 +23,4 @@ class IChingLineInterp(LineInterpretationBase):
         return value
 
     def __repr__(self) -> str:
-        representation = f"-----" if self.is_yang else f"-- --"
-        if self.is_transform:
-            if self.is_yin:
-                representation += f" X -> -----"
-            else:
-                representation += f" O -> -- --"
-
-        return representation
+        return self.status.symbol

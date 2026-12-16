@@ -30,6 +30,24 @@ class LineStatus(Enum):
             case LineStatus.CHANGING_YANG:
                 return "老阳"
 
+    @property
+    def is_changing(self) -> bool:
+        """bool: Whether the line changes (动爻)."""
+        return self in (LineStatus.CHANGING_YIN, LineStatus.CHANGING_YANG)
+
+    @property
+    def symbol(self) -> str:
+        """str: The line as text, such as "----- O -> -- --"."""
+        match self:
+            case LineStatus.CHANGING_YIN:
+                return "-- -- X -> -----"
+            case LineStatus.STATIC_YANG:
+                return "-----"
+            case LineStatus.STATIC_YIN:
+                return "-- --"
+            case LineStatus.CHANGING_YANG:
+                return "----- O -> -- --"
+
     def to_dict(self) -> dict[str, Any]:
         """Return the name, value and Chinese label, ready for JSON."""
         return {"name": self.name, "value": self.value, "label": self.label}
