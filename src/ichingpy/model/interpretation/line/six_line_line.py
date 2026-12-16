@@ -36,7 +36,6 @@ def format_six_line(
 
 
 class SixLineLineInterp(LineInterpretationBase):
-
     def __repr__(self) -> str:
         return format_six_line(
             self.display_language,

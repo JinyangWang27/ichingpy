@@ -16,7 +16,7 @@ class FourPillars:
         self.day = day
         self.hour = hour
 
-    def get_pillars(self):
+    def get_pillars(self) -> str:
         """Get the Four Pillars of Destiny."""
         return f"{self.year}年 {self.month}月 {self.day}日 {self.hour}时"
 
@@ -140,6 +140,6 @@ class FourPillars:
                 first_stem = HeavenlyStem.Ren
 
         hour_int = (to_beijing_time(dt).hour + 1) // 2 % 12 + 1
-        stem = HeavenlyStem(first_stem + hour_int - 1)
+        stem = first_stem + hour_int - 1
         branch = EarthlyBranch(hour_int)
         return SexagenaryCycle(stem, branch)

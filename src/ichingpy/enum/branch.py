@@ -4,21 +4,33 @@ from ichingpy.enum.five_phase import FivePhase
 from ichingpy.enum.mixed_enum import MixEnum
 
 COMBINATION_MAPPING: dict[str, str] = {
-    "Zi": "Chou", "Chou": "Zi",
-    "Yin": "Hai", "Hai": "Yin",
-    "Mao": "Xu", "Xu": "Mao",
-    "Chen": "You", "You": "Chen",
-    "Si": "Shen", "Shen": "Si",
-    "Wu": "Wei", "Wei": "Wu",
+    "Zi": "Chou",
+    "Chou": "Zi",
+    "Yin": "Hai",
+    "Hai": "Yin",
+    "Mao": "Xu",
+    "Xu": "Mao",
+    "Chen": "You",
+    "You": "Chen",
+    "Si": "Shen",
+    "Shen": "Si",
+    "Wu": "Wei",
+    "Wei": "Wu",
 }
 
 CLASH_MAPPING: dict[str, str] = {
-    "Zi": "Wu", "Wu": "Zi",
-    "Chou": "Wei", "Wei": "Chou",
-    "Yin": "Shen", "Shen": "Yin",
-    "Mao": "You", "You": "Mao",
-    "Chen": "Xu", "Xu": "Chen",
-    "Si": "Hai", "Hai": "Si",
+    "Zi": "Wu",
+    "Wu": "Zi",
+    "Chou": "Wei",
+    "Wei": "Chou",
+    "Yin": "Shen",
+    "Shen": "Yin",
+    "Mao": "You",
+    "You": "Mao",
+    "Chen": "Xu",
+    "Xu": "Chen",
+    "Si": "Hai",
+    "Hai": "Si",
 }
 
 THREE_HARMONY_MAPPING: dict[str, tuple[str, str, str]] = {

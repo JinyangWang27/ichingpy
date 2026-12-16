@@ -54,13 +54,13 @@ def test_line_interpretation_repr_with_both_stem_and_branch():
     "line_branch, day_pillar, expected",
     [
         # Day in 甲子旬 (甲子 itself) → void = 戌亥
-        (EarthlyBranch.Xu,  SexagenaryCycle(HeavenlyStem.Jia, EarthlyBranch.Zi),  True),
-        (EarthlyBranch.Hai, SexagenaryCycle(HeavenlyStem.Jia, EarthlyBranch.Zi),  True),
-        (EarthlyBranch.Zi,  SexagenaryCycle(HeavenlyStem.Jia, EarthlyBranch.Zi),  False),
+        (EarthlyBranch.Xu, SexagenaryCycle(HeavenlyStem.Jia, EarthlyBranch.Zi), True),
+        (EarthlyBranch.Hai, SexagenaryCycle(HeavenlyStem.Jia, EarthlyBranch.Zi), True),
+        (EarthlyBranch.Zi, SexagenaryCycle(HeavenlyStem.Jia, EarthlyBranch.Zi), False),
         # Day in 甲戌旬 (乙亥, non-旬首) → void = 申酉
         (EarthlyBranch.Shen, SexagenaryCycle(HeavenlyStem.Yi, EarthlyBranch.Hai), True),
-        (EarthlyBranch.You,  SexagenaryCycle(HeavenlyStem.Yi, EarthlyBranch.Hai), True),
-        (EarthlyBranch.Xu,   SexagenaryCycle(HeavenlyStem.Yi, EarthlyBranch.Hai), False),
+        (EarthlyBranch.You, SexagenaryCycle(HeavenlyStem.Yi, EarthlyBranch.Hai), True),
+        (EarthlyBranch.Xu, SexagenaryCycle(HeavenlyStem.Yi, EarthlyBranch.Hai), False),
     ],
 )
 def test_is_kong_wang(line_branch, day_pillar, expected):

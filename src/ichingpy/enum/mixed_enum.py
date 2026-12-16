@@ -1,14 +1,15 @@
 from enum import Enum
-from typing import Any
+from typing import Any, Self
 
 
 class MixEnum(Enum):
-    def __new__(cls, value: int, label: str):
+    def __new__(cls, value: int, label: str = "") -> Self:
         """Create a new Enum member.
 
         Args:
             value (int): The integer value of the Enum member.
-            label (str): The string label for the Enum member.
+            label (str): The string label for the Enum member. Every member sets it. The default is for type checkers,
+                which would otherwise require it when a member is looked up by value.
 
         Returns:
             obj: A new instance of the SimpleEnum.
@@ -21,7 +22,8 @@ class MixEnum(Enum):
     @property
     def value(self) -> int:
         """int: The integer value of the Enum member."""
-        return self._value_  
+        value: int = self._value_
+        return value
 
     @property
     def label(self) -> str:

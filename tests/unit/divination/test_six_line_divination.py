@@ -30,7 +30,9 @@ def test_six_line_divination_interp_has_transformed():
         (HeavenlyStem.Gui, SixSpirit.BLACK_TORTOISE),
     ],
 )
-def test_assign_spirits_starting_spirit(six_line_engine: SixLinesDivinationEngine, stem: HeavenlyStem, expected_spirit: SixSpirit):
+def test_assign_spirits_starting_spirit(
+    six_line_engine: SixLinesDivinationEngine, stem: HeavenlyStem, expected_spirit: SixSpirit
+):
     hexagram = Hexagram.from_binary([1, 1, 1, 1, 1, 1])
     six_line_engine.execute(hexagram)
     six_line_engine.assign_spirits(hexagram.interpretation, stem)

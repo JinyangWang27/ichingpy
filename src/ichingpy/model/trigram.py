@@ -70,7 +70,7 @@ class Trigram(BaseModel):
         """
         return cls(lines=[Line.random(rng) for _ in range(3)])
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return "\n".join(repr(line) for line in self.lines[::-1])
 
     @property

@@ -107,5 +107,5 @@ class IChingHexagramInterp(HexagramInterpretationBase[IChingTrigramInterp, IChin
         raise AttributeError("Transformed Hexagram interpretation not set.")
 
     @transformed.setter
-    def transformed(self, value: "IChingHexagramInterp"):
+    def transformed(self, value: "IChingHexagramInterp") -> None:
         self._transformed = value

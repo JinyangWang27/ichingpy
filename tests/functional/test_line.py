@@ -23,5 +23,5 @@ def test_line_representation(status: LineStatus, representation: str):
 )
 def test_line_transform(status: LineStatus, transformed_status: LineStatus):
     line = Line(status=status)
-    assert line.is_transform == True
+    assert line.is_transform
     assert line.get_transformed().status is transformed_status
