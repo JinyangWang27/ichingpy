@@ -81,4 +81,4 @@ class Line(BaseModel):
         Args:
             rng (Random | None): The source of random numbers. The default is the random module.
         """
-        return cls(status=LineStatus((rng or random).getrandbits(2)))
+        return cls(status=LineStatus((random if rng is None else rng).getrandbits(2)))

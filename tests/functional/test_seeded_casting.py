@@ -39,3 +39,15 @@ def test_default_still_follows_random_seed(method: Callable[..., icp.Hexagram]):
 def test_line_and_trigram_accept_rng():
     assert icp.Line.random(rng=Random(1)) == icp.Line.random(rng=Random(1))
     assert icp.Trigram.random(rng=Random(1)).value == icp.Trigram.random(rng=Random(1)).value
+
+
+class EmptyRandom(Random):
+    """A generator that is false in a condition."""
+
+    def __len__(self) -> int:
+        return 0
+
+
+@pytest.mark.parametrize("method", METHODS)
+def test_rng_that_is_false_is_still_used(method: Callable[..., icp.Hexagram]):
+    assert method(rng=EmptyRandom(42)).values == method(rng=Random(42)).values

@@ -99,7 +99,7 @@ class Hexagram(BaseModel):
             rng (Random | None): The source of random numbers. The default is the random module.
         """
         # 0: tail, 1: head
-        flip_results = [sum([1 - (rng or random).getrandbits(1) for _ in range(3)]) for _ in range(6)]
+        flip_results = [sum([1 - (random if rng is None else rng).getrandbits(1) for _ in range(3)]) for _ in range(6)]
         lines = [Line(status=LineStatus(res)) for res in flip_results]
         return cls.from_lines(lines=lines)
 
@@ -170,7 +170,7 @@ class Hexagram(BaseModel):
         # Divide all stalks into 2 piles
         # 分而二以象两
         # Each stalk goes left or right with equal chance, so the piles are of similar size.
-        left = (rng or random).getrandbits(num).bit_count()
+        left = (random if rng is None else rng).getrandbits(num).bit_count()
         left = min(max(left, 1), num - 1)
         right = num - left
 
