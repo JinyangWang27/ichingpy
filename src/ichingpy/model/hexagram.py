@@ -169,7 +169,9 @@ class Hexagram(BaseModel):
     def bian(num: int, rng: Random | None = None) -> int:
         # Divide all stalks into 2 piles
         # 分而二以象两
-        left = (rng or random).randint(1, num - 1)
+        # Each stalk goes left or right with equal chance, so the piles are of similar size.
+        left = (rng or random).getrandbits(num).bit_count()
+        left = min(max(left, 1), num - 1)
         right = num - left
 
         # Subtract a single stalk from left hand and put between little finger and ring finger
