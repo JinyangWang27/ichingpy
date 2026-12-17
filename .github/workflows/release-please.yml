@@ -78,3 +78,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG_NAME: ${{ steps.release.outputs.tag_name }}
         run: gh workflow run python-publish.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG_NAME"
+
+      - name: Dispatch docs deployment
+        if: steps.release.outputs.release_created == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ steps.release.outputs.tag_name }}
+        run: gh workflow run docs.yml --repo "$GITHUB_REPOSITORY" --ref "$TAG_NAME"
