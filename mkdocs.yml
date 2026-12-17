@@ -1,5 +1,6 @@
 site_name: "IChingPy"
 site_description: "An object-oriented Python library for working with the I-Ching with type annotations"
+site_url: https://jinyangwang27.github.io/ichingpy/
 
 theme:
         name: material
@@ -18,7 +19,9 @@ theme:
                   toggle:
                           icon: material/lightbulb
                           name: "Switch to light mode"
-        # logo: ''
+        icon:
+                logo: material/yin-yang
+                repo: fontawesome/brands/github
         features:
                 - content.tabs.link
                 - content.code.annotate
@@ -29,20 +32,15 @@ theme:
                 - navigation.instant.prefetch
                 - navigation.instant.preview
                 - navigation.instant.progress
+                - navigation.footer
                 - navigation.path
                 - navigation.top
                 - navigation.tracking
+                - search.highlight
                 - search.suggest
                 - toc.follow
-repo_name: ichingpy
+repo_name: JinyangWang27/ichingpy
 repo_url: https://github.com/JinyangWang27/ichingpy
-
-extra_css:
-        - "extra/terminal.css"
-        - "extra/tweaks.css"
-extra_javascript:
-        - "extra/feedback.js"
-        - "extra/fluff.js"
 
 nav:
         - Get Started:
@@ -56,12 +54,12 @@ nav:
 
 
         - Examples:
-                - Datetime to FourPillars (公历时间转八字): examples/four_pillars.md
-                - Export to JSON (导出为 JSON): examples/export.md
-                - Readings and charts (解卦与排盘): examples/readings.md
                 - Hexagram generation (起卦): examples/hexagram_generation.md
-                - SexagenaryCycle (天干地支): examples/sexagenary_cycle.md 
+                - Readings and charts (解卦与排盘): examples/readings.md
                 - Six Line Divination (六爻占卜): examples/six_line_engine.md
+                - Datetime to FourPillars (公历时间转八字): examples/four_pillars.md
+                - SexagenaryCycle (天干地支): examples/sexagenary_cycle.md
+                - Export to JSON (导出为 JSON): examples/export.md
 
         - API Documentation:
                 - Enum:
@@ -109,7 +107,10 @@ markdown_extensions:
         #                     class: mkdocs-plotly
         #                     format: !!python/name:mkdocs_plotly_plugin.fences.fence_plotly
 plugins:
-        - search
+        - search:
+                  lang:
+                          - en
+                          - zh
         # - plotly
         - mkdocstrings:
                   handlers:
@@ -117,3 +118,5 @@ plugins:
                                   paths: [src]
                                   options:
                                           docstring_style: google
+                                          show_root_heading: true
+                                          show_root_full_path: false

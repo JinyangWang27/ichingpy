@@ -7,26 +7,21 @@
 
 An object-oriented Python library for working with the **I-Ching** ☯️ with type annotations.
 
-## What is I-Ching (the Book of Changes)?
-The I-Ching is an ancient Chinese book of 64 hexagrams, each made of six lines that are solid (yang) or broken (yin).
+## Installation
 
-## Motivation and Goal
+```bash
+pip install ichingpy
+```
 
-Most applications (mostly divination methods) of the I-Ching are considered as superstitious. 
-In Chinese, "superstitious" is defined as: to believe blindly.
-This library demonstrates applications often regarded as superstitious, leaving it up to you to decide whether to believe in them or not.
+Python 3.12 or later is required. See [Installation](install.md) for the dependencies.
 
-These applications involve complicated logic. This library implements it in such a way that a proficient Python developer can easily understand how to perform the divination by just reading the code.
-
-[Installing Ichingpy](install.md) is as simple as: `pip install ichingpy`
+## Features
 
 - Hexagram generation from yarrow stalks, three coins or a datetime: [Hexagram generation](examples/hexagram_generation.md)
 - Four Pillars with exact solar terms: [Datetime to FourPillars](examples/four_pillars.md)
 - I-Ching readings and Six Lines charts: [Readings and charts](examples/readings.md)
 - Results as plain data: [Export to JSON](examples/export.md)
 - Chinese and English can be used as the display language. The I-Ching texts are only available in Chinese.
-
-
 
 ## IChingPy examples
 
@@ -86,4 +81,16 @@ CHILDREN Xin  (8) Hai  (12) WATER -----
 PARENTS  Xin  (8) Chou (2 ) EARTH -- -- SUBJECT
 """
 ```
-Background knowledge: How to pair [Heaven Stems](https://en.wikipedia.org/wiki/Heavenly_Stems) and [Earthly Branches](https://en.wikipedia.org/wiki/Earthly_Branches) to [Sexagenary Cycle](https://en.wikipedia.org/wiki/Sexagenary_cycle)?
+
+## What is I-Ching (the Book of Changes)?
+The I-Ching is an ancient Chinese book of 64 hexagrams, each made of six lines that are solid (yang) or broken (yin).
+
+## Motivation and Goal
+
+Most applications (mostly divination methods) of the I-Ching are considered as superstitious. 
+In Chinese, "superstitious" is defined as: to believe blindly.
+This library demonstrates applications often regarded as superstitious, leaving it up to you to decide whether to believe in them or not.
+
+These applications involve complicated logic. This library implements it in such a way that a proficient Python developer can easily understand how to perform the divination by just reading the code.
+
+Background knowledge: How to pair [Heavenly Stems](https://en.wikipedia.org/wiki/Heavenly_Stems) and [Earthly Branches](https://en.wikipedia.org/wiki/Earthly_Branches) to [Sexagenary Cycle](https://en.wikipedia.org/wiki/Sexagenary_cycle)?
