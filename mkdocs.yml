@@ -70,6 +70,8 @@ nav:
                         - FivePhase: api/enum/five_phase.md
                         - MixEnum: api/enum/mixed_enum.md
                         - LineStatus: api/enum/line_status.md
+                        - SeasonalStrength: api/enum/seasonal_strength.md
+                        - SixSpirit: api/enum/six_spirit.md
                 - Model:
                         - FourPillars: api/model/four_pillars.md
                         - Line: api/model/line.md
@@ -82,7 +84,10 @@ nav:
                                         - SixLineLineInterpretation: api/model/interpretation/line/six_line_line.md
                 - Divination:
                         - base: api/divination/base.md
+                        - IChing: api/divination/iching.md
+                        - IChingReading: api/divination/iching_reading.md
                         - SixLines: api/divination/six_lines.md
+                        - SixLinesChart: api/divination/six_lines_chart.md
 markdown_extensions:
         - tables
         - toc:

@@ -1,6 +1,6 @@
 # Datetime to FourPillars (公历时间转八字)
 
-IChingPy enables the conversion from a datetime object (Georgian calendar) into a Four Pillar object (格里历年月日时转换成八字/四柱). 
+IChingPy enables the conversion from a datetime object (Gregorian calendar) into a FourPillars object (格里历年月日时转换成八字/四柱). 
 
 ```python
 from datetime import datetime

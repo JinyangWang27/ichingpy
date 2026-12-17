@@ -1,8 +1,9 @@
 # IChingPy
 
-[![pypi](https://img.shields.io/badge/pypi-v0.1-blue)](https://pypi.org/project/ichingpy/)
+[![pypi](https://img.shields.io/pypi/v/ichingpy)](https://pypi.org/project/ichingpy/)
+[![downloads](https://img.shields.io/pypi/dm/ichingpy)](https://pypi.org/project/ichingpy/)
 [![codecov](https://codecov.io/gh/JinyangWang27/ichingpy/branch/main/graph/badge.svg?token=T27TSAL7BC)](https://codecov.io/gh/JinyangWang27/ichingpy)
-[![license](https://img.shields.io/badge/license-MIT-g)]([LICENSE](https://github.com/JinyangWang27/ichingpy/blob/main/LICENSE))
+[![license](https://img.shields.io/badge/license-MIT-g)](https://github.com/JinyangWang27/ichingpy/blob/main/LICENSE)
 
 An object-oriented Python library for working with the **I-Ching** ☯️ with type annotations.
 
@@ -15,32 +16,40 @@ Most applications (mostly divination methods) of the I-Ching are considered as s
 In Chinese, "superstitious" is defined as: to believe blindly.
 This library demonstrates applications often regarded as superstitious, leaving it up to you to decide whether to believe in them or not.
 
-These application involves complicated logics, this library implement in such a way that a proficient Python developer can easily understand how to perform those divination by just reading the code.
+These applications involve complicated logic. This library implements it in such a way that a proficient Python developer can easily understand how to perform the divination by just reading the code.
 
 [Installing Ichingpy](install.md) is as simple as: `pip install ichingpy`
 
-- Multiple languages support: both Chinese and English can be used as the display language.
+- Hexagram generation from yarrow stalks, three coins or a datetime: [Hexagram generation](examples/hexagram_generation.md)
+- Four Pillars with exact solar terms: [Datetime to FourPillars](examples/four_pillars.md)
+- I-Ching readings and Six Lines charts: [Readings and charts](examples/readings.md)
+- Results as plain data: [Export to JSON](examples/export.md)
+- Chinese and English can be used as the display language. The I-Ching texts are only available in Chinese.
 
 
 
 ## IChingPy examples
 
-Too see IChingPy at work, let's start with a simple example, creating a hexagram from datetime now.
+To see IChingPy at work, let's start with a simple example, creating a hexagram from a datetime.
 
 ```python
 from datetime import datetime
 
 import ichingpy as icp
 
-hexagram = icp.Hexagram.from_datetime(datetime.now())
+hexagram = icp.Hexagram.from_datetime(datetime(2022, 3, 31, 11))
 hexagram
 """
+蒙 -> 未济
+亨。匪我求童蒙，童蒙求我。初筮告，再三渎，渎则不告。利贞。
+山下出泉，蒙；君子以果行育德。
+-----
 -- --
 -- -- X -> -----
+-- --
 -----
------
------
------
+-- --
+六四 困蒙，吝。
 """
 ```
 
@@ -49,7 +58,7 @@ Create a Kou Hexagram (Coming to meet, 天风姤)
 gou = icp.Hexagram.from_binary([2, 1, 1, 1, 1, 1]) 
 ```
 
-Create a assigner (创建一个干支装卦器)
+Create an assigner (创建一个干支装卦器)
 ```python
 assigner = icp.SixLinesDivinationEngine()
 assigner.execute(gou) 
