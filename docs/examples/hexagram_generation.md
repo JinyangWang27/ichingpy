@@ -1,6 +1,6 @@
 # Hexagram generation (起卦)
 
-IChingPy Supports different classical methods for generating a hexagram.
+IChingPy supports different classical methods for generating a hexagram.
 The default explanation/divination is provided using the text and image from I-Ching.
 ## From 50 yarrow stalks (蓍草起卦)
 ```python
@@ -21,7 +21,7 @@ hexagram
 """
 ```
 
-The default display language is Chinese. Switch to English. 
+The default display language is Chinese. Switch to English:
 ```python
 import ichingpy as icp
 icp.set_language("en")
@@ -64,9 +64,9 @@ You can create any Hexagram using "binary" input
 hexagram = icp.Hexagram.from_binary([1, 1, 1, 0, 0, 0])
 ```
 
-- 0: CHANGING_YIN，unbroken line, will change (老阴/太阴)
+- 0: CHANGING_YIN, broken line, will change (老阴/太阴)
 - 1: STATIC_YANG, unbroken line  (少阳)
 - 2: STATIC_YIN, broken line (少阴)
-- 3: CHANGING_YANG, broken line, will change (老阳， 太阳)
+- 3: CHANGING_YANG, unbroken line, will change (老阳/太阳)
 
 See [LineStatus](../api/enum/line_status.md) for explanation of the numbers.
