@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/JinyangWang27/ichingpy/compare/0.3.0...0.3.1) (2026-12-17)
+
+
+### Documentation
+
+* update the READMEs and docs for 0.3.0 ([#43](https://github.com/JinyangWang27/ichingpy/issues/43)) ([9bf77c3](https://github.com/JinyangWang27/ichingpy/commit/9bf77c3d47e3f07c3f5488b20f52f665be4d017e))
+
 ## [0.3.0](https://github.com/JinyangWang27/ichingpy/compare/0.2.0...0.3.0) (2026-12-16)
 
 
