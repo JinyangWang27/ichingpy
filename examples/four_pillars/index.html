@@ -10,15 +10,20 @@
       
       
       
+        <link rel="canonical" href="https://jinyangwang27.github.io/ichingpy/examples/four_pillars/">
       
-        <link rel="prev" href="../../install/">
+      
+        <link rel="prev" href="../six_line_engine/">
       
       
-        <link rel="next" href="../hexagram_generation/">
+        <link rel="next" href="../sexagenary_cycle/">
+      
+      
+        
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.50">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -26,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.a40c8224.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -50,15 +55,10 @@
     
       <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
-      <link rel="stylesheet" href="../../extra/terminal.css">
-    
-      <link rel="stylesheet" href="../../extra/tweaks.css">
-    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
-    
     
     
   </head>
@@ -97,7 +97,7 @@
     <a href="../.." title="IChingPy" class="md-header__button md-logo" aria-label="IChingPy" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8 8 8 0 0 0 8 8 4 4 0 0 1-4-4 4 4 0 0 1 4-4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 2.5A1.5 1.5 0 0 1 13.5 8 1.5 1.5 0 0 1 12 9.5 1.5 1.5 0 0 1 10.5 8 1.5 1.5 0 0 1 12 6.5m0 8a1.5 1.5 0 0 0-1.5 1.5 1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5 1.5 1.5 0 0 0-1.5-1.5"/></svg>
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -152,11 +152,13 @@
     
     
     
-      <label class="md-header__button md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-      </label>
-      <div class="md-search" data-md-component="search" role="dialog">
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
@@ -190,16 +192,17 @@
     </div>
   </div>
 </div>
+      
     
     
       <div class="md-header__source">
         <a href="https://github.com/JinyangWang27/ichingpy" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
-    ichingpy
+    JinyangWang27/ichingpy
   </div>
 </a>
       </div>
@@ -222,11 +225,13 @@
   
   
   
+  
     
     
       <li class="md-tabs__item">
         <a href="../.." class="md-tabs__link">
           
+  
   
   Get Started
 
@@ -239,14 +244,16 @@
         
   
   
+  
     
   
   
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="./" class="md-tabs__link">
+        <a href="../hexagram_generation/" class="md-tabs__link">
           
+  
   
   Examples
 
@@ -260,9 +267,11 @@
   
   
   
+  
     
     
       
+  
   
   
   
@@ -271,6 +280,7 @@
       <li class="md-tabs__item">
         <a href="../../api/enum/stem/" class="md-tabs__link">
           
+  
   
   API Documentation
 
@@ -308,7 +318,7 @@
     <a href="../.." title="IChingPy" class="md-nav__button md-logo" aria-label="IChingPy" data-md-component="logo">
       
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8 8 8 0 0 0 8 8 4 4 0 0 1-4-4 4 4 0 0 1 4-4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 2.5A1.5 1.5 0 0 1 13.5 8 1.5 1.5 0 0 1 12 9.5 1.5 1.5 0 0 1 10.5 8 1.5 1.5 0 0 1 12 6.5m0 8a1.5 1.5 0 0 0-1.5 1.5 1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5 1.5 1.5 0 0 0-1.5-1.5"/></svg>
 
     </a>
     IChingPy
@@ -318,10 +328,10 @@
       <a href="https://github.com/JinyangWang27/ichingpy" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
-    ichingpy
+    JinyangWang27/ichingpy
   </div>
 </a>
     </div>
@@ -334,6 +344,7 @@
   
   
   
+    
     
     
     
@@ -351,9 +362,16 @@
           <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Get Started
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -362,7 +380,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_1">
             <span class="md-nav__icon md-icon"></span>
-            Get Started
+            
+  
+    Get Started
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -376,30 +398,16 @@
       <a href="../.." class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Welcome to IChingPy
-  </span>
   
 
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../books/en/RichardWilhelm/foreword_CG_Jung/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    Foreword by Carl Jung
+    
   </span>
+  
   
 
       </a>
@@ -418,9 +426,16 @@
       <a href="../../install/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Installation
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -444,6 +459,7 @@
   
   
   
+    
     
     
     
@@ -464,9 +480,16 @@
           <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Examples
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -475,40 +498,13 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
-            Examples
+            
+  
+    Examples
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  <span class="md-ellipsis">
-    Datetime to FourPillars (公历时间转八字)
-  </span>
-  
-
-      </a>
-      
-    </li>
-  
-
-              
             
               
                 
@@ -520,9 +516,16 @@
       <a href="../hexagram_generation/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Hexagram generation (起卦)
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -538,12 +541,19 @@
   
   
     <li class="md-nav__item">
-      <a href="../sexagenary_cycle/" class="md-nav__link">
+      <a href="../readings/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
-    SexagenaryCycle (天干地支)
+    
+  
+    Readings and charts (解卦与排盘)
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -562,9 +572,193 @@
       <a href="../six_line_engine/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Six Line Divination (六爻占卜)
+  
+
+    
   </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datetime to FourPillars (公历时间转八字)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datetime to FourPillars (公历时间转八字)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Page contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Page contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#day-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Day boundary (换日)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-zones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time zones (时区)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dates-before-15-october-1582-15821015" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dates before 15 October 1582 (1582年10月15日以前)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#month_adjust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        month_adjust
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sexagenary_cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SexagenaryCycle (天干地支)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export to JSON (导出为 JSON)
+  
+
+    
+  </span>
+  
   
 
       </a>
@@ -589,6 +783,7 @@
     
     
     
+    
       
       
     
@@ -603,9 +798,16 @@
           <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     API Documentation
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -614,7 +816,11 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            API Documentation
+            
+  
+    API Documentation
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -624,6 +830,7 @@
   
   
   
+    
     
     
     
@@ -641,9 +848,16 @@
           <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Enum
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -652,7 +866,11 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3_1">
             <span class="md-nav__icon md-icon"></span>
-            Enum
+            
+  
+    Enum
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -666,9 +884,16 @@
       <a href="../../api/enum/stem/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     HeavenlyStem
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -687,9 +912,16 @@
       <a href="../../api/enum/branch/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     EarthlyBranch
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -708,9 +940,16 @@
       <a href="../../api/enum/five_phase/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     FivePhase
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -729,9 +968,16 @@
       <a href="../../api/enum/mixed_enum/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     MixEnum
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -750,9 +996,72 @@
       <a href="../../api/enum/line_status/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     LineStatus
+  
+
+    
   </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/seasonal_strength/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SeasonalStrength
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/six_spirit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SixSpirit
+  
+
+    
+  </span>
+  
   
 
       </a>
@@ -778,6 +1087,7 @@
     
     
     
+    
       
       
     
@@ -792,9 +1102,16 @@
           <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Model
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -803,7 +1120,11 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3_2">
             <span class="md-nav__icon md-icon"></span>
-            Model
+            
+  
+    Model
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -817,9 +1138,16 @@
       <a href="../../api/model/four_pillars/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     FourPillars
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -838,9 +1166,16 @@
       <a href="../../api/model/line/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Line
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -859,9 +1194,16 @@
       <a href="../../api/model/trigram/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Trigram
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -880,9 +1222,16 @@
       <a href="../../api/model/hexagram/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     Hexagram
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -901,9 +1250,16 @@
       <a href="../../api/model/sexagenary_cycle/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     SexagenaryCycle
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -918,6 +1274,7 @@
   
   
   
+    
     
     
     
@@ -935,9 +1292,16 @@
           <label class="md-nav__link" for="__nav_3_2_6" id="__nav_3_2_6_label" tabindex="0">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Interpretations
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -946,7 +1310,11 @@
         <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_6_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3_2_6">
             <span class="md-nav__icon md-icon"></span>
-            Interpretations
+            
+  
+    Interpretations
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -960,9 +1328,16 @@
       <a href="../../api/model/interpretation/base/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     BaseInterpretation
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -977,6 +1352,7 @@
   
   
   
+    
     
     
     
@@ -994,9 +1370,16 @@
           <label class="md-nav__link" for="__nav_3_2_6_2" id="__nav_3_2_6_2_label" tabindex="0">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Line
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -1005,7 +1388,11 @@
         <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_2_6_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3_2_6_2">
             <span class="md-nav__icon md-icon"></span>
-            Line
+            
+  
+    Line
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1019,9 +1406,16 @@
       <a href="../../api/model/interpretation/line/six_line_line/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     SixLineLineInterpretation
+  
+
+    
   </span>
+  
   
 
       </a>
@@ -1063,6 +1457,7 @@
     
     
     
+    
       
       
     
@@ -1077,9 +1472,16 @@
           <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
             
   
+  
   <span class="md-ellipsis">
+    
+  
     Divination
+  
+
+    
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
@@ -1088,7 +1490,11 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3_3">
             <span class="md-nav__icon md-icon"></span>
-            Divination
+            
+  
+    Divination
+  
+
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1102,9 +1508,72 @@
       <a href="../../api/divination/base/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     base
+  
+
+    
   </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/iching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IChing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/iching_reading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IChingReading
+  
+
+    
+  </span>
+  
   
 
       </a>
@@ -1123,9 +1592,44 @@
       <a href="../../api/divination/six_lines/" class="md-nav__link">
         
   
+  
   <span class="md-ellipsis">
+    
+  
     SixLines
+  
+
+    
   </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/six_lines_chart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SixLinesChart
+  
+
+    
+  </span>
+  
   
 
       </a>
@@ -1171,6 +1675,58 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Page contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#day-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Day boundary (换日)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-zones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time zones (时区)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dates-before-15-october-1582-15821015" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dates before 15 October 1582 (1582年10月15日以前)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#month_adjust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        month_adjust
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -1179,16 +1735,24 @@
           
           
             <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
+              
               <article class="md-content__inner md-typeset">
                 
                   
+
 
   
   
 
 
 <h1 id="datetime-to-fourpillars">Datetime to FourPillars (公历时间转八字)<a class="headerlink" href="#datetime-to-fourpillars" title="Permanent link">&para;</a></h1>
-<p>IChingPy enables the conversion from a datetime object (Georgian calendar) into a Four Pillar object (格里历年月日时转换成八字/四柱). </p>
+<p>IChingPy enables the conversion from a datetime object (Gregorian calendar) into a FourPillars object (格里历年月日时转换成八字/四柱). </p>
 <div class="language-python highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">ichingpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">icp</span>
@@ -1200,22 +1764,32 @@
 <div class="language-python highlight"><pre><span></span><code><span class="n">ba_zi</span>
 <span class="c1">#&gt; 庚辰 癸未 甲戌 庚午</span>
 </code></pre></div></p>
-<p>The first day of each month in the FourPillars calendar (the solar term in the first half of each month) may not be accurate: precise conversion requires calculating the relative position of the sun and the earth in the ecliptic plane. <a href="https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.ht">The Hong Kong Observatory</a> is the only website that provides publicly accurate solar term dates.</p>
-<p>For example, in 2025, the Beginning of Spring (Lichun) is one day earlier, on February 3rd, instead of the usual February 4th.</p>
-<p>干支记月的每月第一天（每个月上半月的节气），附近的转换可能不准：准确的转换需要计算黄道面中日地相对位置。
-<a href="https://www.hko.gov.hk/sc/gts/astronomy/Solar_Term.htm">香港天文台</a>是唯一提供公开准确的节气日期的网站。</p>
-<p>For example, the Beginning of Spring in 2025 is on the Feb. 3, instead of Feb. 4</p>
-<p>例如，2025年立春提前一天，在2月3日，而不是平时的2月4日，
-<div class="language-python highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">icp</span><span class="o">.</span><span class="n">FourPillars</span><span class="o">.</span><span class="n">from_datetime</span><span class="p">(</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
-<span class="n">甲辰</span> <span class="n">丁丑</span> <span class="n">癸卯</span> <span class="n">戊午</span>
-</code></pre></div>
-The parameter <em>month_adjust</em> can be used to adjust the month pillar (the year pillar will be adjusted accordingly).</p>
-<p>此时，可以使用以下参数来调整年月干支
-<div class="language-python highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">icp</span><span class="o">.</span><span class="n">FourPillars</span><span class="o">.</span><span class="n">from_datetime</span><span class="p">(</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">month_adjust</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>   
-<span class="n">乙巳</span> <span class="n">戊寅</span> <span class="n">癸卯</span> <span class="n">戊午</span>
+<p>The year pillar changes at the exact moment of the Beginning of Spring (Lichun), and the month pillar at the exact moment of each month's first solar term. The times come from <a href="https://pypi.org/project/lunar-lite/">lunar-lite</a>.</p>
+<p>年柱在立春的准确时刻更换，月柱在每个节的准确时刻更换。节气时刻由 <a href="https://pypi.org/project/lunar-lite/">lunar-lite</a> 计算。</p>
+<p>For example, in 2025 the Beginning of Spring is on February 3rd at 22:10, not on the usual February 4th.</p>
+<p>例如，2025年立春在2月3日22:10，而不是平时的2月4日：
+<div class="language-python highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">icp</span><span class="o">.</span><span class="n">FourPillars</span><span class="o">.</span><span class="n">from_datetime</span><span class="p">(</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">甲辰</span> <span class="n">丁丑</span> <span class="n">癸卯</span> <span class="n">癸亥</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">icp</span><span class="o">.</span><span class="n">FourPillars</span><span class="o">.</span><span class="n">from_datetime</span><span class="p">(</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">乙巳</span> <span class="n">戊寅</span> <span class="n">癸卯</span> <span class="n">癸亥</span>
 </code></pre></div></p>
-<p>If the Beginning of Spring falls on Feb. 5, then <em>month_adjust=-1</em></p>
-<p>若立春在2月5日，则 month_adjust=-1</p>
+<h2 id="day-boundary">Day boundary (换日)<a class="headerlink" href="#day-boundary" title="Permanent link">&para;</a></h2>
+<p>The day pillar changes at 23:00, the start of the Zi hour.</p>
+<p>日柱在23:00（子时开始）更换：
+<div class="language-python highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">icp</span><span class="o">.</span><span class="n">FourPillars</span><span class="o">.</span><span class="n">from_datetime</span><span class="p">(</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">丙午</span> <span class="n">庚子</span> <span class="n">甲子</span> <span class="n">乙亥</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">icp</span><span class="o">.</span><span class="n">FourPillars</span><span class="o">.</span><span class="n">from_datetime</span><span class="p">(</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">丙午</span> <span class="n">庚子</span> <span class="n">乙丑</span> <span class="n">丙子</span>
+</code></pre></div></p>
+<h2 id="time-zones">Time zones (时区)<a class="headerlink" href="#time-zones" title="Permanent link">&para;</a></h2>
+<p>A datetime without a time zone is Beijing time (UTC+8). A datetime with a time zone is converted to Beijing time first. To use local clock time or true solar time instead, pass that time without a time zone.</p>
+<p>没有时区的时间按北京时间（UTC+8）处理，带时区的时间会先换算成北京时间。如需使用当地时间或真太阳时，请传入不带时区的相应时间。</p>
+<h2 id="dates-before-15-october-1582-15821015">Dates before 15 October 1582 (1582年10月15日以前)<a class="headerlink" href="#dates-before-15-october-1582-15821015" title="Permanent link">&para;</a></h2>
+<p>Python's datetime uses the Gregorian calendar for all years, so convert Julian calendar dates to Gregorian before calling. Solar terms are calculated from the position of the sun; calendars published at the time may have used other dates.</p>
+<p>Python 的 datetime 在所有年份都使用格里历，因此儒略历日期需要先换算成格里历。节气按太阳的位置计算，可能与当时颁行的历书不同。</p>
+<h2 id="month_adjust">month_adjust<a class="headerlink" href="#month_adjust" title="Permanent link">&para;</a></h2>
+<p><em>month_adjust</em> moves the month pillar by a number of months, and in February also the year pillar. It was needed when the solar terms were approximate, and normally is not needed now. Remove it from existing code unless you want to override the calculated month.</p>
+<p><em>month_adjust</em> 用来调整月柱（2月时年柱也会一起调整）。以前节气日期是近似值，所以需要它，现在一般不再需要。除非想改变计算出的月柱，否则请从现有代码中删除。</p>
 
 
 
@@ -1248,6 +1822,46 @@ The parameter <em>month_adjust</em> can be used to adjust the month pillar (the 
       
         <footer class="md-footer">
   
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../six_line_engine/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Six Line Divination (六爻占卜)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Six Line Divination (六爻占卜)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../sexagenary_cycle/" class="md-footer__link md-footer__link--next" aria-label="Next: SexagenaryCycle (天干地支)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                SexagenaryCycle (天干地支)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
@@ -1272,14 +1886,13 @@ The parameter <em>month_adjust</em> can be used to adjust the month pillar (the 
       <div class="md-progress" data-md-component="progress" role="progressbar"></div>
     
     
-    <script id="__config" type="application/json">{"base": "../..", "features": ["content.tabs.link", "content.code.annotate", "content.code.copy", "announce.dismiss", "navigation.tabs", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.preview", "navigation.instant.progress", "navigation.path", "navigation.top", "navigation.tracking", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link", "content.code.annotate", "content.code.copy", "announce.dismiss", "navigation.tabs", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.preview", "navigation.instant.progress", "navigation.footer", "navigation.path", "navigation.top", "navigation.tracking", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.60a45f97.min.js"></script>
-      
-        <script src="../../extra/feedback.js"></script>
-      
-        <script src="../../extra/fluff.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>
