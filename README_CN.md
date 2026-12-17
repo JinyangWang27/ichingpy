@@ -1,9 +1,9 @@
 
 # 易经Python库
 
-[![pypi](https://img.shields.io/badge/pypi-v0.1-blue)](https://pypi.org/project/ichingpy/)
+[![pypi](https://img.shields.io/pypi/v/ichingpy)](https://pypi.org/project/ichingpy/)
 [![codecov](https://codecov.io/gh/JinyangWang27/ichingpy/branch/main/graph/badge.svg?token=T27TSAL7BC)](https://codecov.io/gh/JinyangWang27/ichingpy)
-[![license](https://img.shields.io/badge/license-MIT-g)]([LICENSE](https://github.com/JinyangWang27/ichingpy/blob/main/LICENSE))
+[![license](https://img.shields.io/badge/license-MIT-g)](https://github.com/JinyangWang27/ichingpy/blob/main/LICENSE)
 
 [English README](https://github.com/JinyangWang27/ichingpy/blob/main/README.md)
 
@@ -16,21 +16,25 @@
 ## 简介
 使用Python类型提示所构建的易经概念。基于规律的代码实现，无需硬编码映射。用纯Python定义哲学概念。
 
-中华传统文化输出，目前代码主要由英语实现，后续将推出汉语版本。
+中华传统文化输出，代码主要由英语实现，显示语言支持汉语和英语。
 
 作者认为周易希望人们法天效地，根据自然规律来指导为人处事。因此更应注重对卦象的理解，占卜仅供娱乐。
 如有需求，在本库完成之前，作者提供解卦服务（六爻）。
 
 ### 特点
 
-1. 支持多种方法生成卦象（蓍草，铜钱，八字）
-2. 由同余类实现的天干地支算术运算
-3. 解释卦象含义（TODO）
-4. 根据易经进行占卜（增删卜易 TODO）
+1. 支持多种方法生成卦象（蓍草，铜钱，八字），可设置随机种子以重复结果
+2. 公历转八字，使用准确的节气时刻
+3. 由同余类实现的天干地支算术运算
+4. 解卦：根据动爻数量选出断语
+5. 六爻排盘：六亲、世应、六神、空亡
+6. 使用 `to_dict()` 导出为 JSON
 
 ## 安装
 
 > pip install ichingpy
+
+需要 Python 3.12 或更高版本。从旧版本升级时，请先查看[更新日志](https://github.com/JinyangWang27/ichingpy/blob/main/CHANGELOG.md)。
 
 
 ## 帮助
@@ -47,7 +51,13 @@ import ichingpy as icp
 如遇命令行界面汉字显示问题，使用[chcp](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chcp)命令
 > chcp 936
 
-切换显示语言至汉语。
+切换显示语言至英语（卦辞和爻辞只有中文）：
+
+```python
+icp.set_language("en")
+```
+
+以下示例使用默认的汉语显示。
 
 ### 公历（格里历）转八字
 
@@ -121,6 +131,47 @@ icp.Hexagram.from_three_coins()
 icp.Hexagram.from_yarrow_stalks()
 ```
 
+#### 可重复的结果
+
+随机起卦的方法可以传入 `rng`，相同的种子得到相同的卦。
+```python
+from random import Random
+icp.Hexagram.from_three_coins(rng=Random(42))
+```
+
+### 解卦与排盘
+`interpret()` 返回完整的只读结果，不会修改卦象。
+
+```python
+dt = datetime(2022, 3, 31, 11, 0, 0)
+hexagram = icp.Hexagram.from_datetime(dt)
+
+reading = icp.IChingDivinationEngine().interpret(hexagram)
+for text in reading.judgement:
+    print(text.hexagram, text.line, text.text)
+#> 蒙 六四 困蒙，吝。
+```
+
+六神和空亡需要日柱 `day_pillar`。
+```python
+day_pillar = icp.FourPillars.from_datetime(dt).day
+chart = icp.SixLinesDivinationEngine().interpret(hexagram, day_pillar=day_pillar)
+print(chart)
+#> 白虎 父母 丙 寅木 -----
+#> 腾蛇 官鬼 丙 子水 -- --
+#> 勾陈 子孙 丙 戌土 -- -- X -> ----- 世
+#> 朱雀 兄弟 戊 午火 -- --
+#> 青龙 子孙 戊 辰土 -----
+#> 玄武 父母 戊 寅木 -- -- 应
+```
+`chart.transformed` 是变卦的排盘。
+
+导出为 JSON：
+```python
+import json
+json.dumps(chart.to_dict(), ensure_ascii=False)
+```
+
 ### 装卦，纳干支
 创建一个天风姤卦，无动爻
 ```python
@@ -140,8 +191,8 @@ gou
 创建一个干支装卦器，装卦
 ```python
 engine = icp.SixLinesDivinationEngine()
-engine.execute(gou)  
-#> gou
+engine.execute(gou)
+gou
 #> 父母 壬 戌土 -----
 #> 兄弟 壬 申金 -----
 #> 官鬼 壬 午火 ----- 应 

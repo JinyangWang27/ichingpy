@@ -1,7 +1,7 @@
 # I-Ching Python
-[![pypi](https://img.shields.io/badge/pypi-v0.1-blue)](https://pypi.org/project/ichingpy/)
+[![pypi](https://img.shields.io/pypi/v/ichingpy)](https://pypi.org/project/ichingpy/)
 [![codecov](https://codecov.io/gh/JinyangWang27/ichingpy/branch/main/graph/badge.svg?token=T27TSAL7BC)](https://codecov.io/gh/JinyangWang27/ichingpy)
-[![license](https://img.shields.io/badge/license-MIT-g)]([LICENSE](https://github.com/JinyangWang27/ichingpy/blob/main/LICENSE))
+[![license](https://img.shields.io/badge/license-MIT-g)](https://github.com/JinyangWang27/ichingpy/blob/main/LICENSE)
 
 [汉语文档由此](https://github.com/JinyangWang27/ichingpy/blob/main/README_CN.md)
 
@@ -12,15 +12,19 @@ Pattern-based implementation without hard-coded mappings. Define how philosophic
 
 Features
 
-1. Generating hexagrams using multiple methods (yarrow stalks, three coins, datetime), 
-2. Arithmetic operations on Heavenly Stems and Earthly Branches (干支)
-3. Multi-language support (Chinese and English)
-3. Interpreting meanings of hexagrams   (TODO)
-4. Performing divination based on the I-Ching (TODO)
+1. Generating hexagrams using multiple methods (yarrow stalks, three coins, datetime), with optional seeds for repeatable results
+2. Converting a datetime to Four Pillars (八字), using exact solar terms
+3. Arithmetic operations on Heavenly Stems and Earthly Branches (干支)
+4. I-Ching readings (解卦), with the judgement chosen by the number of changing lines
+5. Six Lines charts (六爻排盘), with relatives, roles, spirits and void lines
+6. Export to JSON with `to_dict()`
+7. Chinese and English display. The I-Ching texts are only available in Chinese.
 
 ## Installation
 
 > pip install ichingpy
+
+Python 3.12 or later is required. When upgrading from an earlier version, see the [changelog](https://github.com/JinyangWang27/ichingpy/blob/main/CHANGELOG.md).
 
 ## Help
 
@@ -28,54 +32,96 @@ See [Documentation](https://jinyangwang27.github.io/ichingpy/) for more details.
 
 ## A Simple Example
 
+The default display language is Chinese. Switch to English:
+
 ```python
 import ichingpy as icp
 icp.set_language("en")
 ```
+
+#### Generate a hexagram (起卦)
+
+```python
+from datetime import datetime
+from random import Random
+
+icp.Hexagram.from_yarrow_stalks()
+icp.Hexagram.from_three_coins(rng=Random(42))  # the same seed gives the same hexagram
+
+dt = datetime(2022, 3, 31, 11)
+hexagram = icp.Hexagram.from_datetime(dt)
+```
+
+#### I-Ching reading (解卦)
+
+```python
+reading = icp.IChingDivinationEngine().interpret(hexagram)
+print(reading)
+"""
+蒙 -> 未济
+亨。匪我求童蒙，童蒙求我。初筮告，再三渎，渎则不告。利贞。
+山下出泉，蒙；君子以果行育德。
+-----
+-- --
+-- -- X -> -----
+-- --
+-----
+-- --
+六四 困蒙，吝。
+"""
+```
+
+`reading.judgement` has the texts that decide the judgement.
+
+#### Six Lines chart (装卦、纳甲)
+
+The day pillar is needed for the spirits (六神) and void lines (空亡).
+
+```python
+day_pillar = icp.FourPillars.from_datetime(dt).day
+chart = icp.SixLinesDivinationEngine().interpret(hexagram, day_pillar=day_pillar)
+print(chart.render(lang="en"))
+"""
+WHITE_TIGER    PARENTS  Bing (3) Yin  (3 ) WOOD  -----
+FLYING_SNAKE   OFFICIALSBing (3) Zi   (1 ) WATER -- --
+HOOK_KIRIN     CHILDREN Bing (3) Xu   (11) EARTH -- -- X -> ----- SUBJECT
+VERMILION_BIRD SIBLINGS Wu   (5) Wu   (7 ) FIRE  -- --
+AZURE_DRAGON   CHILDREN Wu   (5) Chen (5 ) EARTH -----
+BLACK_TORTOISE PARENTS  Wu   (5) Yin  (3 ) WOOD  -- -- OBJECT
+"""
+```
+
+`chart.transformed` is the chart of the transformed hexagram (变卦).
+
+#### Export to JSON
+
+Readings, charts, hexagrams and pillars all have `to_dict()`.
+
+```python
+import json
+
+json.dumps(chart.to_dict(), ensure_ascii=False)
+```
+
 #### Arithmetic operations on Heavenly Stems and Earthly Branches (干支)
 
 ```python
 icp.HeavenlyStem.Jia + 1
-<HeavenlyStem.Yi: 2>
+#> <HeavenlyStem.Yi: 2>
 
 gui = icp.HeavenlyStem.Gui
 jia = icp.HeavenlyStem.Jia
-jia + gui 
+jia + gui
 #> <HeavenlyStem.Jia: 1>
 ```
 
 ```python
-jia = icp.HeavenlyStem.Jia 
 zi = icp.EarthlyBranch.Zi
 jia_zi = icp.SexagenaryCycle(jia, zi)
 jia_zi
-#> Jia Zi
-jia_zi+1
-#> Yi Chou
-jia_zi+60
-#> Jia Zi
-```
-#### Assign Stem and Branch to a hexagram (装卦、纳甲)
-```python
-gou = icp.Hexagram.from_binary([2, 1, 1, 1, 1, 1]) 
-gou
-"""
------
------
------
------
------
--- --
-"""
-assigner = icp.SixLinesDivinationEngine()
-assigner.execute(gou) 
-gou
-"""
-PARENTS  Ren  (9) Xu   (11) EARTH -----
-SIBLINGS Ren  (9) Shen (9 ) METAL -----
-OFFICIALSRen  (9) Wu   (7 ) FIRE  ----- OBJECT
-SIBLINGS Xin  (8) You  (10) METAL -----
-CHILDREN Xin  (8) Hai  (12) WATER -----
-PARENTS  Xin  (8) Chou (2 ) EARTH -- -- SUBJECT
-"""
+#> Jia(1) Zi(1)
+jia_zi + 1
+#> Yi(2) Chou(2)
+jia_zi + 60
+#> Jia(1) Zi(1)
 ```
