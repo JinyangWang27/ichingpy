@@ -1,13 +1,32 @@
 from ichingpy.divination import (
+    EarthGrowth,
     IChingDivinationEngine,
     IChingReading,
     ScatterRule,
     SixLinesChart,
     SixLinesDivinationEngine,
+    SixLinesLoneLine,
     SixLinesRules,
+    SixLinesThreeHarmony,
+    TrigramReversal,
     VoidDayClash,
 )
-from ichingpy.enum import DayClash, EarthlyBranch, HeavenlyStem, LineStatus, SeasonalStrength, SixSpirit, VoidKind
+from ichingpy.enum import (
+    ChangeRelation,
+    Combination,
+    DayClash,
+    EarthlyBranch,
+    GrowthStage,
+    HeavenlyStem,
+    HexagramHarmony,
+    LineStatus,
+    LoneLine,
+    Progression,
+    Recitation,
+    SeasonalStrength,
+    SixSpirit,
+    VoidKind,
+)
 from ichingpy.model import FourPillars, Hexagram, Line, SexagenaryCycle, Trigram
 from ichingpy.model.interpretation.line.six_line_line import SixLineLineInterp
 
@@ -34,6 +53,17 @@ __all__ = [
     "ScatterRule",
     "DayClash",
     "VoidKind",
+    "GrowthStage",
+    "ChangeRelation",
+    "Progression",
+    "Recitation",
+    "Combination",
+    "HexagramHarmony",
+    "LoneLine",
+    "EarthGrowth",
+    "TrigramReversal",
+    "SixLinesThreeHarmony",
+    "SixLinesLoneLine",
     "IChingReading",
     "FourPillars",
     "SeasonalStrength",

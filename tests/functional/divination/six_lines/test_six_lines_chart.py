@@ -181,10 +181,23 @@ def test_render_matches_execute_and_takes_the_language_per_call():
     hexagram = icp.Hexagram.from_binary([3, 1, 1, 1, 1, 3])  # 乾 -> 大过: all five relatives, so no hidden lines
     chart = engine.interpret(hexagram)
     engine.execute(hexagram)
-    assert chart.render() == str(chart) == str(hexagram)
+    assert chart.render() == str(chart)
+
+    def without_change_marks(text: str, language: Language) -> list[str]:
+        # The chart adds the marks of a changing line (here 化退神 and 化进神); the hexagram does not
+        return [
+            line.removesuffix(" ".join(chart_line.render_change_marks(language))).rstrip()
+            for line, chart_line in zip(text.splitlines(), chart.lines[::-1])
+        ]
+
+    assert without_change_marks(chart.render(), Language.CHINESE) == [
+        line.rstrip() for line in str(hexagram).splitlines()
+    ]
     icp.set_language("en")
     try:
-        assert chart.render(lang="en") == str(hexagram)
+        assert without_change_marks(chart.render(lang="en"), Language.ENGLISH) == [
+            line.rstrip() for line in str(hexagram).splitlines()
+        ]
         assert chart.render(lang="zh") != str(hexagram)
     finally:
         icp.set_language("zh")
@@ -211,8 +224,28 @@ def test_chart_to_dict():
         "is_month_broken": None,
         "day_clash": None,
         "void_kind": None,
+        "day_stage": {"name": "PEAK", "value": 5, "label": "帝旺"},  # 水土旺在子
+        "day_combination": None,
+        "month_combination": None,
+        "combined_by": [],
+        "change_relation": None,
+        "progression": None,
+        "change_stage": None,
+        "recitation": None,
+        "changes_into_combination": None,
     }
+    # The first line, 甲子, changes into 辛丑: 丑 earth overcomes 子 water, and 子 and 丑 combine
+    assert result["lines"][0]["day_combination"] is None
+    assert result["lines"][0]["change_relation"]["label"] == "回头克"
+    assert result["lines"][0]["changes_into_combination"] is True
+    assert result["lines"][0]["recitation"] is None
     assert result["month_pillar"] is None
+    assert result["harmony"] == {"name": "CLASH", "value": 1, "label": "六冲"}
+    assert result["inner_recitation"] is None and result["outer_recitation"] is None
+    assert result["three_harmonies"] == []
+    assert result["lone_line"] == {"kind": {"name": "MOVING", "value": 1, "label": "独发"}, "position": 1}
+    assert result["transformed"]["harmony"] is None
+    assert result["transformed"]["lone_line"] is None
     assert result["transformed"]["lines"][0]["branch"]["label"] == "丑"
 
 

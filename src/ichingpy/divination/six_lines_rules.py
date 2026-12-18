@@ -1,5 +1,6 @@
 from pydantic import BaseModel, ConfigDict
 
+from ichingpy.enum.growth_stage import GrowthStage
 from ichingpy.enum.mixed_enum import MixEnum
 from ichingpy.enum.seasonal_strength import SeasonalStrength
 
@@ -37,12 +38,41 @@ class ScatterRule(MixEnum):
     """No changing line is scattered."""
 
 
+class EarthGrowth(MixEnum):
+    """Where the stages of growth (十二长生) of 土 start."""
+
+    WITH_WATER = 1, "水土同宫"
+    """土 follows 水: 长生在申, 旺在子, 墓在辰, 绝在巳.
+
+    《增删卜易》生旺墓绝章: "水、土长生在申……古以土爻长生在申，又曰土长生在寅，无处考证……故知土长生于申，旺于子也。"
+    """
+    WITH_FIRE = 2, "火土同宫"
+    """土 follows 火: 长生在寅, 旺在午, 墓在戌, 绝在亥, as in the verse "火土长生寅上排"."""
+
+
+class TrigramReversal(MixEnum):
+    """Which changes of a trigram are 反吟."""
+
+    BRANCH_CLASH = 1, "爻支相冲"
+    """Every line of the trigram changes into the branch that clashes it. Only 坤 and 巽 do so.
+
+    All of the trigram examples in 《增删卜易》反伏章 are of this kind: 升变观 (内外反吟), 观变坤 (外卦反吟), 巽变观
+    (内卦反吟), 比之井 (内卦反吟) and 临之中孚 (外卦反吟).
+    """
+    DIRECTION = 2, "方位相冲"
+    """The trigram changes into the trigram opposite it in the 后天 arrangement: 乾巽, 坎离, 艮坤 or 震兑.
+
+    《卜筮正宗》反吟卦定例: "卦有反吟，卦变相冲也……此乾巽二卦相冲反吟卦也。"
+    """
+
+
 class SixLinesRules(BaseModel):
-    """The conventions for the effects of the month and the day on the lines, where schools differ.
+    """The conventions of a chart where schools differ.
 
     The defaults follow 增删卜易. A static line that the day clashes moves (暗动) if it is strong (旺相) in the month,
     is broken (日破) if it is weak (休囚死), and is filled (冲实) if it is void. A weak changing line that the day
-    clashes is scattered (冲散).
+    clashes is scattered (冲散). The stages of growth (十二长生) of 土 are those of 水, only 长生, 帝旺, 墓 and 绝 are
+    reported, and a trigram is reversed (反吟) when its branches clash those of the trigram it changes into.
     """
 
     model_config = ConfigDict(frozen=True)
@@ -71,3 +101,16 @@ class SixLinesRules(BaseModel):
     《增删卜易》旬空章: "旺不为空……有气不动亦为空。" Only 旺 is named, and a static line that merely has some strength
     (有气) is still void, so the default is 旺 alone. Add 相 to read 旺 as 旺相.
     """
+    earth_growth: EarthGrowth = EarthGrowth.WITH_WATER
+    """Where the stages of growth (十二长生) of 土 start. The default, `EarthGrowth.WITH_WATER`, follows
+    《增删卜易》生旺墓绝章."""
+    growth_stages: frozenset[GrowthStage] = frozenset(
+        {GrowthStage.LONG_LIFE, GrowthStage.PEAK, GrowthStage.TOMB, GrowthStage.EXTINCTION}
+    )
+    """The stages of growth that a chart reports. The others are None.
+
+    《增删卜易》生旺墓绝章: "余得验者，只验生旺墓绝，其余不验，不必用也。" Add the other stages to report all twelve.
+    """
+    trigram_reversal: TrigramReversal = TrigramReversal.BRANCH_CLASH
+    """Which changes of a trigram are 反吟. The default, `TrigramReversal.BRANCH_CLASH`, fits the examples of
+    《增删卜易》反伏章. `TrigramReversal.DIRECTION` follows 《卜筮正宗》."""

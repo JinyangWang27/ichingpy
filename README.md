@@ -92,7 +92,7 @@ BLACK_TORTOISE                 PARENTS  Wu   (5) Yin  (3 ) WOOD  -- -- OBJECT
 """
 ```
 
-The second column is the hidden line (伏神): this hexagram has no wealth line, so the wealth line of the palace's first hexagram hides under line 4. `chart.transformed` is the chart of the transformed hexagram (变卦). The conventions for the day clash and void lines can be changed with `SixLinesRules`; see [Readings and charts](https://jinyangwang27.github.io/ichingpy/examples/readings/).
+The second column is the hidden line (伏神): this hexagram has no wealth line, so the wealth line of the palace's first hexagram hides under line 4. `chart.transformed` is the chart of the transformed hexagram (变卦). The chart also has the relations of each changing line to its changed line (回头生克, 进神退神, 化墓, 化绝, 反吟, 伏吟), the stages of growth against the day (十二长生), the combinations with the day and month (合起, 合绊), and, for the whole hexagram, 六冲, 六合, the 反吟 or 伏吟 of each trigram, 三合局 and 独发 or 独静. The conventions where schools differ can be changed with `SixLinesRules`; see [Readings and charts](https://jinyangwang27.github.io/ichingpy/examples/readings/).
 
 #### Export to JSON
 

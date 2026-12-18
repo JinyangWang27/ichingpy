@@ -72,6 +72,13 @@ nav:
                         - SixSpirit: api/enum/six_spirit.md
                         - DayClash: api/enum/day_clash.md
                         - VoidKind: api/enum/void_kind.md
+                        - GrowthStage: api/enum/growth_stage.md
+                        - ChangeRelation: api/enum/change_relation.md
+                        - Progression: api/enum/progression.md
+                        - Recitation: api/enum/recitation.md
+                        - Combination: api/enum/combination.md
+                        - HexagramHarmony: api/enum/hexagram_harmony.md
+                        - LoneLine: api/enum/lone_line.md
                 - Model:
                         - FourPillars: api/model/four_pillars.md
                         - Line: api/model/line.md
