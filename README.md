@@ -17,7 +17,7 @@ Features
 2. Converting a datetime to Four Pillars (八字), using exact solar terms
 3. Arithmetic operations on Heavenly Stems and Earthly Branches (干支)
 4. I-Ching readings (解卦), with the judgement chosen by the number of changing lines
-5. Six Lines charts (六爻排盘), with relatives, roles, spirits and void lines
+5. Six Lines charts (六爻排盘), with relatives, roles, spirits, void lines, hidden lines (伏神), strengths in the month, month breaks (月破) and the day clash (暗动, 日破)
 6. Export to JSON with `to_dict()`
 7. Chinese and English display. The I-Ching texts are only available in Chinese.
 
@@ -76,23 +76,23 @@ print(reading)
 
 #### Six Lines chart (装卦、纳甲)
 
-The day pillar is needed for the spirits (六神) and void lines (空亡).
+The day pillar is needed for the spirits (六神) and void lines (空亡). The month pillar is needed for the strengths (旺相休囚死) and month breaks (月破). The day clash (暗动, 日破) needs both.
 
 ```python
-day_pillar = icp.FourPillars.from_datetime(dt).day
-chart = icp.SixLinesDivinationEngine().interpret(hexagram, day_pillar=day_pillar)
+pillars = icp.FourPillars.from_datetime(dt)
+chart = icp.SixLinesDivinationEngine().interpret(hexagram, day_pillar=pillars.day, month_pillar=pillars.month)
 print(chart.render(lang="en"))
 """
-WHITE_TIGER    PARENTS  Bing (3) Yin  (3 ) WOOD  -----
-FLYING_SNAKE   OFFICIALSBing (3) Zi   (1 ) WATER -- --
-HOOK_KIRIN     CHILDREN Bing (3) Xu   (11) EARTH -- -- X -> ----- SUBJECT
-VERMILION_BIRD SIBLINGS Wu   (5) Wu   (7 ) FIRE  -- --
-AZURE_DRAGON   CHILDREN Wu   (5) Chen (5 ) EARTH -----
-BLACK_TORTOISE PARENTS  Wu   (5) Yin  (3 ) WOOD  -- -- OBJECT
+WHITE_TIGER                    PARENTS  Bing (3) Yin  (3 ) WOOD  -----
+FLYING_SNAKE                   OFFICIALSBing (3) Zi   (1 ) WATER -- --
+HOOK_KIRIN     (WEALTH Ji You) CHILDREN Bing (3) Xu   (11) EARTH -- -- X -> ----- SUBJECT
+VERMILION_BIRD                 SIBLINGS Wu   (5) Wu   (7 ) FIRE  -- --
+AZURE_DRAGON                   CHILDREN Wu   (5) Chen (5 ) EARTH -----
+BLACK_TORTOISE                 PARENTS  Wu   (5) Yin  (3 ) WOOD  -- -- OBJECT
 """
 ```
 
-`chart.transformed` is the chart of the transformed hexagram (变卦).
+The second column is the hidden line (伏神): this hexagram has no wealth line, so the wealth line of the palace's first hexagram hides under line 4. `chart.transformed` is the chart of the transformed hexagram (变卦). The conventions for 暗动 and 日破 can be changed with `SixLinesRules`; see [Readings and charts](https://jinyangwang27.github.io/ichingpy/examples/readings/).
 
 #### Export to JSON
 

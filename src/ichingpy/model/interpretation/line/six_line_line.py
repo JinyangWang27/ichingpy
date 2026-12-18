@@ -17,8 +17,12 @@ def format_six_line(
     relative: SixRelative | None,
     role: HexagramRole | None,
     spirit: SixSpirit | None,
+    hidden: str = "",
 ) -> str:
-    """Return a line of a Six Lines chart as text. Parts that are None are left out."""
+    """Return a line of a Six Lines chart as text. Parts that are None are left out.
+
+    `hidden` is put between the spirit and the relative, for the hidden line (伏神) column of a chart.
+    """
     match language:
         case Language.ENGLISH:
             spirit_text = f"{spirit.name.ljust(14)} " if spirit is not None else ""
@@ -32,7 +36,7 @@ def format_six_line(
             branch_text = f"{branch.label_with_phase} " if branch is not None else ""
             relative_text = f"{relative.label} " if relative is not None else ""
             role_text = f" {role.label} " if role is not None else ""
-    return f"{spirit_text}{relative_text}{stem_text}{branch_text}{status.symbol}{role_text}"
+    return f"{spirit_text}{hidden}{relative_text}{stem_text}{branch_text}{status.symbol}{role_text}"
 
 
 class SixLineLineInterp(LineInterpretationBase):

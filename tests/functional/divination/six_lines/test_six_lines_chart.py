@@ -4,7 +4,10 @@ from itertools import combinations
 import pytest
 
 import ichingpy as icp
+from ichingpy.divination.six_lines_rules import SixLinesRules
+from ichingpy.enum.language import Language
 from ichingpy.enum.palace import Palace
+from ichingpy.enum.seasonal_strength import SeasonalStrength
 from ichingpy.enum.six_spirit import SixSpirit
 
 # 京房八宫：the hexagrams of each palace in order, written as outer and inner trigram
@@ -174,7 +177,7 @@ def test_interpret_does_not_change_the_hexagram():
 
 def test_render_matches_execute_and_takes_the_language_per_call():
     engine = icp.SixLinesDivinationEngine()
-    hexagram = icp.Hexagram.from_binary([3, 1, 2, 0, 1, 1])
+    hexagram = icp.Hexagram.from_binary([3, 1, 1, 1, 1, 3])  # 乾 -> 大过: all five relatives, so no hidden lines
     chart = engine.interpret(hexagram)
     engine.execute(hexagram)
     assert chart.render() == str(chart) == str(hexagram)
@@ -202,7 +205,12 @@ def test_chart_to_dict():
         "role": {"name": "SUBJECT", "value": 0, "label": "世"},
         "spirit": {"name": "BLACK_TORTOISE", "value": 6, "label": "玄武"},
         "is_void": True,
+        "hidden": None,
+        "strength": None,
+        "is_month_broken": None,
+        "day_clash": None,
     }
+    assert result["month_pillar"] is None
     assert result["transformed"]["lines"][0]["branch"]["label"] == "丑"
 
 
@@ -213,3 +221,186 @@ def test_execute_interprets_the_transformed_hexagram_it_is_attached_to():
     inner = hexagram.transformed.inner
     assert inner.interpretation is not None
     assert [line.status for line in inner.interpretation.lines] == [line.status for line in inner.lines]
+
+
+# 伏神: a relative missing from the hexagram hides under the line where it appears in the palace's first hexagram
+FIRST_HEXAGRAMS = {palace: hexagrams.split()[0] for palace, hexagrams in PALACES.items()}
+
+
+@pytest.mark.parametrize("palace, names, subject", HEXAGRAMS)
+def test_hidden_lines_come_from_the_first_hexagram_of_the_palace(palace: str, names: str, subject: int):
+    relatives = RELATIVES[PALACE_PHASES[palace]]
+    present = {relatives[BRANCH_PHASES[b[1]]] for b in stems_and_branches(names)}
+    first = stems_and_branches(FIRST_HEXAGRAMS[palace])
+    first_relatives = [relatives[BRANCH_PHASES[b[1]]] for b in first]
+    assert len(set(first_relatives)) == 5  # every first hexagram has all five relatives
+    for missing in set(relatives.values()) - present:
+        assert first_relatives.count(missing) == 1  # so each missing relative hides under exactly one line
+    expected = [b + relative if relative not in present else "" for b, relative in zip(first, first_relatives)]
+
+    chart = icp.SixLinesDivinationEngine().interpret(create_hexagram(names, changing=(1,)))
+    hidden = [line.hidden for line in chart.lines]
+    assert [h.stem.label + h.branch.label + h.relative.label if h else "" for h in hidden] == expected
+    assert chart.transformed is not None
+    assert all(line.hidden is None for line in chart.transformed.lines)
+
+
+def test_hidden_lines_of_known_hexagrams():
+    engine = icp.SixLinesDivinationEngine()
+    gou = engine.interpret(create_hexagram("乾巽"))  # 天风姤: 妻财甲寅木 hides under 子孙辛亥水
+    assert [line.hidden.render(Language.CHINESE) if line.hidden else "" for line in gou.lines] == [
+        "",
+        "伏妻财甲寅木",
+        "",
+        "",
+        "",
+        "",
+    ]
+    assert gou.lines[1].hidden is not None
+    assert gou.lines[1].hidden.to_dict()["relative"]["label"] == "妻财"
+    assert all(line.hidden is None for line in engine.interpret(create_hexagram("乾乾")).lines)
+    assert sum(line.hidden is not None for line in engine.interpret(create_hexagram("巽兑")).lines) == 2  # 中孚
+
+
+# Independent tables for the month and the day
+CLASHES = {a: b for pair in "子午 丑未 寅申 卯酉 辰戌 巳亥".split() for a, b in (pair, pair[::-1])}
+GENERATES = dict(zip("木火土金水", "火土金水木"))  # 木生火, 火生土, ...
+OVERCOMES = dict(zip("木火土金水", "土金水木火"))  # 木克土, 火克金, ...
+BRANCHES = "子丑寅卯辰巳午未申酉戌亥"
+STEMS = "甲乙丙丁戊己庚辛壬癸"
+
+
+def strength(branch: str, month: str) -> str:
+    """旺相休囚死 of a branch in a month: 当令者旺，令生者相，生令者休，克令者囚，令克者死."""
+    line, month_phase = BRANCH_PHASES[branch], BRANCH_PHASES[month]
+    if line == month_phase:
+        return "旺"
+    if line == GENERATES[month_phase]:
+        return "相"
+    if GENERATES[line] == month_phase:
+        return "休"
+    if OVERCOMES[line] == month_phase:
+        return "囚"
+    assert OVERCOMES[month_phase] == line
+    return "死"
+
+
+def void_branches(day: str) -> str:
+    """旬空: the two branches after the last day of the day's 旬."""
+    first = BRANCHES.index(day[1]) - STEMS.index(day[0])  # branch of the 旬首 (甲 day)
+    return BRANCHES[(first + 10) % 12] + BRANCHES[(first + 11) % 12]
+
+
+def month_pillar(branch: str) -> icp.SexagenaryCycle:
+    """A month pillar with the given branch. The stem does not matter for the rules."""
+    value = next(v for v in range(1, 61) if BRANCHES[(v - 1) % 12] == branch)
+    return icp.SexagenaryCycle.from_int(value)
+
+
+# 乾为天 and 坤为地 have all twelve branches as static lines between them
+STATIC_HEXAGRAMS = ("乾乾", "坤坤")
+
+
+@pytest.mark.parametrize("month", list(BRANCHES))
+def test_strength_and_month_break_for_every_month(month: str):
+    for _, names, _ in HEXAGRAMS:
+        chart = icp.SixLinesDivinationEngine().interpret(
+            create_hexagram(names, changing=(2, 5)), month_pillar=month_pillar(month)
+        )
+        assert chart.month_pillar == month_pillar(month)
+        assert chart.transformed is not None
+        for part in (chart, chart.transformed):
+            branches = [line.branch.label for line in part.lines]
+            assert [line.strength.label if line.strength else "" for line in part.lines] == [
+                strength(b, month) for b in branches
+            ]
+            assert [line.is_month_broken for line in part.lines] == [CLASHES[b] == month for b in branches]
+            assert all(line.day_clash is None for line in part.lines)  # no day pillar
+
+
+@pytest.mark.parametrize("month", list(BRANCHES))
+def test_day_clash_for_every_month_and_day(month: str):
+    engine = icp.SixLinesDivinationEngine()
+    for value in range(1, 61):
+        day = icp.SexagenaryCycle.from_int(value)
+        day_label = repr(day)
+        for names in STATIC_HEXAGRAMS:
+            chart = engine.interpret(create_hexagram(names), day_pillar=day, month_pillar=month_pillar(month))
+            for line in chart.lines:
+                b = line.branch.label
+                assert line.is_void == (b in void_branches(day_label))
+                if CLASHES[b] != day_label[1]:
+                    expected = None  # the day does not clash the line
+                elif strength(b, month) in "旺相" and CLASHES[b] != month:  # 增删卜易: a 月破 line is weak
+                    expected = "暗动"
+                else:
+                    expected = "日破"
+                assert (line.day_clash.label if line.day_clash else None) == expected, (month, day_label, b)
+
+
+@pytest.mark.parametrize("month", list(BRANCHES))
+def test_changing_and_transformed_lines_have_no_day_clash(month: str):
+    for value in range(1, 61):
+        day = icp.SexagenaryCycle.from_int(value)
+        chart = icp.SixLinesDivinationEngine().interpret(
+            create_hexagram("乾乾", changing=(1, 2, 3, 4, 5, 6)), day_pillar=day, month_pillar=month_pillar(month)
+        )
+        assert chart.transformed is not None
+        assert all(line.day_clash is None for line in chart.lines + chart.transformed.lines)
+
+
+def test_day_clash_needs_both_pillars():
+    day = icp.SexagenaryCycle.from_int(7)  # 庚午 clashes 子
+    chart = icp.SixLinesDivinationEngine().interpret(create_hexagram("乾乾"), day_pillar=day)
+    assert all(line.strength is None and line.is_month_broken is None for line in chart.lines)
+    assert all(line.day_clash is None for line in chart.lines)
+
+
+def day_clash_of(engine: icp.SixLinesDivinationEngine, names: str, day: str, month: str, branch: str) -> str | None:
+    value = next(v for v in range(1, 61) if repr(icp.SexagenaryCycle.from_int(v)) == day)
+    chart = engine.interpret(
+        create_hexagram(names), day_pillar=icp.SexagenaryCycle.from_int(value), month_pillar=month_pillar(month)
+    )
+    clash = next(line.day_clash for line in chart.lines if line.branch.label == branch)
+    return clash.label if clash else None
+
+
+def test_month_break_is_weak_can_be_turned_off():
+    # 辰 in a 戌 month is 旺 by phase but 月破; a 戌 day clashes it
+    assert day_clash_of(icp.SixLinesDivinationEngine(), "乾乾", "甲戌", "戌", "辰") == "日破"
+    engine = icp.SixLinesDivinationEngine(SixLinesRules(month_break_is_weak=False))
+    assert day_clash_of(engine, "乾乾", "甲戌", "戌", "辰") == "暗动"
+
+
+def test_void_lines_can_be_excluded_from_the_day_clash():
+    # On 戊辰, 戌 and 亥 are void and the day clashes 戌. In a 午 month 戌 is 相.
+    assert day_clash_of(icp.SixLinesDivinationEngine(), "乾乾", "戊辰", "午", "戌") == "暗动"
+    engine = icp.SixLinesDivinationEngine(SixLinesRules(void_lines_can_be_clashed=False))
+    assert day_clash_of(engine, "乾乾", "戊辰", "午", "戌") is None
+
+
+def test_strong_strengths_can_be_changed():
+    # 子 is 休 in a 卯 month; a 午 day clashes it
+    assert day_clash_of(icp.SixLinesDivinationEngine(), "乾乾", "庚午", "卯", "子") == "日破"
+    strong = frozenset({SeasonalStrength.PROSPEROUS, SeasonalStrength.STRONG, SeasonalStrength.RESTING})
+    engine = icp.SixLinesDivinationEngine(SixLinesRules(strong=strong))
+    assert day_clash_of(engine, "乾乾", "庚午", "卯", "子") == "暗动"
+
+
+def test_render_shows_hidden_lines_and_marks():
+    engine = icp.SixLinesDivinationEngine()
+    # 天风姤 on a 甲寅 day in a 巳 month: the month clashes 亥 (月破); the day clashes 申, which is 死, so 日破
+    chart = engine.interpret(
+        create_hexagram("乾巽"), day_pillar=icp.SexagenaryCycle.from_int(51), month_pillar=month_pillar("巳")
+    )
+    assert chart.render().splitlines() == [
+        "玄武 　　　　　　 父母 壬 戌土 -----",
+        "白虎 　　　　　　 兄弟 壬 申金 ----- 日破",
+        "腾蛇 　　　　　　 官鬼 壬 午火 ----- 应 ",
+        "勾陈 　　　　　　 兄弟 辛 酉金 -----",
+        "朱雀 伏妻财甲寅木 子孙 辛 亥水 ----- 月破",
+        "青龙 　　　　　　 父母 辛 丑土 -- -- 世 ",
+    ]
+    assert chart.render(lang="en").splitlines()[4] == (
+        "VERMILION_BIRD (WEALTH Jia Yin) CHILDREN Xin  (8) Hai  (12) WATER ----- MONTH_BREAK"
+    )

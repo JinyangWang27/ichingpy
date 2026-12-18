@@ -1,5 +1,11 @@
-from ichingpy.divination import IChingDivinationEngine, IChingReading, SixLinesChart, SixLinesDivinationEngine
-from ichingpy.enum import EarthlyBranch, HeavenlyStem, LineStatus, SeasonalStrength, SixSpirit
+from ichingpy.divination import (
+    IChingDivinationEngine,
+    IChingReading,
+    SixLinesChart,
+    SixLinesDivinationEngine,
+    SixLinesRules,
+)
+from ichingpy.enum import DayClash, EarthlyBranch, HeavenlyStem, LineStatus, SeasonalStrength, SixSpirit
 from ichingpy.model import FourPillars, Hexagram, Line, SexagenaryCycle, Trigram
 from ichingpy.model.interpretation.line.six_line_line import SixLineLineInterp
 
@@ -21,6 +27,8 @@ __all__ = [
     "SixLinesDivinationEngine",
     "IChingDivinationEngine",
     "SixLinesChart",
+    "SixLinesRules",
+    "DayClash",
     "IChingReading",
     "FourPillars",
     "SeasonalStrength",
