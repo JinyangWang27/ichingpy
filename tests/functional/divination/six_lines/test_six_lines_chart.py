@@ -1,4 +1,5 @@
 import json
+from itertools import combinations
 
 import pytest
 
@@ -99,8 +100,8 @@ def test_relatives_follow_the_palace_phase(palace: str, names: str, subject: int
     ]
 
 
-# Each line changing alone, and all six changing (the transformed hexagram is then the 错卦)
-CHANGES = [(1,), (2,), (3,), (4,), (5,), (6,), (1, 2, 3, 4, 5, 6)]
+# All 63 nonempty sets of changing lines (1 to 6)
+CHANGES = [changing for size in range(1, 7) for changing in combinations(range(1, 7), size)]
 
 
 @pytest.mark.parametrize("palace, names, subject", HEXAGRAMS)
