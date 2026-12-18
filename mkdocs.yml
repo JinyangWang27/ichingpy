@@ -71,6 +71,7 @@ nav:
                         - SeasonalStrength: api/enum/seasonal_strength.md
                         - SixSpirit: api/enum/six_spirit.md
                         - DayClash: api/enum/day_clash.md
+                        - VoidKind: api/enum/void_kind.md
                 - Model:
                         - FourPillars: api/model/four_pillars.md
                         - Line: api/model/line.md
