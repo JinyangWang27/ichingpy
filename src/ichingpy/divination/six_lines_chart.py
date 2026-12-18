@@ -11,6 +11,7 @@ from ichingpy.enum.seasonal_strength import SeasonalStrength
 from ichingpy.enum.six_relative import SixRelative
 from ichingpy.enum.six_spirit import SixSpirit
 from ichingpy.enum.stem import HeavenlyStem
+from ichingpy.enum.void_kind import VoidKind
 from ichingpy.model.interpretation.line.six_line_line import format_six_line
 from ichingpy.model.sexagenary_cycle import SexagenaryCycle
 
@@ -25,6 +26,19 @@ class SixLinesHiddenLine:
     stem: HeavenlyStem
     branch: EarthlyBranch
     relative: SixRelative
+    is_void: bool | None = None
+    """Whether the branch is void (空亡) on the day, or None without a day pillar."""
+    strength: SeasonalStrength | None = None
+    """The strength of the branch's phase in the month (旺相休囚死), or None without a month pillar."""
+    is_month_broken: bool | None = None
+    """Whether the month branch clashes the branch (月破), or None without a month pillar."""
+    void_kind: VoidKind | None = None
+    """真空 or 假空 if the hidden line is void, otherwise None. It is also None without both pillars.
+
+    《增删卜易》旬空章: "伏而旺相……不为空……伏而被克亦为空。" A void hidden line is 假空 if it is strong
+    (`SixLinesRules.strong`), and 真空 otherwise. Some editions read 伏而休囚 for 伏而被克; this follows that reading,
+    by strength, not by whether the line above (飞神) overcomes it.
+    """
 
     def to_dict(self) -> dict[str, Any]:
         """Return the fields, ready for JSON."""
@@ -33,6 +47,10 @@ class SixLinesHiddenLine:
             "branch": self.branch.to_dict(),
             "phase": self.branch.phase.to_dict(),
             "relative": self.relative.to_dict(),
+            "is_void": self.is_void,
+            "strength": self.strength.to_dict() if self.strength else None,
+            "is_month_broken": self.is_month_broken,
+            "void_kind": self.void_kind.to_dict() if self.void_kind else None,
         }
 
     def render(self, language: Language) -> str:
@@ -66,9 +84,27 @@ class SixLinesChartLine:
     is_month_broken: bool | None = None
     """Whether the month branch clashes the branch (月破), or None without a month pillar."""
     day_clash: DayClash | None = None
-    """暗动 or 日破 if the day branch clashes this static line, otherwise None.
+    """What the day clash does to this line, or None.
 
-    It is also None without a day pillar or a month pillar, for a changing line, and for a transformed chart.
+    For a static line: 暗动, 日破, or 冲实 if it is void. For a changing line: 冲散 if it is scattered. It is None if
+    the day does not clash the line, without a day pillar or a month pillar, and for a transformed chart.
+    """
+    void_kind: VoidKind | None = None
+    """真空 or 假空 if the line is void, otherwise None. It is also None without both pillars.
+
+    《增删卜易》旬空章: "旺不为空，动不为空，有日建动爻生扶者不为空，动而化空……皆不为空。月破为空，有气不动亦为空……
+    真空为空。" A void line of the cast is 假空 if, in this order:
+
+    1. it is changing (动不为空), otherwise
+    2. the day clash fills it (冲实, 冲空则实), otherwise
+    3. it is 真空 if the month breaks it (月破为空), otherwise
+    4. it is 假空 if its strength is in `SixLinesRules.void_strong` (旺不为空), otherwise
+    5. it is 假空 if the day or another changing line generates it or has its phase (有日建动爻生扶者不为空), otherwise
+    6. it is 真空 (有气不动亦为空, 真空为空).
+
+    The text gives no order between the cases. Here a changing line or 冲实 outweighs 月破, and 月破 outweighs support.
+
+    In a transformed chart, a void line at a changing position is 假空 (动而化空), and the other lines have None.
     """
 
     def to_dict(self) -> dict[str, Any]:
@@ -86,13 +122,16 @@ class SixLinesChartLine:
             "strength": self.strength.to_dict() if self.strength else None,
             "is_month_broken": self.is_month_broken,
             "day_clash": self.day_clash.to_dict() if self.day_clash else None,
+            "void_kind": self.void_kind.to_dict() if self.void_kind else None,
         }
 
     def render_marks(self, language: Language) -> str:
-        """Return 月破 and 暗动 or 日破 as text, or an empty string."""
+        """Return 月破, 真空 or 假空, and the day clash as text, or an empty string."""
         marks: list[str] = []
         if self.is_month_broken:
             marks.append("MONTH_BREAK" if language is Language.ENGLISH else "月破")
+        if self.void_kind is not None:
+            marks.append(self.void_kind.name if language is Language.ENGLISH else self.void_kind.label)
         if self.day_clash is not None:
             marks.append(self.day_clash.name if language is Language.ENGLISH else self.day_clash.label)
         return " ".join(marks)
@@ -114,8 +153,8 @@ class SixLinesChart:
     def render(self, lang: str = "zh") -> str:
         """Return the chart as text, with the top line first. The transformed chart is not included.
 
-        The hidden lines (伏神) are shown in a column after the spirits. 月破, 暗动 and 日破 are shown at the end of
-        the line.
+        The hidden lines (伏神) are shown in a column after the spirits. 月破, 真空 or 假空, and the day clash (暗动,
+        日破, 冲实, 冲散) are shown at the end of the line.
 
         Args:
             lang (str): "zh" or "en". The global display language is not used.

@@ -4,6 +4,7 @@ from itertools import combinations
 import pytest
 
 import ichingpy as icp
+from ichingpy.divination.six_lines_chart import SixLinesChartLine
 from ichingpy.divination.six_lines_rules import SixLinesRules
 from ichingpy.enum.language import Language
 from ichingpy.enum.palace import Palace
@@ -209,6 +210,7 @@ def test_chart_to_dict():
         "strength": None,
         "is_month_broken": None,
         "day_clash": None,
+        "void_kind": None,
     }
     assert result["month_pillar"] is None
     assert result["transformed"]["lines"][0]["branch"]["label"] == "丑"
@@ -291,6 +293,10 @@ def void_branches(day: str) -> str:
     return BRANCHES[(first + 10) % 12] + BRANCHES[(first + 11) % 12]
 
 
+def day_pillar(label: str) -> icp.SexagenaryCycle:
+    return next(icp.SexagenaryCycle.from_int(v) for v in range(1, 61) if repr(icp.SexagenaryCycle.from_int(v)) == label)
+
+
 def month_pillar(branch: str) -> icp.SexagenaryCycle:
     """A month pillar with the given branch. The stem does not matter for the rules."""
     value = next(v for v in range(1, 61) if BRANCHES[(v - 1) % 12] == branch)
@@ -318,8 +324,38 @@ def test_strength_and_month_break_for_every_month(month: str):
             assert all(line.day_clash is None for line in part.lines)  # no day pillar
 
 
+def is_weak(branch: str, month: str) -> bool:
+    """增删卜易: 旺相 is strong, and a 月破 line is weak whatever its phase."""
+    return strength(branch, month) not in "旺相" or CLASHES[branch] == month
+
+
+def supports(supporter: str, branch: str) -> bool:
+    """生扶: the supporter's phase generates the branch's phase, or is the same phase."""
+    phase = BRANCH_PHASES[branch]
+    return BRANCH_PHASES[supporter] == phase or GENERATES[BRANCH_PHASES[supporter]] == phase
+
+
+def expected_void_kind(branch: str, day: str, month: str, changing: bool, moving: str) -> str | None:
+    """旬空章: 动不为空; 冲空则实; 月破为空; 旺不为空; 有日建动爻生扶者不为空; otherwise 真空."""
+    if branch not in void_branches(day):
+        return None
+    if changing or CLASHES[branch] == day[1]:
+        return "假空"
+    if CLASHES[branch] == month:
+        return "真空"
+    if strength(branch, month) == "旺":
+        return "假空"
+    if any(supports(other, branch) for other in day[1] + moving):
+        return "假空"
+    return "真空"
+
+
+def label(value: icp.DayClash | icp.VoidKind | None) -> str | None:
+    return value.label if value else None
+
+
 @pytest.mark.parametrize("month", list(BRANCHES))
-def test_day_clash_for_every_month_and_day(month: str):
+def test_day_clash_and_void_kind_of_static_lines_for_every_month_and_day(month: str):
     engine = icp.SixLinesDivinationEngine()
     for value in range(1, 61):
         day = icp.SexagenaryCycle.from_int(value)
@@ -331,38 +367,127 @@ def test_day_clash_for_every_month_and_day(month: str):
                 assert line.is_void == (b in void_branches(day_label))
                 if CLASHES[b] != day_label[1]:
                     expected = None  # the day does not clash the line
-                elif strength(b, month) in "旺相" and CLASHES[b] != month:  # 增删卜易: a 月破 line is weak
-                    expected = "暗动"
-                else:
+                elif line.is_void:
+                    expected = "冲实"  # 冲空则实
+                elif is_weak(b, month):
                     expected = "日破"
-                assert (line.day_clash.label if line.day_clash else None) == expected, (month, day_label, b)
+                else:
+                    expected = "暗动"
+                assert label(line.day_clash) == expected, (month, day_label, b)
+                assert label(line.void_kind) == expected_void_kind(b, day_label, month, False, ""), (month, day, b)
 
 
 @pytest.mark.parametrize("month", list(BRANCHES))
-def test_changing_and_transformed_lines_have_no_day_clash(month: str):
+def test_changing_lines_are_scattered_when_weak_for_every_month_and_day(month: str):
+    # 乾 and 坤 with every line changing have all twelve branches as changing lines between them
+    engine = icp.SixLinesDivinationEngine()
     for value in range(1, 61):
         day = icp.SexagenaryCycle.from_int(value)
-        chart = icp.SixLinesDivinationEngine().interpret(
-            create_hexagram("乾乾", changing=(1, 2, 3, 4, 5, 6)), day_pillar=day, month_pillar=month_pillar(month)
-        )
-        assert chart.transformed is not None
-        assert all(line.day_clash is None for line in chart.lines + chart.transformed.lines)
+        day_label = repr(day)
+        for names in STATIC_HEXAGRAMS:
+            chart = engine.interpret(
+                create_hexagram(names, changing=(1, 2, 3, 4, 5, 6)), day_pillar=day, month_pillar=month_pillar(month)
+            )
+            assert chart.transformed is not None
+            for line in chart.lines:
+                b = line.branch.label
+                expected = "冲散" if CLASHES[b] == day_label[1] and is_weak(b, month) else None
+                assert label(line.day_clash) == expected, (month, day_label, b)
+                assert label(line.void_kind) == ("假空" if line.is_void else None)  # 动不为空
+            for line in chart.transformed.lines:
+                assert line.day_clash is None
+                assert label(line.void_kind) == ("假空" if line.is_void else None)  # 动而化空
+
+
+@pytest.mark.parametrize("month", list(BRANCHES))
+def test_void_kind_with_changing_lines_for_every_month_and_day(month: str):
+    # Lines 2 and 5 changing in the first hexagram of each palace, so some void lines are supported by a changing
+    # line (动爻生扶) and not by the day
+    engine = icp.SixLinesDivinationEngine()
+    changing = (2, 5)
+    supported_by_moving_line = 0
+    for value in range(1, 61):
+        day = icp.SexagenaryCycle.from_int(value)
+        day_label = repr(day)
+        for names in (palace * 2 for palace in PALACES):
+            chart = engine.interpret(
+                create_hexagram(names, changing=changing), day_pillar=day, month_pillar=month_pillar(month)
+            )
+            branches = [line.branch.label for line in chart.lines]
+            moving = "".join(branches[i - 1] for i in changing)
+            for i, line in enumerate(chart.lines, start=1):
+                expected = expected_void_kind(branches[i - 1], day_label, month, i in changing, moving)
+                assert label(line.void_kind) == expected, (names, month, day_label, i)
+                without_moving = expected_void_kind(branches[i - 1], day_label, month, i in changing, "")
+                supported_by_moving_line += expected != without_moving
+            assert chart.transformed is not None
+            for i, line in enumerate(chart.transformed.lines, start=1):
+                assert label(line.void_kind) == ("假空" if line.is_void and i in changing else None)
+    assert supported_by_moving_line > 0
+
+
+@pytest.mark.parametrize("month", list(BRANCHES))
+def test_hidden_lines_have_void_kind_for_every_month_and_day(month: str):
+    engine = icp.SixLinesDivinationEngine()
+    # A few hexagrams whose hidden lines have every branch that a hidden line can have (never an earth branch)
+    with_hidden: list[str] = []
+    covered: set[str] = set()
+    for _, names, _ in HEXAGRAMS:
+        branches = {line.hidden.branch.label for line in engine.interpret(create_hexagram(names)).lines if line.hidden}
+        if branches - covered:
+            with_hidden.append(names)
+            covered |= branches
+    assert covered == set("子寅卯巳午申酉亥")
+    for value in range(1, 61):
+        day = icp.SexagenaryCycle.from_int(value)
+        day_label = repr(day)
+        for names in with_hidden:
+            chart = engine.interpret(create_hexagram(names), day_pillar=day, month_pillar=month_pillar(month))
+            for hidden in (line.hidden for line in chart.lines if line.hidden is not None):
+                b = hidden.branch.label
+                assert hidden.is_void == (b in void_branches(day_label))
+                assert hidden.strength is not None and hidden.strength.label == strength(b, month)
+                assert hidden.is_month_broken == (CLASHES[b] == month)
+                # 伏而旺相不为空，伏而被克（休囚）亦为空
+                expected = ("真空" if is_weak(b, month) else "假空") if hidden.is_void else None
+                assert label(hidden.void_kind) == expected, (names, month, day_label, b)
+
+
+def test_hidden_lines_with_one_pillar():
+    gou = create_hexagram("乾巽")  # the hidden line is 甲寅
+    hidden = icp.SixLinesDivinationEngine().interpret(gou, day_pillar=day_pillar("甲午")).lines[1].hidden
+    assert hidden is not None  # 辰 and 巳 are void
+    assert (hidden.is_void, hidden.strength, hidden.is_month_broken, hidden.void_kind) == (False, None, None, None)
+    hidden = icp.SixLinesDivinationEngine().interpret(gou, month_pillar=month_pillar("申")).lines[1].hidden
+    assert hidden is not None
+    assert hidden.is_void is None and hidden.is_month_broken and hidden.void_kind is None
 
 
 def test_day_clash_needs_both_pillars():
     day = icp.SexagenaryCycle.from_int(7)  # 庚午 clashes 子
     chart = icp.SixLinesDivinationEngine().interpret(create_hexagram("乾乾"), day_pillar=day)
     assert all(line.strength is None and line.is_month_broken is None for line in chart.lines)
-    assert all(line.day_clash is None for line in chart.lines)
+    assert all(line.day_clash is None and line.void_kind is None for line in chart.lines)
 
 
-def day_clash_of(engine: icp.SixLinesDivinationEngine, names: str, day: str, month: str, branch: str) -> str | None:
-    value = next(v for v in range(1, 61) if repr(icp.SexagenaryCycle.from_int(v)) == day)
+def chart_line(
+    engine: icp.SixLinesDivinationEngine,
+    names: str,
+    day: str,
+    month: str,
+    branch: str,
+    changing: tuple[int, ...] = (),
+) -> SixLinesChartLine:
     chart = engine.interpret(
-        create_hexagram(names), day_pillar=icp.SexagenaryCycle.from_int(value), month_pillar=month_pillar(month)
+        create_hexagram(names, changing), day_pillar=day_pillar(day), month_pillar=month_pillar(month)
     )
-    clash = next(line.day_clash for line in chart.lines if line.branch.label == branch)
-    return clash.label if clash else None
+    return next(line for line in chart.lines if line.branch.label == branch)
+
+
+def day_clash_of(
+    engine: icp.SixLinesDivinationEngine, names: str, day: str, month: str, branch: str, changing: tuple[int, ...] = ()
+) -> str | None:
+    return label(chart_line(engine, names, day, month, branch, changing).day_clash)
 
 
 def test_month_break_is_weak_can_be_turned_off():
@@ -372,11 +497,42 @@ def test_month_break_is_weak_can_be_turned_off():
     assert day_clash_of(engine, "乾乾", "甲戌", "戌", "辰") == "暗动"
 
 
-def test_void_lines_can_be_excluded_from_the_day_clash():
-    # On 戊辰, 戌 and 亥 are void and the day clashes 戌. In a 午 month 戌 is 相.
-    assert day_clash_of(icp.SixLinesDivinationEngine(), "乾乾", "戊辰", "午", "戌") == "暗动"
-    engine = icp.SixLinesDivinationEngine(SixLinesRules(void_lines_can_be_clashed=False))
+def test_void_day_clash_can_be_changed():
+    # On 戊辰, 戌 and 亥 are void and the day clashes 戌. In a 午 month 戌 is 相; in a 子 month it is 休.
+    default = icp.SixLinesDivinationEngine()
+    assert day_clash_of(default, "乾乾", "戊辰", "午", "戌") == "冲实"
+    assert day_clash_of(default, "乾乾", "戊辰", "子", "戌") == "冲实"
+    engine = icp.SixLinesDivinationEngine(SixLinesRules(void_day_clash=icp.VoidDayClash.BY_STRENGTH))
+    assert day_clash_of(engine, "乾乾", "戊辰", "午", "戌") == "暗动"
+    assert day_clash_of(engine, "乾乾", "戊辰", "子", "戌") == "日破"
+    # Without 冲实, the day still supports the void line (辰 and 戌 are both earth), so it is 假空
+    assert label(chart_line(engine, "乾乾", "戊辰", "子", "戌").void_kind) == "假空"
+    engine = icp.SixLinesDivinationEngine(SixLinesRules(void_day_clash=icp.VoidDayClash.IGNORED))
     assert day_clash_of(engine, "乾乾", "戊辰", "午", "戌") is None
+
+
+def test_scatter_rule_can_be_changed():
+    # A 午 day clashes the changing 子 line. 子 is 休 in a 卯 month, 旺 in a 亥 month, and the month branch in 子.
+    default = icp.SixLinesDivinationEngine()
+    assert day_clash_of(default, "乾乾", "庚午", "卯", "子", changing=(1,)) == "冲散"
+    assert day_clash_of(default, "乾乾", "庚午", "亥", "子", changing=(1,)) is None
+    engine = icp.SixLinesDivinationEngine(SixLinesRules(scatter=icp.ScatterRule.EXCEPT_MONTH_BRANCH))
+    assert day_clash_of(engine, "乾乾", "庚午", "卯", "子", changing=(1,)) == "冲散"
+    assert day_clash_of(engine, "乾乾", "庚午", "亥", "子", changing=(1,)) == "冲散"
+    assert day_clash_of(engine, "乾乾", "庚午", "子", "子", changing=(1,)) is None
+    engine = icp.SixLinesDivinationEngine(SixLinesRules(scatter=icp.ScatterRule.NEVER))
+    assert day_clash_of(engine, "乾乾", "庚午", "卯", "子", changing=(1,)) is None
+
+
+def test_void_strong_can_be_changed():
+    # On 甲子, 戌 and 亥 are void, and the day 子 neither generates 戌 nor shares its phase.
+    default = icp.SixLinesDivinationEngine()
+    assert label(chart_line(default, "乾乾", "甲子", "酉", "戌").void_kind) == "真空"  # 休
+    # In a 巳 month 戌 is 相: 真空 by default (有气不动亦为空), 假空 if 相 counts
+    assert label(chart_line(default, "乾乾", "甲子", "巳", "戌").void_kind) == "真空"
+    void_strong = frozenset({SeasonalStrength.PROSPEROUS, SeasonalStrength.STRONG})
+    engine = icp.SixLinesDivinationEngine(SixLinesRules(void_strong=void_strong))
+    assert label(chart_line(engine, "乾乾", "甲子", "巳", "戌").void_kind) == "假空"
 
 
 def test_strong_strengths_can_be_changed():
@@ -399,8 +555,21 @@ def test_render_shows_hidden_lines_and_marks():
         "腾蛇 　　　　　　 官鬼 壬 午火 ----- 应 ",
         "勾陈 　　　　　　 兄弟 辛 酉金 -----",
         "朱雀 伏妻财甲寅木 子孙 辛 亥水 ----- 月破",
-        "青龙 　　　　　　 父母 辛 丑土 -- -- 世 ",
+        "青龙 　　　　　　 父母 辛 丑土 -- -- 世 真空",
     ]
     assert chart.render(lang="en").splitlines()[4] == (
         "VERMILION_BIRD (WEALTH Jia Yin) CHILDREN Xin  (8) Hai  (12) WATER ----- MONTH_BREAK"
     )
+
+
+def test_render_shows_filled_and_scattered_lines():
+    engine = icp.SixLinesDivinationEngine()
+    # 乾为天 on 戊辰 (戌 and 亥 void) in a 子 month: the day clashes the void 戌 line, so 冲实
+    chart = engine.interpret(create_hexagram("乾乾"), day_pillar=day_pillar("戊辰"), month_pillar=month_pillar("子"))
+    assert chart.render().splitlines()[0].endswith("世 假空 冲实")
+    assert chart.render(lang="en").splitlines()[0].endswith("FALSE_VOID CLASH_FILLED")
+    # Line 1 changing on 戊午 (子 and 丑 void) in a 卯 month: the day clashes 子, which is 休, so 冲散
+    chart = engine.interpret(
+        create_hexagram("乾乾", changing=(1,)), day_pillar=day_pillar("戊午"), month_pillar=month_pillar("卯")
+    )
+    assert chart.render().splitlines()[-1].endswith("假空 冲散")

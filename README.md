@@ -17,7 +17,7 @@ Features
 2. Converting a datetime to Four Pillars (八字), using exact solar terms
 3. Arithmetic operations on Heavenly Stems and Earthly Branches (干支)
 4. I-Ching readings (解卦), with the judgement chosen by the number of changing lines
-5. Six Lines charts (六爻排盘), with relatives, roles, spirits, void lines, hidden lines (伏神), strengths in the month, month breaks (月破) and the day clash (暗动, 日破)
+5. Six Lines charts (六爻排盘), with relatives, roles, spirits, void lines, hidden lines (伏神), strengths in the month, month breaks (月破), the day clash (暗动, 日破, 冲实, 冲散) and void lines that really count (真空, 假空)
 6. Export to JSON with `to_dict()`
 7. Chinese and English display. The I-Ching texts are only available in Chinese.
 
@@ -76,7 +76,7 @@ print(reading)
 
 #### Six Lines chart (装卦、纳甲)
 
-The day pillar is needed for the spirits (六神) and void lines (空亡). The month pillar is needed for the strengths (旺相休囚死) and month breaks (月破). The day clash (暗动, 日破) needs both.
+The day pillar is needed for the spirits (六神) and void lines (空亡). The month pillar is needed for the strengths (旺相休囚死) and month breaks (月破). The day clash (暗动, 日破, 冲实, 冲散) and 真空/假空 need both.
 
 ```python
 pillars = icp.FourPillars.from_datetime(dt)
@@ -92,7 +92,7 @@ BLACK_TORTOISE                 PARENTS  Wu   (5) Yin  (3 ) WOOD  -- -- OBJECT
 """
 ```
 
-The second column is the hidden line (伏神): this hexagram has no wealth line, so the wealth line of the palace's first hexagram hides under line 4. `chart.transformed` is the chart of the transformed hexagram (变卦). The conventions for 暗动 and 日破 can be changed with `SixLinesRules`; see [Readings and charts](https://jinyangwang27.github.io/ichingpy/examples/readings/).
+The second column is the hidden line (伏神): this hexagram has no wealth line, so the wealth line of the palace's first hexagram hides under line 4. `chart.transformed` is the chart of the transformed hexagram (变卦). The conventions for the day clash and void lines can be changed with `SixLinesRules`; see [Readings and charts](https://jinyangwang27.github.io/ichingpy/examples/readings/).
 
 #### Export to JSON
 

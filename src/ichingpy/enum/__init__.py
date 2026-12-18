@@ -6,6 +6,7 @@ from ichingpy.enum.mixed_enum import MixEnum
 from ichingpy.enum.seasonal_strength import SeasonalStrength
 from ichingpy.enum.six_spirit import SixSpirit
 from ichingpy.enum.stem import HeavenlyStem
+from ichingpy.enum.void_kind import VoidKind
 
 __all__ = [
     "DayClash",
@@ -16,4 +17,5 @@ __all__ = [
     "MixEnum",
     "SeasonalStrength",
     "SixSpirit",
+    "VoidKind",
 ]
