@@ -98,6 +98,36 @@ The end of a void (出空, 填实) is a prediction of when, not a part of the ch
 
 出空、填实是应期的推断，不属于排盘，故不实现。
 
+### Changes, combinations and stages of growth (动变、合冲与十二长生)
+
+With `day_pillar`, each line has `day_stage`: its stage of growth (十二长生) against the day branch. By default only 长生, 帝旺, 墓 and 绝 are reported, after 《增删卜易》生旺墓绝章: "余得验者，只验生旺墓绝，其余不验。" A line that the day or month branch combines (六合) has `day_combination` or `month_combination`: 合起 if it is static and 合绊 if it is changing ("静而逢合，谓之合起；动而逢合，谓之合绊"). `combined_by` lists the changing lines whose branch combines it.
+
+A changing line also has, against its changed line (变爻):
+
+- `change_relation`: 回头生 or 回头克 if the changed line generates or overcomes it, and also 比和, 我生 or 我克
+- `progression`: 化进神 or 化退神 (进神退神章)
+- `change_stage`: the stage of growth of its phase at the changed branch, such as 化墓 or 化绝
+- `recitation`: 反吟 if the changed branch clashes it, 伏吟 if it is the same branch
+- `changes_into_combination`: whether the changed branch combines it (化扶, 化合)
+
+The chart has:
+
+- `harmony`: 六冲 if each line clashes the line three above it, 六合 if each combines it. 六冲变六合 and the like are read from `chart.harmony` and `chart.transformed.harmony`
+- `inner_recitation` and `outer_recitation`: 反吟 or 伏吟 of the inner and outer trigram, if a line of the trigram changes
+- `three_harmonies`: the harmonies (三合局) formed by changing lines, in the four cases of 三合章: three changing lines; two changing lines and a static line; lines 1 and 3 changing, with a changed line; lines 4 and 6 changing, with a changed line
+- `lone_line`: 独发 if only one line changes, 独静 if only one line is static
+
+`render()` shows the marks of a change after the line: 回头生 or 回头克, 化进神 or 化退神, the stage it changes into, 反吟 or 伏吟, and 化扶. The other fields are in `to_dict()`.
+
+传入 `day_pillar` 后，每爻有 `day_stage`，即对日辰的十二长生。默认只报长生、帝旺、墓、绝（生旺墓绝章："余得验者，只验生旺墓绝，其余不验"）。被日、月所合之爻有 `day_combination`、`month_combination`：静爻为合起，动爻为合绊；`combined_by` 是与之相合的动爻。动爻另有：`change_relation`（回头生、回头克等）、`progression`（化进神、化退神）、`change_stage`（化墓、化绝等）、`recitation`（爻反吟、爻伏吟）、`changes_into_combination`（化合）。卦有 `harmony`（六冲、六合；六冲变六合等由本卦与变卦的 `harmony` 判断）、`inner_recitation` 和 `outer_recitation`（内外卦反吟、伏吟）、`three_harmonies`（三合章的四种成局）和 `lone_line`（独发、独静）。冲中逢合、合处逢冲和乱动原书没有可以机械判断的定义，未实现。
+
+```python
+chart = icp.SixLinesDivinationEngine().interpret(hexagram, day_pillar=pillars.day, month_pillar=pillars.month)
+for line in chart.lines:
+    print(line.branch.label, line.day_stage, line.change_relation, line.progression, line.recitation)
+print(chart.harmony, chart.inner_recitation, chart.outer_recitation, chart.lone_line)
+```
+
 ### Schools (流派)
 
 Schools differ on some cases. The defaults follow 增删卜易, and `SixLinesRules` changes them:
@@ -111,6 +141,9 @@ rules = icp.SixLinesRules(
     void_day_clash=icp.VoidDayClash.FILLED,  # 旬空之爻逢日冲为冲实（默认）
     scatter=icp.ScatterRule.WEAK,  # 动爻休囚逢日冲为冲散（默认）
     void_strong=frozenset({icp.SeasonalStrength.PROSPEROUS}),  # 旺不为空（默认）
+    earth_growth=icp.EarthGrowth.WITH_WATER,  # 水土同宫，土长生在申（默认）
+    growth_stages=frozenset(icp.GrowthStage),  # 报全部十二长生（默认只报生旺墓绝）
+    trigram_reversal=icp.TrigramReversal.BRANCH_CLASH,  # 内外卦反吟以爻支相冲论（默认）
 )
 chart = icp.SixLinesDivinationEngine(rules).interpret(hexagram, day_pillar=pillars.day, month_pillar=pillars.month)
 ```
@@ -119,6 +152,9 @@ chart = icp.SixLinesDivinationEngine(rules).interpret(hexagram, day_pillar=pilla
 - `month_break_is_weak`: only matters for earth lines, since 辰戌 and 丑未 clash but have the same phase. With `False`, a 辰 line in a 戌 month is strong by phase, so a 戌 day moves it (只影响土爻：辰戌、丑未相冲而五行相同)
 - `void_day_clash`: `FILLED` gives 冲实. `BY_STRENGTH` treats a void line like any other static line (暗动 or 日破), and `IGNORED` gives it no `day_clash`. The day can clash a void branch only on days with stem 戊 or 己 (`BY_STRENGTH` 旬空之爻照常论暗动日破，`IGNORED` 不论日冲；只有戊、己日的日支会冲到空亡之支)
 - `scatter`: `WEAK` scatters a weak changing line, decided as for 日破. 增删卜易 says even these are rarely scattered (休囚者间有冲散，亦千百中之一二也), so `NEVER` follows it strictly. `EXCEPT_MONTH_BRANCH` scatters every changing line unless its branch is the month branch, after 《易冒》: "动爻遇日辰相冲，苟非月建，则谓之散。" (`WEAK` 休囚者散；`NEVER` 不散；`EXCEPT_MONTH_BRANCH` 依《易冒》，非月建者皆散)
+- `earth_growth`: `WITH_WATER` gives 土 the stages of 水 (长生在申), after 生旺墓绝章: "故知土长生于申". `WITH_FIRE` gives it those of 火 (长生在寅) (水土同宫或火土同宫)
+- `growth_stages`: the stages of growth that are reported; the others are `None` (报哪些长生阶段)
+- `trigram_reversal`: `BRANCH_CLASH` reverses a trigram (反吟) when its three branches clash those of the trigram it changes into, which fits every example of 《增删卜易》反伏章 (升变观, 观变坤, 巽变观, 比之井, 临之中孚). `DIRECTION` reverses it when the two trigrams are opposite in the later heaven order (乾巽, 坎离, 艮坤, 震兑), after 《卜筮正宗》. 伏吟 is the same either way: the trigram changes into one with the same branches, which only 乾 and 震 do (`BRANCH_CLASH` 爻支相冲为反吟；`DIRECTION` 依《卜筮正宗》以后天方位相冲为反吟)
 - `void_strong`: the strengths that make a static void line 假空. 增删卜易 names only 旺, and says a line that merely has some strength is still void (有气不动亦为空). Add 相 to read 旺 as 旺相 (旺不为空；若以旺相论，加入相)
 
 `chart.transformed` is the chart of the transformed hexagram, or `None` if no line changes. Its relatives (六亲) use the palace of the original hexagram, and it has no roles (世应), spirits, hidden lines or day clash. Its lines do have `strength`, `is_month_broken` and, at changing positions, `void_kind`.

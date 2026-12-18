@@ -165,7 +165,7 @@ print(chart)
 #> 青龙 　　　　　　 子孙 戊 辰土 -----
 #> 玄武 　　　　　　 父母 戊 寅木 -- -- 应
 ```
-第二列是伏神：本卦缺妻财，取本宫首卦离为火四爻的妻财己酉金，伏于四爻之下。`chart.transformed` 是变卦的排盘。日冲与旬空的流派差异可用 `SixLinesRules` 设置，见[解卦与排盘](https://jinyangwang27.github.io/ichingpy/examples/readings/)。
+第二列是伏神：本卦缺妻财，取本宫首卦离为火四爻的妻财己酉金，伏于四爻之下。`chart.transformed` 是变卦的排盘。排盘还包括动爻与变爻的关系（回头生克、进神退神、化墓、化绝、反吟、伏吟）、各爻对日辰的十二长生、日月之合（合起、合绊），以及全卦的六冲、六合、内外卦反吟伏吟、三合局和独发、独静。各项流派差异可用 `SixLinesRules` 设置，见[解卦与排盘](https://jinyangwang27.github.io/ichingpy/examples/readings/)。
 
 导出为 JSON：
 ```python

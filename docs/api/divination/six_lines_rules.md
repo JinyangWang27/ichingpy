@@ -3,3 +3,7 @@
 ::: ichingpy.divination.six_lines_rules.VoidDayClash
 
 ::: ichingpy.divination.six_lines_rules.ScatterRule
+
+::: ichingpy.divination.six_lines_rules.EarthGrowth
+
+::: ichingpy.divination.six_lines_rules.TrigramReversal

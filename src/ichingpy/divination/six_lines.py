@@ -3,12 +3,32 @@ from collections.abc import Sequence
 from dataclasses import replace
 
 from ichingpy.divination.base import DivinationEngineBase
-from ichingpy.divination.six_lines_chart import SixLinesChart, SixLinesChartLine, SixLinesHiddenLine
-from ichingpy.divination.six_lines_rules import ScatterRule, SixLinesRules, VoidDayClash
+from ichingpy.divination.six_lines_chart import (
+    SixLinesChart,
+    SixLinesChartLine,
+    SixLinesHiddenLine,
+    SixLinesLoneLine,
+    SixLinesThreeHarmony,
+)
+from ichingpy.divination.six_lines_rules import (
+    EarthGrowth,
+    ScatterRule,
+    SixLinesRules,
+    TrigramReversal,
+    VoidDayClash,
+)
 from ichingpy.enum import HeavenlyStem
 from ichingpy.enum.branch import EarthlyBranch
+from ichingpy.enum.change_relation import ChangeRelation
+from ichingpy.enum.combination import Combination
 from ichingpy.enum.day_clash import DayClash
+from ichingpy.enum.five_phase import FivePhase
+from ichingpy.enum.growth_stage import GrowthStage
+from ichingpy.enum.hexagram_harmony import HexagramHarmony
+from ichingpy.enum.lone_line import LoneLine
 from ichingpy.enum.palace import Palace
+from ichingpy.enum.progression import Progression
+from ichingpy.enum.recitation import Recitation
 from ichingpy.enum.role import HexagramRole
 from ichingpy.enum.six_relative import SixRelative
 from ichingpy.enum.six_spirit import SixSpirit
@@ -19,6 +39,14 @@ from ichingpy.model.interpretation.line.six_line_line import SixLineLineInterp
 from ichingpy.model.interpretation.trigram.six_line_trigram import SixLineTrigramInterp
 from ichingpy.model.sexagenary_cycle import SexagenaryCycle
 from ichingpy.model.trigram import Trigram
+
+# 三合局: each group of three branches and its phase
+THREE_HARMONIES: tuple[tuple[frozenset[EarthlyBranch], FivePhase], ...] = tuple(
+    (frozenset({branch, *branch.three_harmony[:2]}), branch.three_harmony[2])
+    for branch in (EarthlyBranch.Shen, EarthlyBranch.Hai, EarthlyBranch.Yin, EarthlyBranch.Si)
+)
+# The trigrams opposite each other in the 后天 arrangement, for `TrigramReversal.DIRECTION`
+OPPOSITE_TRIGRAMS: frozenset[frozenset[str]] = frozenset(frozenset(pair) for pair in ("乾巽", "坎离", "艮坤", "震兑"))
 
 
 class SixLinesDivinationEngine(DivinationEngineBase):
@@ -88,7 +116,20 @@ class SixLinesDivinationEngine(DivinationEngineBase):
             if any(changing)
             else None
         )
-        return self._create_chart(interp, day_pillar, month_pillar, transformed, changing, is_original=True)
+        chart = self._create_chart(interp, day_pillar, month_pillar, transformed, changing, is_original=True)
+        if not any(changing):
+            return replace(chart, lone_line=self.get_lone_line(changing))
+        return replace(
+            chart,
+            lines=tuple(
+                self._with_change(line, changed) if is_changing else line
+                for line, changed, is_changing in zip(chart.lines, interp.transformed.lines, changing)
+            ),
+            inner_recitation=self.get_trigram_recitation(interp.lines[:3], interp.transformed.lines[:3]),
+            outer_recitation=self.get_trigram_recitation(interp.lines[3:], interp.transformed.lines[3:]),
+            three_harmonies=self.get_three_harmonies(interp.lines, interp.transformed.lines, changing),
+            lone_line=self.get_lone_line(changing),
+        )
 
     def _create_chart(
         self,
@@ -131,6 +172,20 @@ class SixLinesDivinationEngine(DivinationEngineBase):
                     void_kind = VoidKind.FALSE_VOID  # 动而化空
             if hidden_line is not None:
                 hidden_line = self._with_month_and_day(hidden_line, day_pillar, month_pillar)
+            day_stage = self.get_stage(line.branch.phase, day_pillar.branch) if day_pillar is not None else None
+            day_combination = month_combination = None
+            combined_by: tuple[int, ...] = ()
+            if is_original:
+                kind = Combination.BOUND if is_changing else Combination.RAISED  # 动而逢合 合绊; 静而逢合 合起
+                if day_pillar is not None and line.branch.combines(day_pillar.branch):
+                    day_combination = kind
+                if month_pillar is not None and line.branch.combines(month_pillar.branch):
+                    month_combination = kind
+                combined_by = tuple(
+                    position
+                    for position, (other, other_changing) in enumerate(zip(interp.lines, changing), start=1)
+                    if other_changing and other is not line and other.branch.combines(line.branch)
+                )
             lines.append(
                 SixLinesChartLine(
                     status=line.status,
@@ -145,6 +200,10 @@ class SixLinesDivinationEngine(DivinationEngineBase):
                     is_month_broken=is_month_broken,
                     day_clash=day_clash,
                     void_kind=void_kind,
+                    day_stage=day_stage,
+                    day_combination=day_combination,
+                    month_combination=month_combination,
+                    combined_by=combined_by,
                 )
             )
         return SixLinesChart(
@@ -153,7 +212,127 @@ class SixLinesDivinationEngine(DivinationEngineBase):
             day_pillar=day_pillar,
             transformed=transformed,
             month_pillar=month_pillar,
+            harmony=self.get_harmony([line.branch for line in interp.lines]),
         )
+
+    def get_stage(self, phase: FivePhase, branch: EarthlyBranch) -> GrowthStage | None:
+        """Return the stage of growth (十二长生) of a phase at a branch, or None if the stage is not in
+        `SixLinesRules.growth_stages`."""
+        stage = GrowthStage.of(phase, branch, earth_with_water=self.rules.earth_growth is EarthGrowth.WITH_WATER)
+        return stage if stage in self.rules.growth_stages else None
+
+    def _with_change(self, line: SixLinesChartLine, changed: SixLineLineInterp) -> SixLinesChartLine:
+        """Return a changing line with the relations to its changed line (动变) filled in."""
+        branch, changed_branch = line.branch, changed.branch
+        recitation = None
+        if changed_branch.clashes(branch):
+            recitation = Recitation.REVERSE  # 爻之反吟
+        elif changed_branch == branch:
+            recitation = Recitation.REPEAT  # 伏吟
+        return replace(
+            line,
+            change_relation=ChangeRelation.of(branch.phase, changed_branch.phase),
+            progression=Progression.of(branch, changed_branch),
+            change_stage=self.get_stage(branch.phase, changed_branch),
+            recitation=recitation,
+            changes_into_combination=changed_branch.combines(branch),
+        )
+
+    @staticmethod
+    def get_harmony(branches: Sequence[EarthlyBranch]) -> HexagramHarmony | None:
+        """Return 六冲 or 六合 if the corresponding lines (初四, 二五, 三上) all clash or all combine, otherwise None.
+
+        Args:
+            branches (Sequence[EarthlyBranch]): The six branches, starting from the bottom.
+        """
+        pairs = list(zip(branches[:3], branches[3:]))
+        if all(a.clashes(b) for a, b in pairs):
+            return HexagramHarmony.CLASH
+        if all(a.combines(b) for a, b in pairs):
+            return HexagramHarmony.COMBINATION
+        return None
+
+    def get_trigram_recitation(
+        self, lines: Sequence[SixLineLineInterp], changed: Sequence[SixLineLineInterp]
+    ) -> Recitation | None:
+        """Return 反吟 or 伏吟 if a trigram changes into one, otherwise None.
+
+        伏吟 is a change of the trigram that keeps all three branches: 乾 into 震 or 震 into 乾. 反吟 is set by
+        `SixLinesRules.trigram_reversal`.
+
+        Args:
+            lines (Sequence[SixLineLineInterp]): The three lines of the trigram, starting from the bottom.
+            changed (Sequence[SixLineLineInterp]): The three lines it changes into.
+        """
+        if not any(line.status.is_changing for line in lines):
+            return None
+        if all(a.branch == b.branch for a, b in zip(lines, changed)):
+            return Recitation.REPEAT
+        match self.rules.trigram_reversal:
+            case TrigramReversal.BRANCH_CLASH:
+                is_reversed = all(a.branch.clashes(b.branch) for a, b in zip(lines, changed))
+            case TrigramReversal.DIRECTION:
+                names = {
+                    Trigram.NAME_MAP[tuple(line.status.value % 2 for line in part)]  # type: ignore[index]
+                    for part in (lines, changed)
+                }
+                is_reversed = names in OPPOSITE_TRIGRAMS
+        return Recitation.REVERSE if is_reversed else None
+
+    @staticmethod
+    def get_three_harmonies(
+        lines: Sequence[SixLineLineInterp], changed: Sequence[SixLineLineInterp], changing: Sequence[bool]
+    ) -> tuple[SixLinesThreeHarmony, ...]:
+        """Return the three harmonies (三合局) formed with changing lines.
+
+        《增删卜易》三合章 gives four cases:
+
+        1. three changing lines (三爻动而合局)
+        2. two changing lines and one static line (两爻动，一爻不动)
+        3. the first and third lines changing, with their changed lines (内卦初爻、三爻动，动而变出之爻成三合)
+        4. the fourth and sixth lines changing, with their changed lines (外卦四爻、六爻动，动而变出之爻成三合)
+
+        Args:
+            lines (Sequence[SixLineLineInterp]): The six lines, starting from the bottom.
+            changed (Sequence[SixLineLineInterp]): The six lines of the transformed hexagram.
+            changing (Sequence[bool]): Whether each line is changing.
+        """
+        harmonies: list[SixLinesThreeHarmony] = []
+        for group, phase in THREE_HARMONIES:
+            moving = {line.branch for line, is_changing in zip(lines, changing) if is_changing} & group
+            static = {line.branch for line, is_changing in zip(lines, changing) if not is_changing} & group
+            if len(moving) == 3 or (len(moving) == 2 and group - moving <= static):  # the first and second cases
+                positions = tuple(i for i, line in enumerate(lines, start=1) if line.branch in group)
+                if len(moving) == 3:
+                    positions = tuple(i for i in positions if changing[i - 1])
+                harmonies.append(SixLinesThreeHarmony(phase=phase, positions=positions))
+                continue
+            for first, third in ((1, 3), (4, 6)):  # the third and fourth cases
+                if not (changing[first - 1] and changing[third - 1]):
+                    continue
+                own = [i for i in (first, third) if lines[i - 1].branch in group]
+                new = [i for i in (first, third) if changed[i - 1].branch in group]
+                found = {lines[i - 1].branch for i in own} | {changed[i - 1].branch for i in new}
+                if found == group:
+                    harmonies.append(
+                        SixLinesThreeHarmony(phase=phase, positions=tuple(own), changed_positions=tuple(new))
+                    )
+                    break
+        return tuple(harmonies)
+
+    @staticmethod
+    def get_lone_line(changing: Sequence[bool]) -> SixLinesLoneLine | None:
+        """Return 独发 if exactly one line changes, 独静 if exactly five do, otherwise None.
+
+        《增删卜易》独发章: "五爻俱动，一爻不动，谓之独静；五爻不动，一爻独动，谓之独发。"
+        """
+        match sum(changing):
+            case 1:
+                return SixLinesLoneLine(kind=LoneLine.MOVING, position=list(changing).index(True) + 1)
+            case 5:
+                return SixLinesLoneLine(kind=LoneLine.STATIC, position=list(changing).index(False) + 1)
+            case _:
+                return None
 
     def _with_month_and_day(
         self,
@@ -169,7 +348,15 @@ class SixLinesDivinationEngine(DivinationEngineBase):
         if is_void and month_pillar is not None:
             strong = not self._is_weak(hidden.branch, month_pillar.branch)
             void_kind = VoidKind.FALSE_VOID if strong else VoidKind.TRUE_VOID  # 伏而旺相不为空，伏而被克亦为空
-        return replace(hidden, is_void=is_void, strength=strength, is_month_broken=is_month_broken, void_kind=void_kind)
+        day_stage = self.get_stage(hidden.branch.phase, day_pillar.branch) if day_pillar is not None else None
+        return replace(
+            hidden,
+            is_void=is_void,
+            strength=strength,
+            is_month_broken=is_month_broken,
+            void_kind=void_kind,
+            day_stage=day_stage,
+        )
 
     def get_hidden_lines(self, interp: SixLineHexagramInterp) -> list[SixLinesHiddenLine | None]:
         """Return the hidden line (伏神) under each line, starting from the bottom.
