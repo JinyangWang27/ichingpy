@@ -1,4 +1,5 @@
 import json
+from itertools import combinations
 
 import pytest
 
@@ -36,9 +37,42 @@ HEXAGRAMS = [
 ]
 
 
-def create_hexagram(names: str) -> icp.Hexagram:
-    values = {name: [value or 2 for value in key] for key, name in icp.Trigram.NAME_MAP.items()}
-    return icp.Hexagram.from_binary(values[names[1]] + values[names[0]])
+# 五行 of each branch, and of each palace
+BRANCH_PHASES = dict(zip("子丑寅卯辰巳午未申酉戌亥", "水土木木土火火土金金土水"))
+PALACE_PHASES = {"乾": "金", "兑": "金", "离": "火", "震": "木", "巽": "木", "坎": "水", "艮": "土", "坤": "土"}
+# 六亲, by palace phase then branch phase: 生我者父母，我生者子孙，克我者官鬼，我克者妻财，比和者兄弟
+RELATIVES = {
+    "金": {"土": "父母", "水": "子孙", "火": "官鬼", "木": "妻财", "金": "兄弟"},
+    "木": {"水": "父母", "火": "子孙", "金": "官鬼", "土": "妻财", "木": "兄弟"},
+    "水": {"金": "父母", "木": "子孙", "土": "官鬼", "火": "妻财", "水": "兄弟"},
+    "火": {"木": "父母", "土": "子孙", "水": "官鬼", "金": "妻财", "火": "兄弟"},
+    "土": {"火": "父母", "金": "子孙", "木": "官鬼", "水": "妻财", "土": "兄弟"},
+}
+# 六神 from the bottom line, by day stem: 甲乙起青龙，丙丁起朱雀，戊日起勾陈，己日起腾蛇，庚辛起白虎，壬癸起玄武
+SPIRITS = "青龙 朱雀 勾陈 腾蛇 白虎 玄武".split()
+FIRST_SPIRITS = dict(zip("甲乙丙丁戊己庚辛壬癸", "青龙 青龙 朱雀 朱雀 勾陈 腾蛇 白虎 白虎 玄武 玄武".split()))
+
+
+def create_hexagram(names: str, changing: tuple[int, ...] = ()) -> icp.Hexagram:
+    """Create a hexagram from its outer and inner trigram names, with the given lines (1 to 6) changing."""
+    values = {name: list(key) for key, name in icp.Trigram.NAME_MAP.items()}
+    bits = values[names[1]] + values[names[0]]
+    # LineStatus: 0 changing yin, 1 static yang, 2 static yin, 3 changing yang
+    status = [(3 if bit else 0) if i + 1 in changing else (bit or 2) for i, bit in enumerate(bits)]
+    return icp.Hexagram.from_binary(status)
+
+
+def flip(names: str, changing: tuple[int, ...]) -> str:
+    """Return the outer and inner trigram names after the given lines (1 to 6) change."""
+    values = {name: list(key) for key, name in icp.Trigram.NAME_MAP.items()}
+    bits = values[names[1]] + values[names[0]]
+    bits = [1 - bit if i + 1 in changing else bit for i, bit in enumerate(bits)]
+    return icp.Trigram.NAME_MAP[tuple(bits[3:])] + icp.Trigram.NAME_MAP[tuple(bits[:3])]  # type: ignore[index]
+
+
+def stems_and_branches(names: str) -> list[str]:
+    inner, outer = STEMS_AND_BRANCHES[names[1]][0], STEMS_AND_BRANCHES[names[0]][1]
+    return [inner[0] + branch for branch in inner[1:]] + [outer[0] + branch for branch in outer[1:]]
 
 
 def test_table_has_all_hexagrams():
@@ -54,9 +88,48 @@ def test_chart_matches_the_traditional_tables(palace: str, names: str, subject: 
     assert (roles.index("世") + 1, roles.index("应") + 1) == (subject, (subject + 2) % 6 + 1)
     assert roles.count("") == 4
 
-    inner, outer = STEMS_AND_BRANCHES[names[1]][0], STEMS_AND_BRANCHES[names[0]][1]
-    expected = [inner[0] + branch for branch in inner[1:]] + [outer[0] + branch for branch in outer[1:]]
-    assert [line.stem.label + line.branch.label for line in chart.lines] == expected
+    assert [line.stem.label + line.branch.label for line in chart.lines] == stems_and_branches(names)
+
+
+@pytest.mark.parametrize("palace, names, subject", HEXAGRAMS)
+def test_relatives_follow_the_palace_phase(palace: str, names: str, subject: int):
+    chart = icp.SixLinesDivinationEngine().interpret(create_hexagram(names))
+    relatives = RELATIVES[PALACE_PHASES[palace]]
+    assert [line.relative.label for line in chart.lines] == [
+        relatives[BRANCH_PHASES[b[1]]] for b in stems_and_branches(names)
+    ]
+
+
+# All 63 nonempty sets of changing lines (1 to 6)
+CHANGES = [changing for size in range(1, 7) for changing in combinations(range(1, 7), size)]
+
+
+@pytest.mark.parametrize("palace, names, subject", HEXAGRAMS)
+def test_transformed_chart_keeps_the_relatives_of_the_original_palace(palace: str, names: str, subject: int):
+    palace_of = {names: palace for palace, names, _ in HEXAGRAMS}
+    relatives = RELATIVES[PALACE_PHASES[palace]]
+    for changing in CHANGES:
+        chart = icp.SixLinesDivinationEngine().interpret(create_hexagram(names, changing))
+        transformed_names = flip(names, changing)
+        assert chart.palace.label == palace
+        assert chart.transformed is not None
+        assert chart.transformed.palace.label == palace_of[transformed_names]
+        expected = stems_and_branches(transformed_names)
+        assert [line.stem.label + line.branch.label for line in chart.transformed.lines] == expected
+        assert [line.relative.label for line in chart.transformed.lines] == [
+            relatives[BRANCH_PHASES[b[1]]] for b in expected
+        ]
+        assert all(line.role is None for line in chart.transformed.lines)
+
+
+@pytest.mark.parametrize("value", range(1, 61))
+def test_spirits_start_from_the_day_stem(value: int):
+    day = icp.SexagenaryCycle.from_int(value)
+    chart = icp.SixLinesDivinationEngine().interpret(create_hexagram("乾乾"), day_pillar=day)
+    first = SPIRITS.index(FIRST_SPIRITS[day.stem.label])
+    assert [line.spirit.label if line.spirit else "" for line in chart.lines] == [
+        SPIRITS[(first + i) % 6] for i in range(6)
+    ]
 
 
 def test_chart_with_day_pillar():

@@ -49,12 +49,12 @@ class FivePhase(MixEnum):
 
     @property
     def overcomes(self) -> FivePhase:
-        """Return the phase that overcomes this phase."""
+        """Return the phase that this phase overcomes (我克者)."""
         return FivePhase[OVERCOME_MAPPING[self.name]]
 
     @property
     def overcome_by(self) -> FivePhase:
-        """Return the phase that is overcome by this phase."""
+        """Return the phase that overcomes this phase (克我者)."""
         # Reverse the overcomes_mapping
         reverse_mapping = {v: k for k, v in OVERCOME_MAPPING.items()}
         return FivePhase[reverse_mapping[self.name]]

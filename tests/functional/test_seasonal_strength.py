@@ -1,3 +1,5 @@
+import pytest
+
 from ichingpy.enum.five_phase import FivePhase
 from ichingpy.enum.seasonal_strength import SeasonalStrength
 
@@ -98,3 +100,22 @@ class TestSeasonalStrengthPublicImport:
         from ichingpy.enum import SeasonalStrength
 
         assert SeasonalStrength.PROSPEROUS.label == "旺"
+
+
+# 旺相休囚死: 当令者旺，令生者相，生令者休，克令者囚，令克者死
+SEASONAL_STRENGTHS = {
+    "木": "木旺 火相 水休 金囚 土死",
+    "火": "火旺 土相 木休 水囚 金死",
+    "土": "土旺 金相 火休 木囚 水死",
+    "金": "金旺 水相 土休 火囚 木死",
+    "水": "水旺 木相 金休 土囚 火死",
+}
+
+
+@pytest.mark.parametrize(
+    "month, phase, strength",
+    [(month, item[0], item[1]) for month, items in SEASONAL_STRENGTHS.items() for item in items.split()],
+)
+def test_seasonal_strength_full_table(month: str, phase: str, strength: str):
+    phases = {phase.label: phase for phase in FivePhase}
+    assert phases[phase].seasonal_strength(phases[month]).label == strength
