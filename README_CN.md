@@ -28,7 +28,7 @@
 2. 公历转八字，使用准确的节气时刻
 3. 由同余类实现的天干地支算术运算
 4. 解卦：根据动爻数量选出断语
-5. 六爻排盘：六亲、世应、六神、空亡
+5. 六爻排盘：六亲、世应、六神、空亡、伏神、旺相休囚死、月破、暗动与日破
 6. 使用 `to_dict()` 导出为 JSON
 
 ## 安装
@@ -153,19 +153,19 @@ for text in reading.judgement:
 #> 蒙 六四 困蒙，吝。
 ```
 
-六神和空亡需要日柱 `day_pillar`。
+六神和空亡需要日柱 `day_pillar`，旺相休囚死和月破需要月柱 `month_pillar`，暗动与日破两者都需要。
 ```python
-day_pillar = icp.FourPillars.from_datetime(dt).day
-chart = icp.SixLinesDivinationEngine().interpret(hexagram, day_pillar=day_pillar)
+pillars = icp.FourPillars.from_datetime(dt)
+chart = icp.SixLinesDivinationEngine().interpret(hexagram, day_pillar=pillars.day, month_pillar=pillars.month)
 print(chart)
-#> 白虎 父母 丙 寅木 -----
-#> 腾蛇 官鬼 丙 子水 -- --
-#> 勾陈 子孙 丙 戌土 -- -- X -> ----- 世
-#> 朱雀 兄弟 戊 午火 -- --
-#> 青龙 子孙 戊 辰土 -----
-#> 玄武 父母 戊 寅木 -- -- 应
+#> 白虎 　　　　　　 父母 丙 寅木 -----
+#> 腾蛇 　　　　　　 官鬼 丙 子水 -- --
+#> 勾陈 伏妻财己酉金 子孙 丙 戌土 -- -- X -> ----- 世
+#> 朱雀 　　　　　　 兄弟 戊 午火 -- --
+#> 青龙 　　　　　　 子孙 戊 辰土 -----
+#> 玄武 　　　　　　 父母 戊 寅木 -- -- 应
 ```
-`chart.transformed` 是变卦的排盘。
+第二列是伏神：本卦缺妻财，取本宫首卦离为火四爻的妻财己酉金，伏于四爻之下。`chart.transformed` 是变卦的排盘。暗动与日破的流派差异可用 `SixLinesRules` 设置，见[解卦与排盘](https://jinyangwang27.github.io/ichingpy/examples/readings/)。
 
 导出为 JSON：
 ```python
