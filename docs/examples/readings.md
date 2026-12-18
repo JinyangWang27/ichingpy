@@ -128,6 +128,29 @@ for line in chart.lines:
 print(chart.harmony, chart.inner_recitation, chart.outer_recitation, chart.lone_line)
 ```
 
+### The useful god (用神、元神、忌神、仇神与飞伏)
+
+Pass `useful_god` to `interpret()` to name the relative (六亲) that stands for the matter, or `icp.HexagramRole.SUBJECT` (世) or `OBJECT` (应). Which matter needs which relative is listed in 《增删卜易》用神章 (父母 for parents and documents, 官鬼 for office and a wife asking about her husband, 妻财 for wealth, and so on) and is left to you.
+
+- `chart.useful_god`: the relative, its phase, and where it is: on the lines (上卦), the day (日辰), the month (月建) or a hidden line (伏神). `positions` lists every line that has it; more than one is 两现, and `chosen` is the line to take, or `None` if the rule cannot tell them apart
+- `line.god`: 用神, 元神 (generates the useful god), 忌神 (overcomes it) or 仇神 (overcomes the 元神 and generates the 忌神), after 用神元神忌神仇神章. Hidden lines have it too
+- `line.god_state`: for a 元神 or 忌神, with both pillars, the cases of 元神忌神衰旺章 that make it able or unable to act (`able`, `unable`), and `is_able`. If the cases disagree, `is_able` is `None`, since the book gives no precedence. A 元神 with no case is unable ("元神虽生用神，须要旺相，方能生得用神")
+- `hidden.flying_relation`: 飞生伏, 飞克伏, 伏生飞 (泄气), 伏克飞 or 比和 (飞伏神章), in every chart
+- `hidden.emergence`, `hidden.obstruction` and `hidden.can_emerge`: with both pillars, the six cases of 伏神有用 and the five of 伏神终不得出. A hidden line can come out if some case of the first applies and none of the second, since the chapter says the second "can never come out"
+
+`render()` shows `god` after 世 or 应. 应期 and the day a void line comes out (出空) are not implemented: the book gives them by kind of matter and by example, not as a rule that can be computed. 卦身 is not implemented.
+
+`interpret()` 传入 `useful_god`（六亲，或 `icp.HexagramRole.SUBJECT` 世、`OBJECT` 应）即取用神。何事取何爻见《增删卜易》用神章，由调用者决定。`chart.useful_god` 给出用神的五行与所在：上卦、日辰、月建或伏神；`positions` 多于一个即两现，`chosen` 为所取之爻，无法区分时为 `None`。每爻（含伏神）有 `god`：用神、元神、忌神、仇神。两柱俱全时，元神、忌神有 `god_state`，列出元神忌神衰旺章中能生能克、不能生不能克的情形；两类情形并存时 `is_able` 为 `None`，原书未分先后；元神无一情形者，依"元神虽生用神，须要旺相，方能生得用神"判为不能生。伏神有 `flying_relation`（飞来生伏、飞来克伏、伏去生飞等），两柱俱全时另有 `emergence`（伏神有用者六）、`obstruction`（伏神终不得出者五）和 `can_emerge`。应期、出空日期原书按事类举例而无可计算的通则，未实现；卦身未实现。
+
+```python
+chart = icp.SixLinesDivinationEngine().interpret(
+    hexagram, day_pillar=pillars.day, month_pillar=pillars.month, useful_god=icp.SixRelative.WEALTH
+)
+print(chart.useful_god.source, chart.useful_god.positions, chart.useful_god.chosen)
+for line in chart.lines:
+    print(line.branch.label, line.god, line.god_state, line.hidden and line.hidden.can_emerge)
+```
+
 ### Schools (流派)
 
 Schools differ on some cases. The defaults follow 增删卜易, and `SixLinesRules` changes them:
@@ -144,6 +167,8 @@ rules = icp.SixLinesRules(
     earth_growth=icp.EarthGrowth.WITH_WATER,  # 水土同宫，土长生在申（默认）
     growth_stages=frozenset(icp.GrowthStage),  # 报全部十二长生（默认只报生旺墓绝）
     trigram_reversal=icp.TrigramReversal.BRANCH_CLASH,  # 内外卦反吟以爻支相冲论（默认）
+    useful_choice=icp.UsefulChoice.CLASSICAL,  # 两现依古法取旺、动、不破、不空、不伤者（默认）
+    absent_useful=icp.AbsentUseful.DAY_MONTH_THEN_HIDDEN,  # 用神不上卦先取日月，后取伏神（默认）
 )
 chart = icp.SixLinesDivinationEngine(rules).interpret(hexagram, day_pillar=pillars.day, month_pillar=pillars.month)
 ```
@@ -155,6 +180,8 @@ chart = icp.SixLinesDivinationEngine(rules).interpret(hexagram, day_pillar=pilla
 - `earth_growth`: `WITH_WATER` gives 土 the stages of 水 (长生在申), after 生旺墓绝章: "故知土长生于申". `WITH_FIRE` gives it those of 火 (长生在寅) (水土同宫或火土同宫)
 - `growth_stages`: the stages of growth that are reported; the others are `None` (报哪些长生阶段)
 - `trigram_reversal`: `BRANCH_CLASH` reverses a trigram (反吟) when its three branches clash those of the trigram it changes into, which fits every example of 《增删卜易》反伏章 (升变观, 观变坤, 巽变观, 比之井, 临之中孚). `DIRECTION` reverses it when the two trigrams are opposite in the later heaven order (乾巽, 坎离, 艮坤, 震兑), after 《卜筮正宗》. 伏吟 is the same either way: the trigram changes into one with the same branches, which only 乾 and 震 do (`BRANCH_CLASH` 爻支相冲为反吟；`DIRECTION` 依《卜筮正宗》以后天方位相冲为反吟)
+- `useful_choice`: of a useful god on more than one line (两现), `CLASSICAL` takes the strong, then the changing, then the unbroken, the not void and the unhurt line, after the old method that 两现章 quotes: "舍其休囚而用旺相，舍其静爻而用动爻，舍其月破而用不破，舍其旬空而用不空，舍其被伤而用不伤". `VOID_OR_BROKEN` first takes a void line, then a line broken by the month, which is 野鹤's own experience in the same chapter ("常舍其不空而用旬空，舍其不破而用月破"); all three examples of the chapter take that line to tell when. A line is hurt by the day, the month, another changing line, or its own changed line (回头克). A changed line (变爻) is not counted as an appearance (`CLASSICAL` 古法；`VOID_OR_BROKEN` 野鹤取空取破，多用于应期)
+- `absent_useful`: when no line has the useful god, `DAY_MONTH_THEN_HIDDEN` takes the day if its branch has the useful god's phase, then the month, then the hidden line, after 飞伏神章: "凡卦，用神不现者，即以日月为用神。倘日月非用神，须于本宫首卦寻之". `HIDDEN` always takes the hidden line (`HIDDEN` 一律取伏神)
 - `void_strong`: the strengths that make a static void line 假空. 增删卜易 names only 旺, and says a line that merely has some strength is still void (有气不动亦为空). Add 相 to read 旺 as 旺相 (旺不为空；若以旺相论，加入相)
 
 `chart.transformed` is the chart of the transformed hexagram, or `None` if no line changes. Its relatives (六亲) use the palace of the original hexagram, and it has no roles (世应), spirits, hidden lines or day clash. Its lines do have `strength`, `is_month_broken` and, at changing positions, `void_kind`.

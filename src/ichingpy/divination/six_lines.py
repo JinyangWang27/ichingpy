@@ -6,15 +6,19 @@ from ichingpy.divination.base import DivinationEngineBase
 from ichingpy.divination.six_lines_chart import (
     SixLinesChart,
     SixLinesChartLine,
+    SixLinesGodState,
     SixLinesHiddenLine,
     SixLinesLoneLine,
     SixLinesThreeHarmony,
+    SixLinesUsefulGod,
 )
 from ichingpy.divination.six_lines_rules import (
+    AbsentUseful,
     EarthGrowth,
     ScatterRule,
     SixLinesRules,
     TrigramReversal,
+    UsefulChoice,
     VoidDayClash,
 )
 from ichingpy.enum import HeavenlyStem
@@ -23,8 +27,12 @@ from ichingpy.enum.change_relation import ChangeRelation
 from ichingpy.enum.combination import Combination
 from ichingpy.enum.day_clash import DayClash
 from ichingpy.enum.five_phase import FivePhase
+from ichingpy.enum.flying_relation import FlyingRelation
+from ichingpy.enum.god_condition import GodCondition
+from ichingpy.enum.god_role import GodRole
 from ichingpy.enum.growth_stage import GrowthStage
 from ichingpy.enum.hexagram_harmony import HexagramHarmony
+from ichingpy.enum.hidden_emergence import HiddenEmergence, HiddenObstruction
 from ichingpy.enum.lone_line import LoneLine
 from ichingpy.enum.palace import Palace
 from ichingpy.enum.progression import Progression
@@ -32,6 +40,7 @@ from ichingpy.enum.recitation import Recitation
 from ichingpy.enum.role import HexagramRole
 from ichingpy.enum.six_relative import SixRelative
 from ichingpy.enum.six_spirit import SixSpirit
+from ichingpy.enum.useful_source import UsefulSource
 from ichingpy.enum.void_kind import VoidKind
 from ichingpy.model.hexagram import Hexagram
 from ichingpy.model.interpretation.hexagram.six_line_hexagram import SixLineHexagramInterp
@@ -97,6 +106,7 @@ class SixLinesDivinationEngine(DivinationEngineBase):
         day_pillar: SexagenaryCycle | None = None,
         *,
         month_pillar: SexagenaryCycle | None = None,
+        useful_god: SixRelative | HexagramRole | None = None,
     ) -> SixLinesChart:
         """Return the chart of a hexagram. The hexagram is not changed.
 
@@ -106,6 +116,8 @@ class SixLinesDivinationEngine(DivinationEngineBase):
                 and the day clash (暗动, 日破, 冲实, 冲散).
             month_pillar (SexagenaryCycle | None): The month pillar, needed for the strengths (旺相休囚死),
                 month breaks (月破), 真空 and 假空, and the day clash.
+            useful_god (SixRelative | HexagramRole | None): The relative (六亲) that stands for the matter asked
+                about, or 世 or 应 (用神). See `with_useful_god`.
         """
         interp = self._create_interpretation(hexagram, hexagram.get_transformed())
         if day_pillar is not None:
@@ -118,18 +130,21 @@ class SixLinesDivinationEngine(DivinationEngineBase):
         )
         chart = self._create_chart(interp, day_pillar, month_pillar, transformed, changing, is_original=True)
         if not any(changing):
-            return replace(chart, lone_line=self.get_lone_line(changing))
-        return replace(
-            chart,
-            lines=tuple(
-                self._with_change(line, changed) if is_changing else line
-                for line, changed, is_changing in zip(chart.lines, interp.transformed.lines, changing)
-            ),
-            inner_recitation=self.get_trigram_recitation(interp.lines[:3], interp.transformed.lines[:3]),
-            outer_recitation=self.get_trigram_recitation(interp.lines[3:], interp.transformed.lines[3:]),
-            three_harmonies=self.get_three_harmonies(interp.lines, interp.transformed.lines, changing),
-            lone_line=self.get_lone_line(changing),
-        )
+            chart = replace(chart, lone_line=self.get_lone_line(changing))
+        else:
+            chart = replace(
+                chart,
+                lines=tuple(
+                    self._with_change(line, changed) if is_changing else line
+                    for line, changed, is_changing in zip(chart.lines, interp.transformed.lines, changing)
+                ),
+                inner_recitation=self.get_trigram_recitation(interp.lines[:3], interp.transformed.lines[:3]),
+                outer_recitation=self.get_trigram_recitation(interp.lines[3:], interp.transformed.lines[3:]),
+                three_harmonies=self.get_three_harmonies(interp.lines, interp.transformed.lines, changing),
+                lone_line=self.get_lone_line(changing),
+            )
+        chart = self._with_flying_and_hidden(chart)
+        return self.with_useful_god(chart, useful_god) if useful_god is not None else chart
 
     def _create_chart(
         self,
@@ -215,10 +230,270 @@ class SixLinesDivinationEngine(DivinationEngineBase):
             harmony=self.get_harmony([line.branch for line in interp.lines]),
         )
 
+    def with_useful_god(self, chart: SixLinesChart, target: SixRelative | HexagramRole) -> SixLinesChart:
+        """Return the chart with its useful god (用神), and the source (元神), taboo (忌神) and enemy (仇神) lines.
+
+        《增删卜易》用神元神忌神仇神章: "不拘占何事，先看何爻为用神。" The useful god is every line with the relative
+        (`GodRole.USEFUL`), or the line of 世 or 应. If no line has the relative (用神不上卦), it is found by
+        `SixLinesRules.absent_useful`. If more than one line has it (两现), one is chosen by
+        `SixLinesRules.useful_choice`. With both pillars, each source and taboo line gets `god_state`.
+
+        Args:
+            chart (SixLinesChart): A chart of a cast, as returned by `interpret`.
+            target (SixRelative | HexagramRole): The relative (六亲) asked for, or 世 or 应.
+        """
+        day, month = chart.day_pillar, chart.month_pillar
+        hidden_position = None
+        if isinstance(target, HexagramRole):
+            position = next(i for i, line in enumerate(chart.lines, start=1) if line.role is target)
+            phase = chart.lines[position - 1].branch.phase
+            useful = SixLinesUsefulGod(target, phase, UsefulSource.LINE, (position,), position)
+        elif positions := tuple(i for i, line in enumerate(chart.lines, start=1) if line.relative is target):
+            phase = chart.lines[positions[0] - 1].branch.phase
+            chosen = self.choose_useful_line(chart, positions)
+            useful = SixLinesUsefulGod(target, phase, UsefulSource.LINE, positions, chosen)
+        else:  # 用神不上卦: a missing relative always has a hidden line
+            hidden_position, hidden = next(
+                (i, line.hidden)
+                for i, line in enumerate(chart.lines, start=1)
+                if line.hidden is not None and line.hidden.relative is target
+            )
+            phase = hidden.branch.phase
+            source = UsefulSource.HIDDEN
+            if self.rules.absent_useful is AbsentUseful.DAY_MONTH_THEN_HIDDEN:
+                if day is not None and day.branch.phase == phase:
+                    source = UsefulSource.DAY
+                elif month is not None and month.branch.phase == phase:
+                    source = UsefulSource.MONTH
+            if source is UsefulSource.HIDDEN:
+                useful = SixLinesUsefulGod(target, phase, source, (hidden_position,), hidden_position)
+            else:
+                useful = SixLinesUsefulGod(target, phase, source, (), None)
+        lines = []
+        for position, line in enumerate(chart.lines, start=1):
+            god = GodRole.USEFUL if useful.source is UsefulSource.LINE and position in useful.positions else None
+            god = god or GodRole.of(line.branch.phase, phase)
+            hidden_line = line.hidden
+            if hidden_line is not None:
+                is_useful = useful.source is UsefulSource.HIDDEN and position == hidden_position
+                hidden_god = GodRole.USEFUL if is_useful else GodRole.of(hidden_line.branch.phase, phase)
+                hidden_line = replace(hidden_line, god=hidden_god)
+            lines.append(replace(line, god=god, hidden=hidden_line))
+        changed = [line.branch for line in (chart.transformed or chart).lines]
+        if day is not None and month is not None:
+            lines = [
+                replace(line, god_state=self.get_god_state(lines, i, changed[i], day, month))
+                if line.god in (GodRole.SOURCE, GodRole.TABOO)
+                else line
+                for i, line in enumerate(lines)
+            ]
+        return replace(chart, lines=tuple(lines), useful_god=useful)
+
+    def _stage_at(self, phase: FivePhase, branch: EarthlyBranch) -> GrowthStage:
+        """Return the stage of growth of a phase at a branch, whatever `SixLinesRules.growth_stages` reports."""
+        return GrowthStage.of(phase, branch, earth_with_water=self.rules.earth_growth is EarthGrowth.WITH_WATER)
+
+    @staticmethod
+    def _is_overcome(branch: EarthlyBranch, attackers: Sequence[EarthlyBranch]) -> bool:
+        return any(attacker.phase.overcomes == branch.phase for attacker in attackers)
+
+    def choose_useful_line(self, chart: SixLinesChart, positions: Sequence[int]) -> int | None:
+        """Return the position of the line to take as the useful god among the lines at `positions` (两现), by
+        `SixLinesRules.useful_choice`, or None if the rule cannot tell the best lines apart.
+
+        A criterion that needs a pillar the chart does not have is left out.
+
+        Args:
+            chart (SixLinesChart): The chart.
+            positions (Sequence[int]): The positions (1 for the bottom line) of the lines with the useful god.
+        """
+        if len(positions) == 1:
+            return positions[0]
+        day, month = chart.day_pillar, chart.month_pillar
+        moving = [line for line in chart.lines if line.status.is_changing]
+
+        def key(position: int) -> tuple[bool, ...]:
+            line = chart.lines[position - 1]
+            others = [other.branch for other in moving if other is not line]
+            pillars = [pillar.branch for pillar in (day, month) if pillar is not None]
+            hurt = self._is_overcome(line.branch, [*pillars, *others])
+            hurt |= line.change_relation is ChangeRelation.OVERCOMES  # 回头克
+            strong = month is not None and not self._is_weak(line.branch, month.branch)
+            broken, void = bool(line.is_month_broken), bool(line.is_void)
+            classical = (strong, line.status.is_changing, not broken, not void, not hurt)
+            match self.rules.useful_choice:
+                case UsefulChoice.CLASSICAL:
+                    return classical
+                case UsefulChoice.VOID_OR_BROKEN:
+                    return (void, broken, *classical)
+
+        keys = {position: key(position) for position in positions}
+        best = max(keys.values())
+        chosen = [position for position, value in keys.items() if value == best]
+        return chosen[0] if len(chosen) == 1 else None
+
+    def get_god_state(
+        self,
+        lines: Sequence[SixLinesChartLine],
+        index: int,
+        changed: EarthlyBranch,
+        day_pillar: SexagenaryCycle,
+        month_pillar: SexagenaryCycle,
+    ) -> SixLinesGodState:
+        """Return whether a source (元神) can generate the useful god, or a taboo (忌神) can overcome it.
+
+        See `GodCondition` for the cases of 《增删卜易》元神忌神衰旺章 and how each is decided.
+
+        Args:
+            lines (Sequence[SixLinesChartLine]): The six lines of the cast, with `god` set.
+            index (int): The index of the source or taboo line (0 for the bottom line).
+            changed (EarthlyBranch): The branch of its changed line (变爻). Not used for a static line.
+            day_pillar (SexagenaryCycle): The day pillar.
+            month_pillar (SexagenaryCycle): The month pillar.
+        """
+        line = lines[index]
+        branch, phase = line.branch, line.branch.phase
+        day, month = day_pillar.branch, month_pillar.branch
+        is_changing = line.status.is_changing
+        others = [other for other in lines if other.status.is_changing and other is not line]
+        weak = self._is_weak(branch, month)
+        supporters = (day, month, *(other.branch for other in others))
+        supported = any(supporter.phase in (phase, phase.generated_by) for supporter in supporters)
+        hurt = self._is_overcome(branch, [day, month, *(other.branch for other in others)])
+        day_stage = self._stage_at(phase, day)
+        void_or_broken = bool(line.is_void) or bool(line.is_month_broken)
+        changed_void = is_changing and changed in day_pillar.kong_wang()
+        in_tomb = day_stage is GrowthStage.TOMB or any(
+            self._stage_at(phase, other.branch) is GrowthStage.TOMB for other in others
+        )
+        ruin = False
+        if is_changing:
+            in_tomb |= self._stage_at(phase, changed) is GrowthStage.TOMB  # 化墓
+            ruin = (
+                self._stage_at(phase, changed) is GrowthStage.EXTINCTION  # 化绝
+                or line.change_relation is ChangeRelation.OVERCOMES  # 化克
+                or changed.clashes(month)  # 化破
+                or changed.clashes(day)  # 化散
+            )
+        moving_gods = {other.god for other in others}
+        is_source = line.god is GodRole.SOURCE
+        cases = {
+            GodCondition.STRONG: not weak or branch in (day, month) or supported,
+            GodCondition.CHANGES_INTO_SUPPORT: is_changing
+            and (line.change_relation is ChangeRelation.GENERATES or line.progression is Progression.ADVANCE),
+            GodCondition.LONG_LIFE_OR_PEAK: day_stage in (GrowthStage.LONG_LIFE, GrowthStage.PEAK),
+            GodCondition.MOVES_WITH_TABOO: is_source and is_changing and GodRole.TABOO in moving_gods,
+            GodCondition.MOVES_WITH_ENEMY: not is_source and is_changing and GodRole.ENEMY in moving_gods,
+            GodCondition.STRONG_MOVING_VOID: not weak and is_changing and (bool(line.is_void) or changed_void),
+            GodCondition.WEAK_AND_HURT: weak and hurt,
+            GodCondition.WEAK_VOID_OR_BROKEN: is_source and weak and void_or_broken,
+            GodCondition.STATIC_VOID_OR_BROKEN: not is_source and not is_changing and void_or_broken,
+            GodCondition.WEAK_CHANGES_INTO_RETREAT: weak and line.progression is Progression.RETREAT,
+            GodCondition.WEAK_AND_EXTINCT: weak and day_stage is GrowthStage.EXTINCTION,
+            GodCondition.IN_TOMB: in_tomb,
+            GodCondition.CHANGES_INTO_RUIN: ruin and (weak or not is_source),
+            GodCondition.MOVES_WITH_SOURCE: not is_source and is_changing and GodRole.SOURCE in moving_gods,
+        }
+        able = tuple(case for case, applies in cases.items() if applies and case.enables)
+        unable = tuple(case for case, applies in cases.items() if applies and not case.enables)
+        is_able: bool | None
+        if able and unable:
+            is_able = None  # the text gives no precedence
+        elif able or unable:
+            is_able = bool(able)
+        else:
+            is_able = False if is_source else None  # 元神虽生用神，须要旺相，方能生得用神
+        return SixLinesGodState(able=able, unable=unable, is_able=is_able)
+
+    def _with_flying_and_hidden(self, chart: SixLinesChart) -> SixLinesChart:
+        """Return the chart with the relation of each hidden line to its flying line (飞伏生克), and, with both
+        pillars, whether it can come out."""
+        lines = []
+        moving = [line for line in chart.lines if line.status.is_changing]
+        for line in chart.lines:
+            hidden = line.hidden
+            if hidden is not None:
+                hidden = replace(hidden, flying_relation=FlyingRelation.of(hidden.branch.phase, line.branch.phase))
+                if chart.day_pillar is not None and chart.month_pillar is not None:
+                    others = [other.branch for other in moving if other is not line]
+                    emergence, obstruction = self.get_hidden_cases(
+                        hidden, line, others, chart.day_pillar.branch, chart.month_pillar.branch
+                    )
+                    hidden = replace(
+                        hidden,
+                        emergence=emergence,
+                        obstruction=obstruction,
+                        can_emerge=bool(emergence) and not obstruction,
+                    )
+                line = replace(line, hidden=hidden)
+            lines.append(line)
+        return replace(chart, lines=tuple(lines))
+
+    def get_hidden_cases(
+        self,
+        hidden: SixLinesHiddenLine,
+        flying: SixLinesChartLine,
+        moving: Sequence[EarthlyBranch],
+        day: EarthlyBranch,
+        month: EarthlyBranch,
+    ) -> tuple[tuple[HiddenEmergence, ...], tuple[HiddenObstruction, ...]]:
+        """Return the cases of 伏神有用 and of 伏神终不得出 that apply to a hidden line, from 《增删卜易》飞伏神章.
+
+        See `HiddenEmergence` and `HiddenObstruction` for how each case is decided.
+
+        Args:
+            hidden (SixLinesHiddenLine): The hidden line, with its void and month break filled in.
+            flying (SixLinesChartLine): The line above it (飞神).
+            moving (Sequence[EarthlyBranch]): The branches of the changing lines other than the flying line.
+            day (EarthlyBranch): The day branch.
+            month (EarthlyBranch): The month branch.
+        """
+        phase, flying_phase = hidden.branch.phase, flying.branch.phase
+        weak = self._is_weak(hidden.branch, month)
+        by_day_or_month = phase.generated_by in (day.phase, month.phase)
+        by_flying = flying_phase.generates == phase
+        by_moving = any(branch.phase.generates == phase for branch in moving)
+        flying_attacked = any(
+            attacker.clashes(flying.branch) or attacker.phase.overcomes == flying_phase
+            for attacker in (day, month, *moving)
+        )
+        flying_weak = (
+            bool(flying.is_void)
+            or bool(flying.is_month_broken)
+            or self._is_weak(flying.branch, month)
+            or self._stage_at(flying_phase, day) in (GrowthStage.TOMB, GrowthStage.EXTINCTION)
+        )
+        emergence = {
+            HiddenEmergence.GENERATED_BY_DAY_OR_MONTH: by_day_or_month,
+            HiddenEmergence.STRONG: not weak,
+            HiddenEmergence.GENERATED_BY_FLYING: by_flying,
+            HiddenEmergence.GENERATED_BY_MOVING: by_moving,
+            HiddenEmergence.FLYING_ATTACKED: flying_attacked,
+            HiddenEmergence.FLYING_WEAK: flying_weak,
+        }
+        supported = by_day_or_month or by_flying or by_moving or day.phase == phase
+        obstruction = {
+            HiddenObstruction.WEAK_WITHOUT_SUPPORT: weak and not supported,
+            HiddenObstruction.ATTACKED_BY_DAY_OR_MONTH: any(
+                pillar.clashes(hidden.branch) or pillar.phase.overcomes == phase for pillar in (day, month)
+            ),
+            HiddenObstruction.OVERCOME_BY_STRONG_FLYING: not self._is_weak(flying.branch, month)
+            and flying_phase.overcomes == phase,
+            HiddenObstruction.TOMB_OR_EXTINCTION: any(
+                self._stage_at(phase, branch) in (GrowthStage.TOMB, GrowthStage.EXTINCTION)
+                for branch in (day, month, flying.branch)
+            ),
+            HiddenObstruction.WEAK_VOID_OR_BROKEN: weak and (bool(hidden.is_void) or bool(hidden.is_month_broken)),
+        }
+        return (
+            tuple(case for case, applies in emergence.items() if applies),
+            tuple(case for case, applies in obstruction.items() if applies),
+        )
+
     def get_stage(self, phase: FivePhase, branch: EarthlyBranch) -> GrowthStage | None:
         """Return the stage of growth (十二长生) of a phase at a branch, or None if the stage is not in
         `SixLinesRules.growth_stages`."""
-        stage = GrowthStage.of(phase, branch, earth_with_water=self.rules.earth_growth is EarthGrowth.WITH_WATER)
+        stage = self._stage_at(phase, branch)
         return stage if stage in self.rules.growth_stages else None
 
     def _with_change(self, line: SixLinesChartLine, changed: SixLineLineInterp) -> SixLinesChartLine:

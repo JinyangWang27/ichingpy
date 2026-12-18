@@ -3,16 +3,23 @@ from ichingpy.enum.change_relation import ChangeRelation
 from ichingpy.enum.combination import Combination
 from ichingpy.enum.day_clash import DayClash
 from ichingpy.enum.five_phase import FivePhase
+from ichingpy.enum.flying_relation import FlyingRelation
+from ichingpy.enum.god_condition import GodCondition
+from ichingpy.enum.god_role import GodRole
 from ichingpy.enum.growth_stage import GrowthStage
 from ichingpy.enum.hexagram_harmony import HexagramHarmony
+from ichingpy.enum.hidden_emergence import HiddenEmergence, HiddenObstruction
 from ichingpy.enum.line_status import LineStatus
 from ichingpy.enum.lone_line import LoneLine
 from ichingpy.enum.mixed_enum import MixEnum
 from ichingpy.enum.progression import Progression
 from ichingpy.enum.recitation import Recitation
+from ichingpy.enum.role import HexagramRole
 from ichingpy.enum.seasonal_strength import SeasonalStrength
+from ichingpy.enum.six_relative import SixRelative
 from ichingpy.enum.six_spirit import SixSpirit
 from ichingpy.enum.stem import HeavenlyStem
+from ichingpy.enum.useful_source import UsefulSource
 from ichingpy.enum.void_kind import VoidKind
 
 __all__ = [
@@ -21,15 +28,23 @@ __all__ = [
     "DayClash",
     "EarthlyBranch",
     "FivePhase",
+    "FlyingRelation",
+    "GodCondition",
+    "GodRole",
     "GrowthStage",
     "HeavenlyStem",
     "HexagramHarmony",
+    "HexagramRole",
+    "HiddenEmergence",
+    "HiddenObstruction",
     "LineStatus",
     "LoneLine",
     "MixEnum",
     "Progression",
     "Recitation",
     "SeasonalStrength",
+    "SixRelative",
     "SixSpirit",
+    "UsefulSource",
     "VoidKind",
 ]

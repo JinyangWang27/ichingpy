@@ -233,6 +233,8 @@ def test_chart_to_dict():
         "change_stage": None,
         "recitation": None,
         "changes_into_combination": None,
+        "god": None,
+        "god_state": None,
     }
     # The first line, 甲子, changes into 辛丑: 丑 earth overcomes 子 water, and 子 and 丑 combine
     assert result["lines"][0]["day_combination"] is None
@@ -247,6 +249,7 @@ def test_chart_to_dict():
     assert result["transformed"]["harmony"] is None
     assert result["transformed"]["lone_line"] is None
     assert result["transformed"]["lines"][0]["branch"]["label"] == "丑"
+    assert result["useful_god"] is None
 
 
 def test_execute_interprets_the_transformed_hexagram_it_is_attached_to():

@@ -79,6 +79,11 @@ nav:
                         - Combination: api/enum/combination.md
                         - HexagramHarmony: api/enum/hexagram_harmony.md
                         - LoneLine: api/enum/lone_line.md
+                        - GodRole: api/enum/god_role.md
+                        - GodCondition: api/enum/god_condition.md
+                        - UsefulSource: api/enum/useful_source.md
+                        - FlyingRelation: api/enum/flying_relation.md
+                        - HiddenEmergence: api/enum/hidden_emergence.md
                 - Model:
                         - FourPillars: api/model/four_pillars.md
                         - Line: api/model/line.md

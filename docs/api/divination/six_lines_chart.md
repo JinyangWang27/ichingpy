@@ -7,3 +7,7 @@
 ::: ichingpy.divination.six_lines_chart.SixLinesThreeHarmony
 
 ::: ichingpy.divination.six_lines_chart.SixLinesLoneLine
+
+::: ichingpy.divination.six_lines_chart.SixLinesUsefulGod
+
+::: ichingpy.divination.six_lines_chart.SixLinesGodState
