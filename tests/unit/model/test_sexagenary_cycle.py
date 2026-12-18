@@ -88,3 +88,13 @@ def test_sexagenary_cycle_is_read_only():
         jia_zi.stem = HeavenlyStem.Bing  # type: ignore[misc]
     with pytest.raises(AttributeError):
         jia_zi.branch = EarthlyBranch.Yin  # type: ignore[misc]
+
+
+# 六甲旬空: 甲子旬戌亥空，甲戌旬申酉空，甲申旬午未空，甲午旬辰巳空，甲辰旬寅卯空，甲寅旬子丑空
+XUN_VOID = ["戌亥", "申酉", "午未", "辰巳", "寅卯", "子丑"]
+
+
+@pytest.mark.parametrize("value", range(1, 61))
+def test_kong_wang_for_every_day(value: int):
+    cycle = SexagenaryCycle.from_int(value)
+    assert "".join(branch.label for branch in cycle.kong_wang()) == XUN_VOID[(value - 1) // 10]

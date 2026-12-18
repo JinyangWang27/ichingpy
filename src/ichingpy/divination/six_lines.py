@@ -168,7 +168,7 @@ class SixLinesDivinationEngine(DivinationEngineBase):
         idx = 0
         while not all(hv == pv for hv, pv in zip(hexagram_values, self_palace_hex_values)):
             if idx > 7:  # should never enter here
-                raise ValueError("Cannot find the correct subject/obejct for the hexagram")
+                raise ValueError("Cannot find the correct subject/object for the hexagram")
 
             if idx == 6:  # 归魂卦
                 for i in range(3):
