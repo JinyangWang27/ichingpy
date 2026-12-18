@@ -233,6 +233,7 @@ def test_chart_to_dict():
         "change_stage": None,
         "recitation": None,
         "changes_into_combination": None,
+        "change_day_clash": None,
         "god": None,
         "god_state": None,
     }

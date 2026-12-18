@@ -15,3 +15,18 @@ class UsefulSource(MixEnum):
     """No line or day has it, and the month branch has its phase: the month is the useful god."""
     HIDDEN = 4, "伏神"
     """No line has it: the hidden line (伏神) from the first hexagram of the palace is the useful god."""
+
+
+class UsefulOrigin(MixEnum):
+    """Where a line that has the useful god (用神) comes from."""
+
+    LINE = 1, "本卦"
+    """A line of the cast."""
+    CHANGED = 2, "变出"
+    """The changed line (变爻) of a changing line whose own relative is not the useful god.
+
+    《增删卜易》两现章 counts it: of 亥月丙午日得豫之归妹 it says "卦中子孙三现，俱生世爻", and 豫 has only two 子孙
+    lines, so the third is the 巳火 that 初爻 changes into.
+    """
+    HIDDEN = 3, "伏藏"
+    """A hidden line (伏神)."""

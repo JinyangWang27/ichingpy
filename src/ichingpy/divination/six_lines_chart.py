@@ -20,11 +20,12 @@ from ichingpy.enum.palace import Palace
 from ichingpy.enum.progression import Progression
 from ichingpy.enum.recitation import Recitation
 from ichingpy.enum.role import HexagramRole
+from ichingpy.enum.rule_outcome import RuleOutcome, RuleResolution
 from ichingpy.enum.seasonal_strength import SeasonalStrength
 from ichingpy.enum.six_relative import SixRelative
 from ichingpy.enum.six_spirit import SixSpirit
 from ichingpy.enum.stem import HeavenlyStem
-from ichingpy.enum.useful_source import UsefulSource
+from ichingpy.enum.useful_source import UsefulOrigin, UsefulSource
 from ichingpy.enum.void_kind import VoidKind
 from ichingpy.model.interpretation.line.six_line_line import format_six_line
 from ichingpy.model.sexagenary_cycle import SexagenaryCycle
@@ -48,18 +49,28 @@ class SixLinesGodState:
     able: tuple[GodCondition, ...]
     """The cases that make the line able: 元神能生用神者, 忌神能克用神者."""
     unable: tuple[GodCondition, ...]
-    """The cases that make the line unable: 元神不能生用神者, 忌神不能克用神者."""
-    is_able: bool | None
-    """Whether the line can act on the useful god.
+    """The cases that make the line unable: 元神不能生用神者, 忌神不能克用神者, and for a source with no case of 能生,
+    `GodCondition.NOT_STRONG`."""
+    outcome: RuleOutcome
+    """What the cases come to: 有效, 无效, 规则冲突 (cases on both sides, and the text gives no order) or 依据不足 (no
+    case applies, which only a taboo can have)."""
+    resolution: RuleResolution | None = None
+    """The rule from the text that settled a conflict, or None."""
 
-    True if some case makes it able and none unable, and False if some case makes it unable and none able. If the cases
-    disagree, the text gives no precedence, so it is None. If no case applies, a source is unable, after the opening of
-    the chapter ("元神虽生用神，须要旺相，方能生得用神"), and a taboo is None.
-    """
+    @property
+    def is_able(self) -> bool | None:
+        """Whether the line can act on the useful god: True, False, or None (不确定) for a conflict or no case."""
+        return self.outcome.is_able
 
     def to_dict(self) -> dict[str, Any]:
         """Return the fields, ready for JSON."""
-        return {"able": _to_dicts(self.able), "unable": _to_dicts(self.unable), "is_able": self.is_able}
+        return {
+            "able": _to_dicts(self.able),
+            "unable": _to_dicts(self.unable),
+            "outcome": self.outcome.to_dict(),
+            "resolution": _to_dict(self.resolution),
+            "is_able": self.is_able,
+        }
 
 
 @dataclass(frozen=True)
@@ -97,12 +108,16 @@ class SixLinesHiddenLine:
     """The cases of 伏神有用 that apply, in the order of 《增删卜易》飞伏神章. Empty without both pillars."""
     obstruction: tuple[HiddenObstruction, ...] = ()
     """The cases of 伏神终不得出 that apply, in the order of 《增删卜易》飞伏神章. Empty without both pillars."""
-    can_emerge: bool | None = None
-    """Whether the hidden line can come out (伏神得出): some case of `emergence` applies and none of `obstruction`.
+    outcome: RuleOutcome | None = None
+    """What the cases come to: 有效, 无效, 规则冲突 or 依据不足 (see `RuleOutcome`). None without both pillars.
 
-    The chapter calls the second list 伏神终不得出, "can never come out", so a case of it outweighs any case of the
-    first. None without both pillars.
+    A case of 终不得出 does not outweigh a case of 有用 by itself: the chapter does not rank them, and in its example
+    酉月丙辰日得地风升 the hidden 午火 is 休囚无气 yet comes out (`RuleResolution.VOID_FLYING`).
     """
+    resolution: RuleResolution | None = None
+    """The rule from the text that settled a conflict, or None."""
+    can_emerge: bool | None = None
+    """Whether the hidden line can come out (伏神得出): True for 有效, False for 无效, otherwise None (不确定)."""
     god: GodRole | None = None
     """The role of the hidden line with respect to the useful god (用神, 元神, 忌神, 仇神), or None. It is None without
     a useful god. It is `GodRole.USEFUL` only when the useful god is taken from this hidden line."""
@@ -122,6 +137,8 @@ class SixLinesHiddenLine:
             "flying_relation": _to_dict(self.flying_relation),
             "emergence": _to_dicts(self.emergence),
             "obstruction": _to_dicts(self.obstruction),
+            "outcome": _to_dict(self.outcome),
+            "resolution": _to_dict(self.resolution),
             "can_emerge": self.can_emerge,
             "god": _to_dict(self.god),
         }
@@ -229,6 +246,14 @@ class SixLinesChartLine:
 
     《增删卜易》六合章: "爻动化合者三也……爻动化合，谓之化扶。"
     """
+    change_day_clash: bool | None = None
+    """For a changing line, whether the day branch clashes its changed line (变爻逢日冲). None for a static line,
+    without a day pillar, and for a transformed chart.
+
+    This is the plain fact. Whether the clash scatters the changed line (化散) is a judgment; see
+    `GodCondition.CHANGES_INTO_SCATTER`. Whether the month breaks it (化破) is `is_month_broken` of the transformed
+    line.
+    """
     god: GodRole | None = None
     """The role of the line with respect to the useful god: 用神, 元神, 忌神 or 仇神, or None.
 
@@ -265,6 +290,7 @@ class SixLinesChartLine:
             "change_stage": _to_dict(self.change_stage),
             "recitation": _to_dict(self.recitation),
             "changes_into_combination": self.changes_into_combination,
+            "change_day_clash": self.change_day_clash,
             "god": _to_dict(self.god),
             "god_state": self.god_state.to_dict() if self.god_state else None,
         }
@@ -339,6 +365,23 @@ class SixLinesLoneLine:
 
 
 @dataclass(frozen=True)
+class SixLinesUsefulLine:
+    """A line that has the useful god (用神): a line of the cast, a changed line, or a hidden line."""
+
+    position: int
+    """The position of the line (1 for the bottom line). For a changed line, the position of its changing line; for a
+    hidden line, the position of the line it is under."""
+    origin: UsefulOrigin
+    """本卦, 变出 or 伏藏."""
+    branch: EarthlyBranch
+    """The branch of the line."""
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return the fields, ready for JSON."""
+        return {"position": self.position, "origin": self.origin.to_dict(), "branch": self.branch.to_dict()}
+
+
+@dataclass(frozen=True)
 class SixLinesUsefulGod:
     """The useful god (用神) of a chart: the line, day, month or hidden line that stands for the matter asked about.
 
@@ -355,12 +398,19 @@ class SixLinesUsefulGod:
     source: UsefulSource
     """Where the useful god is: on the lines (上卦), the day, the month, or a hidden line (伏神). See
     `SixLinesRules.absent_useful`."""
-    positions: tuple[int, ...]
-    """The positions (1 for the bottom line) of the lines that have it, or of the line that the hidden line is under.
-    Empty for the day and the month. More than one position is 两现 (or 多现)."""
-    chosen: int | None
-    """The position of the line to take, by `SixLinesRules.useful_choice` if the useful god appears more than once.
-    None for the day and the month, and if the rule cannot tell the lines apart."""
+    candidates: tuple[SixLinesUsefulLine, ...]
+    """The lines that have it. On the lines, these are the lines of the cast with the relative, then the changed lines
+    (变爻) with it, each marked with its origin; more than one is 两现 (or 多现). The hidden line for 伏神, and none
+    for the day and the month."""
+    chosen: SixLinesUsefulLine | None
+    """The line to take, by `SixLinesRules.useful_choice` if there is more than one. None for the day and the month,
+    and if the rule cannot tell the lines apart."""
+
+    @property
+    def positions(self) -> tuple[int, ...]:
+        """The positions of the lines of the cast (本卦) that have the useful god, or of the line the hidden line is
+        under."""
+        return tuple(c.position for c in self.candidates if c.origin is not UsefulOrigin.CHANGED)
 
     def to_dict(self) -> dict[str, Any]:
         """Return the fields, ready for JSON."""
@@ -368,8 +418,8 @@ class SixLinesUsefulGod:
             "target": self.target.to_dict(),
             "phase": self.phase.to_dict(),
             "source": self.source.to_dict(),
-            "positions": list(self.positions),
-            "chosen": self.chosen,
+            "candidates": [candidate.to_dict() for candidate in self.candidates],
+            "chosen": self.chosen.to_dict() if self.chosen else None,
         }
 
 

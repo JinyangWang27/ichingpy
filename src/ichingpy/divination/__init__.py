@@ -7,6 +7,7 @@ from ichingpy.divination.six_lines_chart import (
     SixLinesLoneLine,
     SixLinesThreeHarmony,
     SixLinesUsefulGod,
+    SixLinesUsefulLine,
 )
 from ichingpy.divination.six_lines_rules import (
     AbsentUseful,
@@ -31,6 +32,7 @@ __all__ = [
     "SixLinesLoneLine",
     "SixLinesUsefulGod",
     "SixLinesGodState",
+    "SixLinesUsefulLine",
     "UsefulChoice",
     "AbsentUseful",
     "IChingReading",

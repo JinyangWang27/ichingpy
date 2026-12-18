@@ -82,6 +82,7 @@ nav:
                         - GodRole: api/enum/god_role.md
                         - GodCondition: api/enum/god_condition.md
                         - UsefulSource: api/enum/useful_source.md
+                        - RuleOutcome: api/enum/rule_outcome.md
                         - FlyingRelation: api/enum/flying_relation.md
                         - HiddenEmergence: api/enum/hidden_emergence.md
                 - Model:

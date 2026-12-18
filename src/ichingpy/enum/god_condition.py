@@ -16,8 +16,10 @@ class GodCondition(MixEnum):
     - 忌神不能克用神者: "忌神休囚不动，动而休囚，被日月动爻克，一也。忌神静，临空破，二也。忌神入三墓，三也。忌神衰，
       动化退神，四也。忌神衰而又绝，五也。忌神动，化绝、化克、化破、化散，六也。忌神与元神同动，七也。"
 
-    Weak (休囚, 衰) is decided as for 日破 (`SixLinesRules.strong` and `SixLinesRules.month_break_is_weak`). The members
-    with `enables` True make the line able to act, the others make it unable.
+    Weak (休囚, 衰) is decided as for 日破 (`SixLinesRules.strong` and `SixLinesRules.month_break_is_weak`). 无气 (no
+    strength at all) is narrower; see `SixLinesDivinationEngine.has_qi`. The members with `enables` True make the line
+    able to act, the others make it unable. When both kinds apply the text gives no order, so the result is a conflict
+    (`RuleOutcome.CONFLICT`) unless a `RuleResolution` settles it.
     """
 
     STRONG = 1, "旺相或得生扶"
@@ -42,16 +44,29 @@ class GodCondition(MixEnum):
     WEAK_CHANGES_INTO_RETREAT = 14, "衰动化退神"
     """The line is weak and changes into a retreat (化退神)."""
     WEAK_AND_EXTINCT = 15, "衰而又绝"
-    """The line is weak and its phase is at 绝 on the day branch. 生旺墓绝章: "土爻虽绝于巳，必须休囚无气，又逢巳者，
-    方谓之绝。\""""
+    """The line has no strength (无气, `SixLinesDivinationEngine.has_qi`) and its phase is at 绝 on the day branch.
+    生旺墓绝章: "土爻虽绝于巳，必须休囚无气，又逢巳者，方谓之绝。\""""
     IN_TOMB = 16, "入三墓"
     """The line enters one of the three tombs: its phase is at 墓 on the day branch (日墓), at the branch of another
     changing line (动墓), or at the branch it changes into (化墓)."""
-    CHANGES_INTO_RUIN = 17, "化绝化克化破化散"
-    """The line changes into its 绝, into a line that overcomes it (回头克), into a branch the month clashes (化破), or
-    into a branch the day clashes (化散). A source line must also be weak."""
+    CHANGES_INTO_RUIN = 17, "化绝化克化破"
+    """The line changes into its 绝, into a line that overcomes it (回头克), or into a branch the month clashes (化破).
+    A source line must also be weak."""
     MOVES_WITH_SOURCE = 18, "与元神同动"
     """A taboo line changes together with a source line: it generates the source instead (贪生忘克)."""
+    CHANGES_INTO_SCATTER = 19, "化散"
+    """The line changes into a branch that the day clashes (`SixLinesChartLine.change_day_clash`), and the clash
+    scatters it. A source line must also be weak.
+
+    The clash itself is a plain fact; whether it scatters is a judgment. 动散章: "旺相者，冲之不散；有气者，冲之不散；
+    休囚者，间有冲散，亦千百中之一二耳。" So with `ScatterRule.WEAK` the changed line must have no strength (无气,
+    `SixLinesDivinationEngine.has_qi`); `ScatterRule.EXCEPT_MONTH_BRANCH` scatters it unless it is the month branch, and
+    `ScatterRule.NEVER` never does.
+    """
+    NOT_STRONG = 20, "元神不旺相"
+    """A source line to which no case of 能生 applies: it is not strong and nothing supports it. 元神忌神衰旺章 opens:
+    "元神虽生用神，须要旺相，方能生得用神。"
+    """
 
     @property
     def enables(self) -> bool:

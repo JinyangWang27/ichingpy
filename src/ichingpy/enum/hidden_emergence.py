@@ -30,8 +30,8 @@ class HiddenObstruction(MixEnum):
     """
 
     WEAK_WITHOUT_SUPPORT = 1, "休囚无气"
-    """The hidden line is weak in the month and nothing generates it: not the day, the month, the flying line or a
-    changing line, and the day does not have its phase."""
+    """The hidden line has no strength (无气): it is weak in the month and nothing gives it strength. See
+    `SixLinesDivinationEngine.has_qi`; the flying line counts as a supporter."""
     ATTACKED_BY_DAY_OR_MONTH = 2, "被日月冲克"
     """The day or month branch clashes or overcomes the hidden line."""
     OVERCOME_BY_STRONG_FLYING = 3, "被旺相飞神克"

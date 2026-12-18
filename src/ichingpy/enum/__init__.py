@@ -15,11 +15,12 @@ from ichingpy.enum.mixed_enum import MixEnum
 from ichingpy.enum.progression import Progression
 from ichingpy.enum.recitation import Recitation
 from ichingpy.enum.role import HexagramRole
+from ichingpy.enum.rule_outcome import RuleOutcome, RuleResolution
 from ichingpy.enum.seasonal_strength import SeasonalStrength
 from ichingpy.enum.six_relative import SixRelative
 from ichingpy.enum.six_spirit import SixSpirit
 from ichingpy.enum.stem import HeavenlyStem
-from ichingpy.enum.useful_source import UsefulSource
+from ichingpy.enum.useful_source import UsefulOrigin, UsefulSource
 from ichingpy.enum.void_kind import VoidKind
 
 __all__ = [
@@ -45,6 +46,9 @@ __all__ = [
     "SeasonalStrength",
     "SixRelative",
     "SixSpirit",
+    "RuleOutcome",
+    "RuleResolution",
+    "UsefulOrigin",
     "UsefulSource",
     "VoidKind",
 ]
