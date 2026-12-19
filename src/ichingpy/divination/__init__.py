@@ -1,8 +1,23 @@
 from ichingpy.divination.iching import IChingDivinationEngine
 from ichingpy.divination.iching_reading import IChingReading
 from ichingpy.divination.six_lines import SixLinesDivinationEngine
-from ichingpy.divination.six_lines_chart import SixLinesChart, SixLinesLoneLine, SixLinesThreeHarmony
-from ichingpy.divination.six_lines_rules import EarthGrowth, ScatterRule, SixLinesRules, TrigramReversal, VoidDayClash
+from ichingpy.divination.six_lines_chart import (
+    SixLinesChart,
+    SixLinesGodState,
+    SixLinesLoneLine,
+    SixLinesThreeHarmony,
+    SixLinesUsefulGod,
+    SixLinesUsefulLine,
+)
+from ichingpy.divination.six_lines_rules import (
+    AbsentUseful,
+    EarthGrowth,
+    ScatterRule,
+    SixLinesRules,
+    TrigramReversal,
+    UsefulChoice,
+    VoidDayClash,
+)
 
 __all__ = [
     "SixLinesDivinationEngine",
@@ -15,5 +30,10 @@ __all__ = [
     "TrigramReversal",
     "SixLinesThreeHarmony",
     "SixLinesLoneLine",
+    "SixLinesUsefulGod",
+    "SixLinesGodState",
+    "SixLinesUsefulLine",
+    "UsefulChoice",
+    "AbsentUseful",
     "IChingReading",
 ]

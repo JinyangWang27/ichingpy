@@ -17,7 +17,7 @@ Features
 2. Converting a datetime to Four Pillars (八字), using exact solar terms
 3. Arithmetic operations on Heavenly Stems and Earthly Branches (干支)
 4. I-Ching readings (解卦), with the judgement chosen by the number of changing lines
-5. Six Lines charts (六爻排盘), with relatives, roles, spirits, void lines, hidden lines (伏神), strengths in the month, month breaks (月破), the day clash (暗动, 日破, 冲实, 冲散) and void lines that really count (真空, 假空)
+5. Six Lines charts (六爻排盘), with relatives, roles, spirits, void lines, hidden lines (伏神), strengths in the month, month breaks (月破), the day clash (暗动, 日破, 冲实, 冲散) and void lines that really count (真空, 假空), and the useful god (用神) with its 元神, 忌神 and 仇神, 两现 and whether a hidden line can come out (飞伏)
 6. Export to JSON with `to_dict()`
 7. Chinese and English display. The I-Ching texts are only available in Chinese.
 
@@ -92,7 +92,7 @@ BLACK_TORTOISE                 PARENTS  Wu   (5) Yin  (3 ) WOOD  -- -- OBJECT
 """
 ```
 
-The second column is the hidden line (伏神): this hexagram has no wealth line, so the wealth line of the palace's first hexagram hides under line 4. `chart.transformed` is the chart of the transformed hexagram (变卦). The chart also has the relations of each changing line to its changed line (回头生克, 进神退神, 化墓, 化绝, 反吟, 伏吟), the stages of growth against the day (十二长生), the combinations with the day and month (合起, 合绊), and, for the whole hexagram, 六冲, 六合, the 反吟 or 伏吟 of each trigram, 三合局 and 独发 or 独静. The conventions where schools differ can be changed with `SixLinesRules`; see [Readings and charts](https://jinyangwang27.github.io/ichingpy/examples/readings/).
+The second column is the hidden line (伏神): this hexagram has no wealth line, so the wealth line of the palace's first hexagram hides under line 4. `chart.transformed` is the chart of the transformed hexagram (变卦). The chart also has the relations of each changing line to its changed line (回头生克, 进神退神, 化墓, 化绝, 反吟, 伏吟), the stages of growth against the day (十二长生), the combinations with the day and month (合起, 合绊), and, for the whole hexagram, 六冲, 六合, the 反吟 or 伏吟 of each trigram, 三合局 and 独发 or 独静. Pass `useful_god=icp.SixRelative.WEALTH` (or another relative, or 世 or 应) to mark the useful god (用神), 元神, 忌神 and 仇神, choose a line when it appears twice (两现), and judge whether the 元神 and 忌神 can act and whether a hidden line can come out (有效, 无效, 规则冲突 or 依据不足; a conflict is settled only where the book or one of its examples does). The conventions where schools differ can be changed with `SixLinesRules`; see [Readings and charts](https://jinyangwang27.github.io/ichingpy/examples/readings/).
 
 #### Export to JSON
 

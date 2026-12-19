@@ -6,8 +6,12 @@ from ichingpy.enum.change_relation import ChangeRelation
 from ichingpy.enum.combination import Combination
 from ichingpy.enum.day_clash import DayClash
 from ichingpy.enum.five_phase import FivePhase
+from ichingpy.enum.flying_relation import FlyingRelation
+from ichingpy.enum.god_condition import GodCondition
+from ichingpy.enum.god_role import GodRole
 from ichingpy.enum.growth_stage import GrowthStage
 from ichingpy.enum.hexagram_harmony import HexagramHarmony
+from ichingpy.enum.hidden_emergence import HiddenEmergence, HiddenObstruction
 from ichingpy.enum.language import Language
 from ichingpy.enum.line_status import LineStatus
 from ichingpy.enum.lone_line import LoneLine
@@ -16,10 +20,12 @@ from ichingpy.enum.palace import Palace
 from ichingpy.enum.progression import Progression
 from ichingpy.enum.recitation import Recitation
 from ichingpy.enum.role import HexagramRole
+from ichingpy.enum.rule_outcome import RuleOutcome, RuleResolution
 from ichingpy.enum.seasonal_strength import SeasonalStrength
 from ichingpy.enum.six_relative import SixRelative
 from ichingpy.enum.six_spirit import SixSpirit
 from ichingpy.enum.stem import HeavenlyStem
+from ichingpy.enum.useful_source import UsefulOrigin, UsefulSource
 from ichingpy.enum.void_kind import VoidKind
 from ichingpy.model.interpretation.line.six_line_line import format_six_line
 from ichingpy.model.sexagenary_cycle import SexagenaryCycle
@@ -27,6 +33,44 @@ from ichingpy.model.sexagenary_cycle import SexagenaryCycle
 
 def _to_dict(value: MixEnum | None) -> dict[str, Any] | None:
     return value.to_dict() if value is not None else None
+
+
+def _to_dicts(values: tuple[MixEnum, ...]) -> list[dict[str, Any]]:
+    return [value.to_dict() for value in values]
+
+
+@dataclass(frozen=True)
+class SixLinesGodState:
+    """Whether a source (元神) can generate the useful god, or a taboo (忌神) can overcome it.
+
+    The cases are those of 《增删卜易》元神忌神衰旺章; see `GodCondition`.
+    """
+
+    able: tuple[GodCondition, ...]
+    """The cases that make the line able: 元神能生用神者, 忌神能克用神者."""
+    unable: tuple[GodCondition, ...]
+    """The cases that make the line unable: 元神不能生用神者, 忌神不能克用神者, and for a source with no case of 能生,
+    `GodCondition.NOT_STRONG`."""
+    outcome: RuleOutcome
+    """What the cases come to: 有效, 无效, 规则冲突 (cases on both sides, and the text gives no order) or 依据不足 (no
+    case applies, which only a taboo can have)."""
+    resolution: RuleResolution | None = None
+    """The rule from the text that settled a conflict, or None."""
+
+    @property
+    def is_able(self) -> bool | None:
+        """Whether the line can act on the useful god: True, False, or None (不确定) for a conflict or no case."""
+        return self.outcome.is_able
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return the fields, ready for JSON."""
+        return {
+            "able": _to_dicts(self.able),
+            "unable": _to_dicts(self.unable),
+            "outcome": self.outcome.to_dict(),
+            "resolution": _to_dict(self.resolution),
+            "is_able": self.is_able,
+        }
 
 
 @dataclass(frozen=True)
@@ -55,6 +99,28 @@ class SixLinesHiddenLine:
     day_stage: GrowthStage | None = None
     """The stage of growth (十二长生) of the branch's phase at the day branch, or None. See
     `SixLinesChartLine.day_stage`."""
+    flying_relation: FlyingRelation | None = None
+    """How the line above it (飞神) relates to it: 飞生伏, 飞克伏, 伏生飞, 伏克飞 or 比和. It is set in every chart.
+
+    《增删卜易》飞伏神章: "飞来生伏得长生……飞来克伏遭克害……伏去生飞，名泄气。"
+    """
+    emergence: tuple[HiddenEmergence, ...] = ()
+    """The cases of 伏神有用 that apply, in the order of 《增删卜易》飞伏神章. Empty without both pillars."""
+    obstruction: tuple[HiddenObstruction, ...] = ()
+    """The cases of 伏神终不得出 that apply, in the order of 《增删卜易》飞伏神章. Empty without both pillars."""
+    outcome: RuleOutcome | None = None
+    """What the cases come to: 有效, 无效, 规则冲突 or 依据不足 (see `RuleOutcome`). None without both pillars.
+
+    A case of 终不得出 does not outweigh a case of 有用 by itself: the chapter does not rank them, and in its example
+    酉月丙辰日得地风升 the hidden 午火 is 休囚无气 yet comes out (`RuleResolution.VOID_FLYING`).
+    """
+    resolution: RuleResolution | None = None
+    """The rule from the text that settled a conflict, or None."""
+    can_emerge: bool | None = None
+    """Whether the hidden line can come out (伏神得出): True for 有效, False for 无效, otherwise None (不确定)."""
+    god: GodRole | None = None
+    """The role of the hidden line with respect to the useful god (用神, 元神, 忌神, 仇神), or None. It is None without
+    a useful god. It is `GodRole.USEFUL` only when the useful god is taken from this hidden line."""
 
     def to_dict(self) -> dict[str, Any]:
         """Return the fields, ready for JSON."""
@@ -68,6 +134,13 @@ class SixLinesHiddenLine:
             "is_month_broken": self.is_month_broken,
             "void_kind": self.void_kind.to_dict() if self.void_kind else None,
             "day_stage": _to_dict(self.day_stage),
+            "flying_relation": _to_dict(self.flying_relation),
+            "emergence": _to_dicts(self.emergence),
+            "obstruction": _to_dicts(self.obstruction),
+            "outcome": _to_dict(self.outcome),
+            "resolution": _to_dict(self.resolution),
+            "can_emerge": self.can_emerge,
+            "god": _to_dict(self.god),
         }
 
     def render(self, language: Language) -> str:
@@ -173,6 +246,24 @@ class SixLinesChartLine:
 
     《增删卜易》六合章: "爻动化合者三也……爻动化合，谓之化扶。"
     """
+    change_day_clash: bool | None = None
+    """For a changing line, whether the day branch clashes its changed line (变爻逢日冲). None for a static line,
+    without a day pillar, and for a transformed chart.
+
+    This is the plain fact. Whether the clash scatters the changed line (化散) is a judgment; see
+    `GodCondition.CHANGES_INTO_SCATTER`. Whether the month breaks it (化破) is `is_month_broken` of the transformed
+    line.
+    """
+    god: GodRole | None = None
+    """The role of the line with respect to the useful god: 用神, 元神, 忌神 or 仇神, or None.
+
+    It is None without a useful god (`SixLinesChart.useful_god`), for a line with none of these roles, and for a
+    transformed chart. Every line whose relative is the useful god is `GodRole.USEFUL` (两现); a line with the useful
+    god's phase is not if the useful god is the line of 世 or 应. The others go by phase (用神元神忌神仇神章).
+    """
+    god_state: SixLinesGodState | None = None
+    """For a source (元神) or a taboo (忌神), whether it can generate or overcome the useful god, by
+    《增删卜易》元神忌神衰旺章. None for the other lines and without both pillars."""
 
     def to_dict(self) -> dict[str, Any]:
         """Return the fields, ready for JSON."""
@@ -199,6 +290,9 @@ class SixLinesChartLine:
             "change_stage": _to_dict(self.change_stage),
             "recitation": _to_dict(self.recitation),
             "changes_into_combination": self.changes_into_combination,
+            "change_day_clash": self.change_day_clash,
+            "god": _to_dict(self.god),
+            "god_state": self.god_state.to_dict() if self.god_state else None,
         }
 
     def render_change_marks(self, language: Language) -> list[str]:
@@ -219,8 +313,10 @@ class SixLinesChartLine:
         return marks
 
     def render_marks(self, language: Language) -> str:
-        """Return the marks of the change, 月破, 真空 or 假空, and the day clash as text, or an empty string."""
-        marks = self.render_change_marks(language)
+        """Return the role with respect to the useful god (用神, 元神, 忌神, 仇神), the marks of the change, 月破,
+        真空 or 假空, and the day clash as text, or an empty string."""
+        marks = [self.god.name if language is Language.ENGLISH else self.god.label] if self.god is not None else []
+        marks += self.render_change_marks(language)
         if self.is_month_broken:
             marks.append("MONTH_BREAK" if language is Language.ENGLISH else "月破")
         if self.void_kind is not None:
@@ -269,6 +365,65 @@ class SixLinesLoneLine:
 
 
 @dataclass(frozen=True)
+class SixLinesUsefulLine:
+    """A line that has the useful god (用神): a line of the cast, a changed line, or a hidden line."""
+
+    position: int
+    """The position of the line (1 for the bottom line). For a changed line, the position of its changing line; for a
+    hidden line, the position of the line it is under."""
+    origin: UsefulOrigin
+    """本卦, 变出 or 伏藏."""
+    branch: EarthlyBranch
+    """The branch of the line."""
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return the fields, ready for JSON."""
+        return {"position": self.position, "origin": self.origin.to_dict(), "branch": self.branch.to_dict()}
+
+
+@dataclass(frozen=True)
+class SixLinesUsefulGod:
+    """The useful god (用神) of a chart: the line, day, month or hidden line that stands for the matter asked about.
+
+    《增删卜易》用神章 gives the relative (六亲) for each kind of matter, for example
+    "占父母，即以卦中之父母爻为用神" and "占功名、官府……妻占夫，皆以官鬼爻为用神". It also takes 世 for some matters
+    ("占姐丈、妹夫，以世爻为用神") and 应 for others ("占表兄弟……还以应为用神"). Which matter needs which is for the
+    caller to decide.
+    """
+
+    target: SixRelative | HexagramRole
+    """The relative (六亲) asked for, or 世 or 应."""
+    phase: FivePhase
+    """The phase of the useful god. The source (元神), taboo (忌神) and enemy (仇神) follow from it."""
+    source: UsefulSource
+    """Where the useful god is: on the lines (上卦), the day, the month, or a hidden line (伏神). See
+    `SixLinesRules.absent_useful`."""
+    candidates: tuple[SixLinesUsefulLine, ...]
+    """The lines that have it. On the lines, these are the lines of the cast with the relative, then the changed lines
+    (变爻) with it, each marked with its origin; more than one is 两现 (or 多现). The hidden line for 伏神, and none
+    for the day and the month."""
+    chosen: SixLinesUsefulLine | None
+    """The line to take, by `SixLinesRules.useful_choice` if there is more than one. None for the day and the month,
+    and if the rule cannot tell the lines apart."""
+
+    @property
+    def positions(self) -> tuple[int, ...]:
+        """The positions of the lines of the cast (本卦) that have the useful god, or of the line the hidden line is
+        under."""
+        return tuple(c.position for c in self.candidates if c.origin is not UsefulOrigin.CHANGED)
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return the fields, ready for JSON."""
+        return {
+            "target": self.target.to_dict(),
+            "phase": self.phase.to_dict(),
+            "source": self.source.to_dict(),
+            "candidates": [candidate.to_dict() for candidate in self.candidates],
+            "chosen": self.chosen.to_dict() if self.chosen else None,
+        }
+
+
+@dataclass(frozen=True)
 class SixLinesChart:
     """A Six Lines chart (六爻排盘)."""
 
@@ -304,15 +459,18 @@ class SixLinesChart:
     """
     lone_line: SixLinesLoneLine | None = None
     """独发 or 独静, or None. None for a transformed chart."""
+    useful_god: SixLinesUsefulGod | None = None
+    """The useful god (用神), if one was asked for. None for a transformed chart."""
 
     def render(self, lang: str = "zh") -> str:
         """Return the chart as text, with the top line first. The transformed chart is not included.
 
-        The hidden lines (伏神) are shown in a column after the spirits. At the end of a line come the marks of its
-        change (回头生 or 回头克, 化进神 or 化退神, 化墓 and the other stages, 反吟 or 伏吟, 化扶), then 月破, 真空 or
-        假空, and the day clash (暗动, 日破, 冲实, 冲散). The marks of the chart as a whole (六冲, 六合, the 反吟 or
-        伏吟 of a trigram, 三合局, 独发, 独静) and the combinations are not shown; they are in the fields and
-        `to_dict()`.
+        The hidden lines (伏神) are shown in a column after the spirits. At the end of a line come its role with
+        respect to the useful god (用神, 元神, 忌神, 仇神), the marks of its change (回头生 or 回头克, 化进神 or
+        化退神, 化墓 and the other stages, 反吟 or 伏吟, 化扶), then 月破, 真空 or 假空, and the day clash (暗动,
+        日破, 冲实, 冲散). The marks of the chart as a whole (六冲, 六合, the 反吟 or 伏吟 of a trigram, 三合局, 独发,
+        独静), the combinations, whether a source or taboo can act, and whether a hidden line can come out are not
+        shown; they are in the fields and `to_dict()`.
 
         Args:
             lang (str): "zh" or "en". The global display language is not used.
@@ -347,5 +505,6 @@ class SixLinesChart:
             "outer_recitation": _to_dict(self.outer_recitation),
             "three_harmonies": [harmony.to_dict() for harmony in self.three_harmonies],
             "lone_line": self.lone_line.to_dict() if self.lone_line else None,
+            "useful_god": self.useful_god.to_dict() if self.useful_god else None,
             "transformed": self.transformed.to_dict() if self.transformed else None,
         }

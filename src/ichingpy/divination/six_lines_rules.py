@@ -66,13 +66,48 @@ class TrigramReversal(MixEnum):
     """
 
 
+class UsefulChoice(MixEnum):
+    """Which line to take when the useful god (用神) appears on more than one line (两现)."""
+
+    CLASSICAL = 1, "古法"
+    """The old method: prefer, in this order, a strong line, a changing line, a line not broken by the month, a line
+    that is not void, and a line that is not hurt.
+
+    《增删卜易》两现章: "按古法，舍其休囚而用旺相，舍其静爻而用动爻，舍其月破而用不破，舍其旬空而用不空，
+    舍其被伤而用不伤。" Strong is decided as for 日破 (`SixLinesRules.strong` and `SixLinesRules.month_break_is_weak`).
+    A line is hurt if the day, the month or another changing line overcomes it, or it changes into a line that
+    overcomes it (回头克).
+    """
+    VOID_OR_BROKEN = 2, "取空取破"
+    """野鹤's experience: prefer a void line, then a line broken by the month, then follow `CLASSICAL`.
+
+    《增删卜易》两现章: "然余得验者，多有应乎旬空月破，故常舍其不空而用旬空，舍其不破而用月破。" All three
+    examples of the chapter take the void or broken line to tell when (出空, 实破), so this matters most for timing
+    (应期).
+    """
+
+
+class AbsentUseful(MixEnum):
+    """Where to find the useful god (用神) when no line of the hexagram has it (用神不上卦)."""
+
+    DAY_MONTH_THEN_HIDDEN = 1, "先日月后伏神"
+    """The day if its branch has the useful god's phase, then the month, then the hidden line (伏神).
+
+    《增删卜易》飞伏神章: "凡卦，用神不现者，即以日月为用神。倘日月非用神，须于本宫首卦寻之。"
+    """
+    HIDDEN = 2, "伏神"
+    """Always the hidden line (伏神) from the first hexagram of the palace."""
+
+
 class SixLinesRules(BaseModel):
     """The conventions of a chart where schools differ.
 
     The defaults follow 增删卜易. A static line that the day clashes moves (暗动) if it is strong (旺相) in the month,
     is broken (日破) if it is weak (休囚死), and is filled (冲实) if it is void. A weak changing line that the day
     clashes is scattered (冲散). The stages of growth (十二长生) of 土 are those of 水, only 长生, 帝旺, 墓 and 绝 are
-    reported, and a trigram is reversed (反吟) when its branches clash those of the trigram it changes into.
+    reported, and a trigram is reversed (反吟) when its branches clash those of the trigram it changes into. Of a
+    useful god that appears twice (两现) the strong, changing, unbroken, not void and unhurt line is taken, and a useful
+    god that no line has is the day, the month, or else the hidden line.
     """
 
     model_config = ConfigDict(frozen=True)
@@ -114,3 +149,10 @@ class SixLinesRules(BaseModel):
     trigram_reversal: TrigramReversal = TrigramReversal.BRANCH_CLASH
     """Which changes of a trigram are 反吟. The default, `TrigramReversal.BRANCH_CLASH`, fits the examples of
     《增删卜易》反伏章. `TrigramReversal.DIRECTION` follows 《卜筮正宗》."""
+    useful_choice: UsefulChoice = UsefulChoice.CLASSICAL
+    """Which line to take when the useful god appears on more than one line (两现). The default,
+    `UsefulChoice.CLASSICAL`, is the old method that 《增删卜易》两现章 gives first; `UsefulChoice.VOID_OR_BROKEN` is
+    野鹤's own experience in the same chapter."""
+    absent_useful: AbsentUseful = AbsentUseful.DAY_MONTH_THEN_HIDDEN
+    """Where to find the useful god when no line has it. The default, `AbsentUseful.DAY_MONTH_THEN_HIDDEN`, follows
+    《增删卜易》飞伏神章."""
