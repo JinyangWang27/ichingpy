@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.4.0](https://github.com/JinyangWang27/ichingpy/compare/0.3.1...0.4.0) (2026-12-19)
+
+
+### Features
+
+* add 伏神, 月破 and 日破/暗动 to Six Lines charts ([f2f25b4](https://github.com/JinyangWang27/ichingpy/commit/f2f25b430380ef844f91ef98951b33c5b042a08b))
+* add 冲实, 冲散 and 真空/假空 to Six Lines charts ([1181f64](https://github.com/JinyangWang27/ichingpy/commit/1181f640386a40ebb1fd577429bd65fd104ae3dc))
+* **six-lines:** add line changes, recitation, combinations, growth stages and lone lines ([6ce7366](https://github.com/JinyangWang27/ichingpy/commit/6ce7366b686f8c1211bc799ec27a1429703f527f))
+* **six-lines:** add 用神, 元神/忌神/仇神, 两现 and 飞伏 rules ([102d442](https://github.com/JinyangWang27/ichingpy/commit/102d4429c0f3344bda7d0f51e8b5da99b1613f71))
+* **six-lines:** add 用神, 元神/忌神/仇神, 两现 and 飞伏 rules ([#53](https://github.com/JinyangWang27/ichingpy/issues/53)) ([cfea90b](https://github.com/JinyangWang27/ichingpy/commit/cfea90bdf70ac8a2cac3914d456ad3ea09ea367c))
+
+
+### Bug Fixes
+
+* **six-lines:** clear god states when the useful god changes ([72cfcdb](https://github.com/JinyangWang27/ichingpy/commit/72cfcdbfc1d901e9ef54d079c71794eb632ea611))
+
 ## [0.3.1](https://github.com/JinyangWang27/ichingpy/compare/0.3.0...0.3.1) (2026-12-17)
 
 
