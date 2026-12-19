@@ -705,3 +705,14 @@ def test_to_dict_and_render_of_the_useful_god():
     assert isinstance(hidden["emergence"], list) and isinstance(hidden["obstruction"], list)
     assert hidden["outcome"]["name"] in ("EFFECTIVE", "INEFFECTIVE", "CONFLICT", "INSUFFICIENT")
     assert hidden["can_emerge"] in (True, False, None)
+
+
+def test_changing_the_useful_god_recomputes_the_god_states():
+    engine = icp.SixLinesDivinationEngine()
+    hexagram = create_hexagram("巽乾", changing=(3, 4))
+    day, month = day_pillar("甲午"), month_pillar("辰")
+    for first in RELATIVE_NAMES:
+        chart = engine.interpret(hexagram, day, month_pillar=month, useful_god=TARGETS[first])
+        for second in RELATIVE_NAMES:
+            direct = engine.interpret(hexagram, day, month_pillar=month, useful_god=TARGETS[second])
+            assert engine.with_useful_god(chart, TARGETS[second]) == direct, (first, second)

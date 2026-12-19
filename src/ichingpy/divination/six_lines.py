@@ -299,7 +299,7 @@ class SixLinesDivinationEngine(DivinationEngineBase):
                 is_useful = useful.source is UsefulSource.HIDDEN and position == hidden_position
                 hidden_god = GodRole.USEFUL if is_useful else GodRole.of(hidden_line.branch.phase, phase)
                 hidden_line = replace(hidden_line, god=hidden_god)
-            lines.append(replace(line, god=god, hidden=hidden_line))
+            lines.append(replace(line, god=god, god_state=None, hidden=hidden_line))
         changed = [line.branch for line in (chart.transformed or chart).lines]
         if day is not None and month is not None:
             lines = [
