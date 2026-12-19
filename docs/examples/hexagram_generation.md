@@ -26,7 +26,7 @@ The default display language is Chinese. Switch to English:
 import ichingpy as icp
 icp.set_language("en")
 ```
-The hexagram texts are only available in Chinese. Six Lines divination supports English display.
+The I-Ching texts and Six Lines charts are then shown in English. The English I-Ching texts are James Legge's translation (1882).
 
 ## From 3 coins (铜钱起卦)
 ```python

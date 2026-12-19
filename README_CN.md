@@ -52,7 +52,7 @@ import ichingpy as icp
 如遇命令行界面汉字显示问题，使用[chcp](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chcp)命令
 > chcp 936
 
-切换显示语言至英语（卦辞和爻辞只有中文）：
+切换显示语言至英语（周易经文用理雅各 1882 年的公版英译）：
 
 ```python
 icp.set_language("en")

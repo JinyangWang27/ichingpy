@@ -14,12 +14,13 @@ class IChingLineInterp(LineInterpretationBase):
     @model_validator(mode="before")
     @classmethod
     def create_line_status(cls, value: dict[str, Any]) -> dict[str, Any]:
+        # A copy, because the texts are shared between engines.
         name = value["name"]
         assert name is not None
         if "九" in name or "Nine" in name:
-            value["status"] = LineStatus.STATIC_YANG
-        elif "六" in name or "Six" in name:
-            value["status"] = LineStatus.STATIC_YIN
+            return {**value, "status": LineStatus.STATIC_YANG}
+        if "六" in name or "Six" in name:
+            return {**value, "status": LineStatus.STATIC_YIN}
         return value
 
     def __repr__(self) -> str:

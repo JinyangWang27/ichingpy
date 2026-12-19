@@ -48,9 +48,14 @@ from ichingpy.model.interpretation.line.six_line_line import SixLineLineInterp
 
 
 def set_language(language: str) -> None:
-    """Set the display language for the Line and SexagenaryCycle classes."""
+    """Set the display language: "zh" (the default) or "en".
+
+    It applies to the stems and branches, the lines of Six Lines charts and the texts of I-Ching readings. An
+    `IChingDivinationEngine` created with its own language keeps it.
+    """
     SexagenaryCycle.set_language(language)
     SixLineLineInterp.set_language(language)
+    IChingDivinationEngine.set_language(language)
 
 
 __all__ = [
