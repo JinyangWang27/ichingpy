@@ -3,6 +3,7 @@ from ichingpy.divination.iching_reading import IChingReading
 from ichingpy.divination.six_lines import SixLinesDivinationEngine
 from ichingpy.divination.six_lines_chart import (
     SixLinesChart,
+    SixLinesClashCombination,
     SixLinesGodState,
     SixLinesLoneLine,
     SixLinesThreeHarmony,
@@ -33,6 +34,7 @@ __all__ = [
     "SixLinesUsefulGod",
     "SixLinesGodState",
     "SixLinesUsefulLine",
+    "SixLinesClashCombination",
     "UsefulChoice",
     "AbsentUseful",
     "IChingReading",

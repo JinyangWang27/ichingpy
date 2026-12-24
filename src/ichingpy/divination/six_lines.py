@@ -6,6 +6,7 @@ from ichingpy.divination.base import DivinationEngineBase
 from ichingpy.divination.six_lines_chart import (
     SixLinesChart,
     SixLinesChartLine,
+    SixLinesClashCombination,
     SixLinesGodState,
     SixLinesHiddenLine,
     SixLinesLoneLine,
@@ -25,6 +26,7 @@ from ichingpy.divination.six_lines_rules import (
 from ichingpy.enum import HeavenlyStem
 from ichingpy.enum.branch import EarthlyBranch
 from ichingpy.enum.change_relation import ChangeRelation
+from ichingpy.enum.clash_combination import ClashCombination, RelationSource
 from ichingpy.enum.combination import Combination
 from ichingpy.enum.day_clash import DayClash
 from ichingpy.enum.five_phase import FivePhase
@@ -145,6 +147,14 @@ class SixLinesDivinationEngine(DivinationEngineBase):
                 three_harmonies=self.get_three_harmonies(interp.lines, interp.transformed.lines, changing),
                 lone_line=self.get_lone_line(changing),
             )
+        chart = replace(
+            chart,
+            lines=tuple(
+                replace(line, clash_combination=self.get_clash_combination(line, day_pillar)) for line in chart.lines
+            ),
+            inner_outer_moving=any(changing[:3]) and any(changing[3:]),
+            chaotic_moving=self.is_chaotic(changing),
+        )
         chart = self._with_flying_and_hidden(chart)
         return self.with_useful_god(chart, useful_god) if useful_god is not None else chart
 
@@ -192,6 +202,7 @@ class SixLinesDivinationEngine(DivinationEngineBase):
             day_stage = self.get_stage(line.branch.phase, day_pillar.branch) if day_pillar is not None else None
             day_combination = month_combination = None
             combined_by: tuple[int, ...] = ()
+            clashed_by: tuple[int, ...] = ()
             if is_original:
                 kind = Combination.BOUND if is_changing else Combination.RAISED  # 动而逢合 合绊; 静而逢合 合起
                 if day_pillar is not None and line.branch.combines(day_pillar.branch):
@@ -202,6 +213,11 @@ class SixLinesDivinationEngine(DivinationEngineBase):
                     position
                     for position, (other, other_changing) in enumerate(zip(interp.lines, changing), start=1)
                     if other_changing and other is not line and other.branch.combines(line.branch)
+                )
+                clashed_by = tuple(
+                    position
+                    for position, (other, other_changing) in enumerate(zip(interp.lines, changing), start=1)
+                    if other_changing and other is not line and other.branch.clashes(line.branch)
                 )
             lines.append(
                 SixLinesChartLine(
@@ -221,6 +237,7 @@ class SixLinesDivinationEngine(DivinationEngineBase):
                     day_combination=day_combination,
                     month_combination=month_combination,
                     combined_by=combined_by,
+                    clashed_by=clashed_by,
                 )
             )
         return SixLinesChart(
@@ -714,6 +731,61 @@ class SixLinesDivinationEngine(DivinationEngineBase):
                     )
                     break
         return tuple(harmonies)
+
+    @staticmethod
+    def get_clash_combination(
+        line: SixLinesChartLine, day_pillar: SexagenaryCycle | None
+    ) -> SixLinesClashCombination | None:
+        """Return 冲中逢合, 合处逢冲 or 冲合并见 for a line of the cast that is both clashed and combined, otherwise
+        None.
+
+        The relations of the line are read from its fields: its own change (`recitation` 反吟 for 回头冲,
+        `changes_into_combination` for 化合), the other changing lines (`clashed_by`, `combined_by`), the day and the
+        month (`is_month_broken`, `day_combination`, `month_combination`). See `ClashCombination` for the kind.
+
+        Args:
+            line (SixLinesChartLine): A line of the cast, with its changes filled in.
+            day_pillar (SexagenaryCycle | None): The day pillar, for the day clash (日冲) of the line.
+        """
+        clashes = [
+            source
+            for source, applies in (
+                (RelationSource.CHANGE, line.recitation is Recitation.REVERSE),
+                (RelationSource.MOVING, bool(line.clashed_by)),
+                (RelationSource.DAY, day_pillar is not None and line.branch.clashes(day_pillar.branch)),
+                (RelationSource.MONTH, bool(line.is_month_broken)),
+            )
+            if applies
+        ]
+        combinations = [
+            source
+            for source, applies in (
+                (RelationSource.CHANGE, bool(line.changes_into_combination)),
+                (RelationSource.MOVING, bool(line.combined_by)),
+                (RelationSource.DAY, line.day_combination is not None),
+                (RelationSource.MONTH, line.month_combination is not None),
+            )
+            if applies
+        ]
+        if not (clashes and combinations):
+            return None
+        clash, combination = clashes[0].distance, combinations[0].distance  # the sources are nearest first
+        if clash < combination:
+            kind = ClashCombination.CLASH_THEN_COMBINATION
+        elif combination < clash:
+            kind = ClashCombination.COMBINATION_THEN_CLASH
+        else:
+            kind = ClashCombination.UNORDERED
+        return SixLinesClashCombination(tuple(clashes), tuple(combinations), kind)
+
+    def is_chaotic(self, changing: Sequence[bool]) -> bool:
+        """Return whether a chart moves in confusion (乱动): both trigrams have a changing line and at least
+        `SixLinesRules.chaotic_moving_lines` lines change.
+
+        Args:
+            changing (Sequence[bool]): Whether each line is changing, starting from the bottom.
+        """
+        return any(changing[:3]) and any(changing[3:]) and sum(changing) >= self.rules.chaotic_moving_lines
 
     @staticmethod
     def get_lone_line(changing: Sequence[bool]) -> SixLinesLoneLine | None:
