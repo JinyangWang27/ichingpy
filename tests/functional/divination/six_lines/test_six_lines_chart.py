@@ -228,12 +228,14 @@ def test_chart_to_dict():
         "day_combination": None,
         "month_combination": None,
         "combined_by": [],
+        "clashed_by": [],
         "change_relation": None,
         "progression": None,
         "change_stage": None,
         "recitation": None,
         "changes_into_combination": None,
         "change_day_clash": None,
+        "clash_combination": None,
         "god": None,
         "god_state": None,
     }
@@ -249,6 +251,8 @@ def test_chart_to_dict():
     assert result["lone_line"] == {"kind": {"name": "MOVING", "value": 1, "label": "独发"}, "position": 1}
     assert result["transformed"]["harmony"] is None
     assert result["transformed"]["lone_line"] is None
+    assert result["inner_outer_moving"] is False and result["chaotic_moving"] is False
+    assert result["transformed"]["inner_outer_moving"] is None and result["transformed"]["chaotic_moving"] is None
     assert result["transformed"]["lines"][0]["branch"]["label"] == "丑"
     assert result["useful_god"] is None
 
@@ -609,4 +613,5 @@ def test_render_shows_filled_and_scattered_lines():
     chart = engine.interpret(
         create_hexagram("乾乾", changing=(1,)), day_pillar=day_pillar("戊午"), month_pillar=month_pillar("卯")
     )
-    assert chart.render().splitlines()[-1].endswith("假空 冲散")
+    # 子 changes into 丑 (化合) and the 午 day clashes it: 合处逢冲
+    assert chart.render().splitlines()[-1].endswith("假空 冲散 合处逢冲")

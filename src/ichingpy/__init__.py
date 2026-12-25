@@ -5,6 +5,7 @@ from ichingpy.divination import (
     IChingReading,
     ScatterRule,
     SixLinesChart,
+    SixLinesClashCombination,
     SixLinesDivinationEngine,
     SixLinesGodState,
     SixLinesLoneLine,
@@ -18,6 +19,7 @@ from ichingpy.divination import (
 )
 from ichingpy.enum import (
     ChangeRelation,
+    ClashCombination,
     Combination,
     DayClash,
     EarthlyBranch,
@@ -34,6 +36,7 @@ from ichingpy.enum import (
     LoneLine,
     Progression,
     Recitation,
+    RelationSource,
     RuleOutcome,
     RuleResolution,
     SeasonalStrength,
@@ -88,6 +91,9 @@ __all__ = [
     "SixLinesUsefulGod",
     "SixLinesGodState",
     "SixLinesUsefulLine",
+    "SixLinesClashCombination",
+    "ClashCombination",
+    "RelationSource",
     "UsefulChoice",
     "AbsentUseful",
     "GodRole",

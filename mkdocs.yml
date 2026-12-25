@@ -79,6 +79,7 @@ nav:
                         - Combination: api/enum/combination.md
                         - HexagramHarmony: api/enum/hexagram_harmony.md
                         - LoneLine: api/enum/lone_line.md
+                        - ClashCombination: api/enum/clash_combination.md
                         - GodRole: api/enum/god_role.md
                         - GodCondition: api/enum/god_condition.md
                         - UsefulSource: api/enum/useful_source.md

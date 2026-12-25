@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from ichingpy.enum.growth_stage import GrowthStage
 from ichingpy.enum.mixed_enum import MixEnum
@@ -107,7 +107,8 @@ class SixLinesRules(BaseModel):
     clashes is scattered (冲散). The stages of growth (十二长生) of 土 are those of 水, only 长生, 帝旺, 墓 and 绝 are
     reported, and a trigram is reversed (反吟) when its branches clash those of the trigram it changes into. Of a
     useful god that appears twice (两现) the strong, changing, unbroken, not void and unhurt line is taken, and a useful
-    god that no line has is the day, the month, or else the hidden line.
+    god that no line has is the day, the month, or else the hidden line. A chart moves in confusion (乱动) when both
+    trigrams have a changing line and at least four lines change.
     """
 
     model_config = ConfigDict(frozen=True)
@@ -156,3 +157,10 @@ class SixLinesRules(BaseModel):
     absent_useful: AbsentUseful = AbsentUseful.DAY_MONTH_THEN_HIDDEN
     """Where to find the useful god when no line has it. The default, `AbsentUseful.DAY_MONTH_THEN_HIDDEN`, follows
     《增删卜易》飞伏神章."""
+    chaotic_moving_lines: int = Field(default=4, ge=2, le=6)
+    """The fewest changing lines that make a chart move in confusion (乱动), when both trigrams have one.
+
+    增删黄金策千金赋: "卦中动爻少者，吉凶自有条理，容易剖断。若内卦外卦纷纷乱动，则吉凶不定。" The book gives no number.
+    The default, 4, is the fewest with which both trigrams always have a changing line, wherever the lines are. Use 2
+    to count every chart where both trigrams move (内外竞发) as 乱动.
+    """

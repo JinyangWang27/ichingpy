@@ -3,6 +3,7 @@ from typing import Any, Self
 
 from ichingpy.enum.branch import EarthlyBranch
 from ichingpy.enum.change_relation import ChangeRelation
+from ichingpy.enum.clash_combination import ClashCombination, RelationSource
 from ichingpy.enum.combination import Combination
 from ichingpy.enum.day_clash import DayClash
 from ichingpy.enum.five_phase import FivePhase
@@ -70,6 +71,32 @@ class SixLinesGodState:
             "outcome": self.outcome.to_dict(),
             "resolution": _to_dict(self.resolution),
             "is_able": self.is_able,
+        }
+
+
+@dataclass(frozen=True)
+class SixLinesClashCombination:
+    """A line that is both clashed (冲) and combined (合): 冲中逢合, 合处逢冲, or neither name (冲合并见).
+
+    The sources are the facts; `kind` is the judgment drawn from them (see `ClashCombination`).
+    """
+
+    clashes: tuple[RelationSource, ...]
+    """What clashes the line, in the order of `RelationSource`: its changed line (回头冲), another changing line, the
+    day (日冲) or the month (月破)."""
+    combinations: tuple[RelationSource, ...]
+    """What combines the line, in the same order: its changed line (化合), another changing line, the day (日合) or
+    the month (月合)."""
+    kind: ClashCombination
+    """冲中逢合 if the nearest clash is nearer the line than the nearest combination, 合处逢冲 if it is the other way,
+    and 冲合并见 if they are equally far."""
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return the fields, ready for JSON."""
+        return {
+            "clashes": _to_dicts(self.clashes),
+            "combinations": _to_dicts(self.combinations),
+            "kind": self.kind.to_dict(),
         }
 
 
@@ -219,6 +246,12 @@ class SixLinesChartLine:
     other lines (动静生克章: "卦有动爻，能克静爻，即使静爻旺相，亦不能克动爻"), so a static line combines nothing. It is
     empty for a transformed chart: a changed line acts only on its own changing line.
     """
+    clashed_by: tuple[int, ...] = ()
+    """The positions of the other changing lines whose branch clashes this branch (爻与爻冲).
+
+    《增删卜易》六冲章 lists "爻与爻冲" among the clashes. As for `combined_by`, only a changing line acts, and it is
+    empty for a transformed chart.
+    """
     change_relation: ChangeRelation | None = None
     """For a changing line, how the phase of its changed line (变爻) relates to its phase: 回头生, 回头克, 比和, 我生
     or 我克. None for a static line and for a transformed chart."""
@@ -254,6 +287,14 @@ class SixLinesChartLine:
     `GodCondition.CHANGES_INTO_SCATTER`. Whether the month breaks it (化破) is `is_month_broken` of the transformed
     line.
     """
+    clash_combination: SixLinesClashCombination | None = None
+    """冲中逢合, 合处逢冲 or 冲合并见 if the line is both clashed and combined, otherwise None.
+
+    A clash comes from the line's own change (回头冲, `recitation` 反吟), another changing line (`clashed_by`), the
+    day, or the month (`is_month_broken`). A combination comes from its own change (`changes_into_combination`),
+    another changing line (`combined_by`), the day (`day_combination`) or the month (`month_combination`). The day
+    and the month count only when the chart has them. None for a transformed chart. See `ClashCombination`.
+    """
     god: GodRole | None = None
     """The role of the line with respect to the useful god: 用神, 元神, 忌神 or 仇神, or None.
 
@@ -285,12 +326,14 @@ class SixLinesChartLine:
             "day_combination": _to_dict(self.day_combination),
             "month_combination": _to_dict(self.month_combination),
             "combined_by": list(self.combined_by),
+            "clashed_by": list(self.clashed_by),
             "change_relation": _to_dict(self.change_relation),
             "progression": _to_dict(self.progression),
             "change_stage": _to_dict(self.change_stage),
             "recitation": _to_dict(self.recitation),
             "changes_into_combination": self.changes_into_combination,
             "change_day_clash": self.change_day_clash,
+            "clash_combination": self.clash_combination.to_dict() if self.clash_combination else None,
             "god": _to_dict(self.god),
             "god_state": self.god_state.to_dict() if self.god_state else None,
         }
@@ -314,7 +357,7 @@ class SixLinesChartLine:
 
     def render_marks(self, language: Language) -> str:
         """Return the role with respect to the useful god (用神, 元神, 忌神, 仇神), the marks of the change, 月破,
-        真空 or 假空, and the day clash as text, or an empty string."""
+        真空 or 假空, the day clash, and 冲中逢合 or 合处逢冲 as text, or an empty string."""
         marks = [self.god.name if language is Language.ENGLISH else self.god.label] if self.god is not None else []
         marks += self.render_change_marks(language)
         if self.is_month_broken:
@@ -323,6 +366,9 @@ class SixLinesChartLine:
             marks.append(self.void_kind.name if language is Language.ENGLISH else self.void_kind.label)
         if self.day_clash is not None:
             marks.append(self.day_clash.name if language is Language.ENGLISH else self.day_clash.label)
+        kind = self.clash_combination.kind if self.clash_combination is not None else None
+        if kind is not None and kind is not ClashCombination.UNORDERED:
+            marks.append(kind.name if language is Language.ENGLISH else kind.label)
         return " ".join(marks)
 
 
@@ -459,6 +505,19 @@ class SixLinesChart:
     """
     lone_line: SixLinesLoneLine | None = None
     """独发 or 独静, or None. None for a transformed chart."""
+    inner_outer_moving: bool | None = None
+    """Whether both the inner and the outer trigram have a changing line (内外竞发). None for a transformed chart.
+
+    增删黄金策千金赋: "内外竞发，事必翻腾。"
+    """
+    chaotic_moving: bool | None = None
+    """Whether the lines move in confusion (乱动). None for a transformed chart.
+
+    增删黄金策千金赋, on "内外竞发": "卦中动爻少者，吉凶自有条理，容易剖断。若内卦外卦纷纷乱动，则吉凶不定……须再占一卦，
+    合而决之。" The book gives no number of lines, so 乱动 is a chart where both trigrams have a changing line and at
+    least `SixLinesRules.chaotic_moving_lines` lines change (by default 4, the fewest with which both trigrams always
+    move).
+    """
     useful_god: SixLinesUsefulGod | None = None
     """The useful god (用神), if one was asked for. None for a transformed chart."""
 
@@ -467,10 +526,10 @@ class SixLinesChart:
 
         The hidden lines (伏神) are shown in a column after the spirits. At the end of a line come its role with
         respect to the useful god (用神, 元神, 忌神, 仇神), the marks of its change (回头生 or 回头克, 化进神 or
-        化退神, 化墓 and the other stages, 反吟 or 伏吟, 化扶), then 月破, 真空 or 假空, and the day clash (暗动,
-        日破, 冲实, 冲散). The marks of the chart as a whole (六冲, 六合, the 反吟 or 伏吟 of a trigram, 三合局, 独发,
-        独静), the combinations, whether a source or taboo can act, and whether a hidden line can come out are not
-        shown; they are in the fields and `to_dict()`.
+        化退神, 化墓 and the other stages, 反吟 or 伏吟, 化扶), then 月破, 真空 or 假空, the day clash (暗动,
+        日破, 冲实, 冲散), and 冲中逢合 or 合处逢冲. The marks of the chart as a whole (六冲, 六合, the 反吟 or 伏吟
+        of a trigram, 三合局, 独发, 独静, 内外竞发, 乱动), 冲合并见, the combinations, whether a source or taboo
+        can act, and whether a hidden line can come out are not shown; they are in the fields and `to_dict()`.
 
         Args:
             lang (str): "zh" or "en". The global display language is not used.
@@ -505,6 +564,8 @@ class SixLinesChart:
             "outer_recitation": _to_dict(self.outer_recitation),
             "three_harmonies": [harmony.to_dict() for harmony in self.three_harmonies],
             "lone_line": self.lone_line.to_dict() if self.lone_line else None,
+            "inner_outer_moving": self.inner_outer_moving,
+            "chaotic_moving": self.chaotic_moving,
             "useful_god": self.useful_god.to_dict() if self.useful_god else None,
             "transformed": self.transformed.to_dict() if self.transformed else None,
         }

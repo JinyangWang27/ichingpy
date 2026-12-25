@@ -135,10 +135,22 @@ The chart has:
 - `inner_recitation` and `outer_recitation`: 反吟 or 伏吟 of the inner and outer trigram, if a line of the trigram changes
 - `three_harmonies`: the harmonies (三合局) formed by changing lines, in the four cases of 三合章: three changing lines; two changing lines and a static line; lines 1 and 3 changing, with a changed line; lines 4 and 6 changing, with a changed line
 - `lone_line`: 独发 if only one line changes, 独静 if only one line is static
+- `inner_outer_moving`: whether both trigrams have a changing line (内外竞发, 千金赋: "内外竞发，事必翻腾")
+- `chaotic_moving`: 乱动. 千金赋 says "卦中动爻少者，吉凶自有条理……若内卦外卦纷纷乱动，则吉凶不定", but gives no number, so a chart is 乱动 when both trigrams move and at least `SixLinesRules.chaotic_moving_lines` lines change (4 by default, the fewest with which both trigrams always move)
 
-`render()` shows the marks of a change after the line: 回头生 or 回头克, 化进神 or 化退神, the stage it changes into, 反吟 or 伏吟, and 化扶. The other fields are in `to_dict()`.
+A line that is both clashed (冲) and combined (合) has `clash_combination`. `clashes` and `combinations` list where each comes from (`RelationSource`): the line's own changed line (回头冲, 化合), another changing line (`clashed_by`, `combined_by`), the day, or the month. `kind` (`ClashCombination`) is decided by which relation is nearer the line, in that order:
 
-传入 `day_pillar` 后，每爻有 `day_stage`，即对日辰的十二长生。默认只报长生、帝旺、墓、绝（生旺墓绝章："余得验者，只验生旺墓绝，其余不验"）。被日、月所合之爻有 `day_combination`、`month_combination`：静爻为合起，动爻为合绊；`combined_by` 是与之相合的动爻。动爻另有：`change_relation`（回头生、回头克等）、`progression`（化进神、化退神）、`change_stage`（化墓、化绝等）、`recitation`（爻反吟、爻伏吟）、`changes_into_combination`（化合）。卦有 `harmony`（六冲、六合；六冲变六合等由本卦与变卦的 `harmony` 判断）、`inner_recitation` 和 `outer_recitation`（内外卦反吟、伏吟）、`three_harmonies`（三合章的四种成局）和 `lone_line`（独发、独静）。冲中逢合、合处逢冲和乱动原书没有可以机械判断的定义，未实现。
+- 冲中逢合 if the clash is nearer. 六冲章, 午月丙辰日得恒之豫: "世爻酉金化卯相冲……幸辰日合之，冲中逢合"; 童试章: "若化……冲，若得日月动爻相合者，谓之冲中逢合"
+- 合处逢冲 if the combination is nearer. 千金赋 on "合遭破以无功": "旧注爻相合……若日月动爻冲克者，则为合处逢冲"
+- 冲合并见 if both are equally far, which in practice means one from the day and one from the month. The book does not say which came first
+
+The order of nearness is this library's reading of the three passages, which all put the line's own change or the lines of the cast first and what they meet (逢) further out.
+
+`render()` shows the marks of a change after the line: 回头生 or 回头克, 化进神 or 化退神, the stage it changes into, 反吟 or 伏吟, and 化扶, and at the end 冲中逢合 or 合处逢冲. The other fields are in `to_dict()`.
+
+传入 `day_pillar` 后，每爻有 `day_stage`，即对日辰的十二长生。默认只报长生、帝旺、墓、绝（生旺墓绝章："余得验者，只验生旺墓绝，其余不验"）。被日、月所合之爻有 `day_combination`、`month_combination`：静爻为合起，动爻为合绊；`combined_by` 是与之相合的动爻。动爻另有：`change_relation`（回头生、回头克等）、`progression`（化进神、化退神）、`change_stage`（化墓、化绝等）、`recitation`（爻反吟、爻伏吟）、`changes_into_combination`（化合）。卦有 `harmony`（六冲、六合；六冲变六合等由本卦与变卦的 `harmony` 判断）、`inner_recitation` 和 `outer_recitation`（内外卦反吟、伏吟）、`three_harmonies`（三合章的四种成局）和 `lone_line`（独发、独静），以及 `inner_outer_moving`（内外竞发）和 `chaotic_moving`（乱动）。千金赋只说"内卦外卦纷纷乱动"，没有给出动爻数，本库以内外卦俱动且动爻不少于 `SixLinesRules.chaotic_moving_lines`（默认 4，即无论哪几爻动，内外卦都必然有动爻的最少数目）为乱动。
+
+一爻既被冲又被合时有 `clash_combination`：`clashes`、`combinations` 列出冲与合的来源（`RelationSource`：本爻所化之变爻、他爻之动、日辰、月建），`kind`（`ClashCombination`）按哪一方离本爻更近来定，由近及远依次为变爻、动爻、日月。冲在先为冲中逢合（六冲章恒之豫"世爻酉金化卯相冲……幸辰日合之"；童试章"若化……冲，若得日月动爻相合者"），合在先为合处逢冲（千金赋"爻相合……若日月动爻冲克者"），远近相同（实际只有日与月各占其一）原书未分先后，记为冲合并见。远近的次序是本库对这三段原文的归纳。`render()` 在行末标出冲中逢合或合处逢冲。
 
 ```python
 chart = icp.SixLinesDivinationEngine().interpret(hexagram, day_pillar=pillars.day, month_pillar=pillars.month)
@@ -191,6 +203,7 @@ rules = icp.SixLinesRules(
     trigram_reversal=icp.TrigramReversal.BRANCH_CLASH,  # 内外卦反吟以爻支相冲论（默认）
     useful_choice=icp.UsefulChoice.CLASSICAL,  # 两现依古法取旺、动、不破、不空、不伤者（默认）
     absent_useful=icp.AbsentUseful.DAY_MONTH_THEN_HIDDEN,  # 用神不上卦先取日月，后取伏神（默认）
+    chaotic_moving_lines=4,  # 内外卦俱动且至少四爻动为乱动（默认；2 则内外竞发即乱动）
 )
 chart = icp.SixLinesDivinationEngine(rules).interpret(hexagram, day_pillar=pillars.day, month_pillar=pillars.month)
 ```
@@ -204,6 +217,7 @@ chart = icp.SixLinesDivinationEngine(rules).interpret(hexagram, day_pillar=pilla
 - `trigram_reversal`: `BRANCH_CLASH` reverses a trigram (反吟) when its three branches clash those of the trigram it changes into, which fits every example of 《增删卜易》反伏章 (升变观, 观变坤, 巽变观, 比之井, 临之中孚). `DIRECTION` reverses it when the two trigrams are opposite in the later heaven order (乾巽, 坎离, 艮坤, 震兑), after 《卜筮正宗》. 伏吟 is the same either way: the trigram changes into one with the same branches, which only 乾 and 震 do (`BRANCH_CLASH` 爻支相冲为反吟；`DIRECTION` 依《卜筮正宗》以后天方位相冲为反吟)
 - `useful_choice`: of a useful god on more than one line (两现), `CLASSICAL` takes the strong, then the changing, then the unbroken, the not void and the unhurt line, after the old method that 两现章 quotes: "舍其休囚而用旺相，舍其静爻而用动爻，舍其月破而用不破，舍其旬空而用不空，舍其被伤而用不伤". `VOID_OR_BROKEN` first takes a void line, then a line broken by the month, which is 野鹤's own experience in the same chapter ("常舍其不空而用旬空，舍其不破而用月破"); all three examples of the chapter take that line to tell when. A line is hurt by the day, the month, another changing line, or its own changed line (回头克). A changed line (变出) is static, and only the day and the month hurt it (`CLASSICAL` 古法；`VOID_OR_BROKEN` 野鹤取空取破，多用于应期)
 - `absent_useful`: when no line has the useful god, `DAY_MONTH_THEN_HIDDEN` takes the day if its branch has the useful god's phase, then the month, then the hidden line, after 飞伏神章: "凡卦，用神不现者，即以日月为用神。倘日月非用神，须于本宫首卦寻之". `HIDDEN` always takes the hidden line (`HIDDEN` 一律取伏神)
+- `chaotic_moving_lines`: the fewest changing lines, with both trigrams moving, that make 乱动. The book gives no number. 4 is the fewest with which both trigrams always move; 2 counts every 内外竞发 as 乱动 (乱动的最少动爻数，原书未定)
 - `void_strong`: the strengths that make a static void line 假空. 增删卜易 names only 旺, and says a line that merely has some strength is still void (有气不动亦为空). Add 相 to read 旺 as 旺相 (旺不为空；若以旺相论，加入相)
 
 `chart.transformed` is the chart of the transformed hexagram, or `None` if no line changes. Its relatives (六亲) use the palace of the original hexagram, and it has no roles (世应), spirits, hidden lines or day clash. Its lines do have `strength`, `is_month_broken` and, at changing positions, `void_kind`.

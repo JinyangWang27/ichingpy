@@ -1,5 +1,6 @@
 from ichingpy.enum.branch import EarthlyBranch
 from ichingpy.enum.change_relation import ChangeRelation
+from ichingpy.enum.clash_combination import ClashCombination, RelationSource
 from ichingpy.enum.combination import Combination
 from ichingpy.enum.day_clash import DayClash
 from ichingpy.enum.five_phase import FivePhase
@@ -25,6 +26,7 @@ from ichingpy.enum.void_kind import VoidKind
 
 __all__ = [
     "ChangeRelation",
+    "ClashCombination",
     "Combination",
     "DayClash",
     "EarthlyBranch",
@@ -43,6 +45,7 @@ __all__ = [
     "MixEnum",
     "Progression",
     "Recitation",
+    "RelationSource",
     "SeasonalStrength",
     "SixRelative",
     "SixSpirit",
