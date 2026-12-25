@@ -3,12 +3,13 @@
 The passages are quoted from the Wikisource transcription of the book, converted to simplified characters, the same
 text as `data/plum_blossom_images_zh.json`. Where the book reads the chart, the test checks the facts it rests on:
 the hexagrams, body and use, the relations to the body, the strength by season, the parties and support, and the
-images (类象) it names. The book's judgments of good or bad fortune and its timing (应期) are not tested, since the
-library makes neither.
+images (类象) it names. The book's judgments of good or bad fortune are not tested, since the library makes none.
+The facts of its timing (应期) are tested in `test_plum_blossom_omens_timing.py`.
 
 The examples cast from what is seen or heard (后天) take the thing as the upper trigram, the direction as the lower
 trigram, and the moving line from the sum of both numbers and the hour: "以物为上卦，方位为下卦，合物卦之数与方卦之数
-加时数以取动爻" (物卦起例). That is `PlumBlossomCaster.from_numbers()` with `PlumBlossomRules.numbers_add_hour`.
+加时数以取动爻" (物卦起例). That is `PlumBlossomCaster.from_thing()`. 邻夜扣门借物占 counts sounds (先天), which is
+`PlumBlossomCaster.from_numbers()` with `PlumBlossomRules.numbers_add_hour`.
 """
 
 from dataclasses import dataclass
@@ -64,6 +65,11 @@ def numbers(upper: int, lower: int, hour: EarthlyBranch | None = None) -> PlumBl
     return PlumBlossomDivinationEngine().interpret(cast)
 
 
+def seen(thing: int, direction: int, hour: EarthlyBranch) -> PlumBlossomChart:
+    # 后天端法: the thing above, the direction below, the hour added to the moving line.
+    return PlumBlossomDivinationEngine().interpret(PlumBlossomCaster().from_thing(thing, direction, hour))
+
+
 def knock() -> PlumBlossomChart:
     # 邻夜扣门借物占: "以一声属乾为上卦，以五声属巽为下卦，又以一乾五巽共六数，加酉时数共得十六数".
     return numbers(QIAN, XUN, EarthlyBranch.You)
@@ -86,27 +92,27 @@ def west_grove_amended() -> PlumBlossomChart:
 
 def old_man() -> PlumBlossomChart:
     # 老人有忧色占: "己丑日卯时", "以老人属乾为上卦，巽方为下卦", "又以乾一巽五之数，加卯时四数".
-    return numbers(QIAN, XUN, EarthlyBranch.Mao)
+    return seen(QIAN, XUN, EarthlyBranch.Mao)
 
 
 def youth() -> PlumBlossomChart:
     # 少年有喜色占: "壬申日午时", "以少年属艮为上卦，离为下卦", "以艮七离三加午时七".
-    return numbers(GEN, LI, EarthlyBranch.Wu)
+    return seen(GEN, LI, EarthlyBranch.Wu)
 
 
 def ox() -> PlumBlossomChart:
     # 牛哀鸣占: "癸卯日午时", "牛属坤，为上卦，坎方为下卦。坎六坤八，加午时七".
-    return numbers(KUN, KAN, EarthlyBranch.Wu)
+    return seen(KUN, KAN, EarthlyBranch.Wu)
 
 
 def rooster() -> PlumBlossomChart:
     # 鸡悲鸣占: "甲申日卯时", "鸡属巽，为上卦，乾方为下卦", "以巽五乾一共六数，加卯时四数".
-    return numbers(XUN, QIAN, EarthlyBranch.Mao)
+    return seen(XUN, QIAN, EarthlyBranch.Mao)
 
 
 def branch() -> PlumBlossomChart:
     # 枯枝坠地占: "戊子日辰时", "槁木为离，作上卦，兑方为下卦", "以兑二离三，加辰时五数".
-    return numbers(LI, DUI, EarthlyBranch.Chen)
+    return seen(LI, DUI, EarthlyBranch.Chen)
 
 
 @dataclass(frozen=True)

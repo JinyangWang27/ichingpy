@@ -16,8 +16,10 @@ from ichingpy.enum.image_category import ImageCategory
 from ichingpy.enum.line_status import LineStatus
 from ichingpy.enum.lone_line import LoneLine
 from ichingpy.enum.mixed_enum import MixEnum
+from ichingpy.enum.omen import OmenBearing, OmenForce, OmenKind
 from ichingpy.enum.party import PartyBalance, PartySide
 from ichingpy.enum.phase_relation import PhaseRelation
+from ichingpy.enum.posture import Posture
 from ichingpy.enum.progression import Progression
 from ichingpy.enum.recitation import Recitation
 from ichingpy.enum.role import HexagramRole
@@ -28,6 +30,7 @@ from ichingpy.enum.six_relative import SixRelative
 from ichingpy.enum.six_spirit import SixSpirit
 from ichingpy.enum.stem import HeavenlyStem
 from ichingpy.enum.support import SupportSide
+from ichingpy.enum.timing_stage import TimingStage
 from ichingpy.enum.trigram_position import TrigramPosition
 from ichingpy.enum.trigram_role import TrigramRole
 from ichingpy.enum.useful_source import UsefulOrigin, UsefulSource
@@ -55,9 +58,13 @@ __all__ = [
     "LineStatus",
     "LoneLine",
     "MixEnum",
+    "OmenBearing",
+    "OmenForce",
+    "OmenKind",
     "PartyBalance",
     "PartySide",
     "PhaseRelation",
+    "Posture",
     "Progression",
     "Recitation",
     "RelationSource",
@@ -73,4 +80,5 @@ __all__ = [
     "VoidKind",
     "TrigramPosition",
     "TrigramRole",
+    "TimingStage",
 ]

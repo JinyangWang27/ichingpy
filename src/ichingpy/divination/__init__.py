@@ -11,6 +11,7 @@ from ichingpy.divination.plum_blossom_chart import (
     PlumBlossomSupportMember,
 )
 from ichingpy.divination.plum_blossom_images import TrigramImage
+from ichingpy.divination.plum_blossom_omens import PlumBlossomOmen, PlumBlossomOmenReading
 from ichingpy.divination.plum_blossom_rules import (
     DayBoundary,
     DecliningSeason,
@@ -19,8 +20,10 @@ from ichingpy.divination.plum_blossom_rules import (
     PlumBlossomRules,
     PureNuclear,
     ThreeNumberLine,
+    TimingBranches,
     YearBoundary,
 )
+from ichingpy.divination.plum_blossom_timing import PlumBlossomTiming, PlumBlossomTimingQi
 from ichingpy.divination.six_lines import SixLinesDivinationEngine
 from ichingpy.divination.six_lines_chart import (
     SixLinesChart,
@@ -74,6 +77,11 @@ __all__ = [
     "PlumBlossomSupportMember",
     "TrigramImage",
     "PlumBlossomParties",
+    "PlumBlossomOmen",
+    "PlumBlossomOmenReading",
+    "PlumBlossomTiming",
+    "PlumBlossomTimingQi",
+    "TimingBranches",
     "MonthBasis",
     "DecliningSeason",
     "PureNuclear",

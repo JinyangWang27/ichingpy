@@ -96,6 +96,9 @@ nav:
                         - PartySide and PartyBalance: api/enum/party.md
                         - SupportSide: api/enum/support.md
                         - ImageCategory: api/enum/image_category.md
+                        - OmenKind, OmenBearing and OmenForce: api/enum/omen.md
+                        - Posture: api/enum/posture.md
+                        - TimingStage: api/enum/timing_stage.md
                 - Model:
                         - FourPillars: api/model/four_pillars.md
                         - Line: api/model/line.md
@@ -118,6 +121,8 @@ nav:
                         - PlumBlossom: api/divination/plum_blossom.md
                         - PlumBlossomChart: api/divination/plum_blossom_chart.md
                         - TrigramImage: api/divination/plum_blossom_images.md
+                        - PlumBlossomOmen: api/divination/plum_blossom_omens.md
+                        - PlumBlossomTiming: api/divination/plum_blossom_timing.md
 markdown_extensions:
         - tables
         - toc:

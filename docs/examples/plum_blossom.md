@@ -1,10 +1,11 @@
 # Plum Blossom (梅花易数)
 
-`PlumBlossomCaster` casts a hexagram as in 《梅花易数》. It supports the time cast (年月日时起卦) and casts from two
-or three numbers. The other casts of the book, such as from characters (字占), sounds (声音占) or things seen
-(物数占), are not supported yet.
+`PlumBlossomCaster` casts a hexagram as in 《梅花易数》. It supports the time cast (年月日时起卦), casts from two
+or three numbers, and the cast from a thing and its direction (后天端法). The other casts of the book, such as from
+characters (字占), sounds (声音占) or the number of things seen (物数占), are not supported yet.
 
-`PlumBlossomCaster` 按《梅花易数》起卦，目前支持年月日时起卦和两数、三数起卦，字占、声音占、物数占等尚未支持。
+`PlumBlossomCaster` 按《梅花易数》起卦，目前支持年月日时起卦、两数三数起卦和后天端法（物卦方卦）起卦，字占、声音占、
+物数占等尚未支持。
 
 Every cast has exactly one moving line. The cast records how it was made, and `hexagram` gives the original
 hexagram (本卦).
@@ -44,6 +45,21 @@ cast = icp.PlumBlossomCaster().from_numbers(28, 36)  # 震 over 震, moving line
 rules = icp.PlumBlossomRules(three_number_line=icp.ThreeNumberLine.THIRD)
 cast = icp.PlumBlossomCaster(rules).from_numbers(7, 5, 3)  # 艮 over 巽, moving line 3
 ```
+
+## From a thing and its direction (后天端法)
+The trigram of a thing seen is the upper trigram and the trigram of its direction the lower trigram, and the moving
+line is their 先天 numbers and the hour: "以物为上卦，方位为下卦，合物卦之数与方卦之数加时数以取动爻" (物卦起例). Which
+trigram a thing or a direction belongs to is the caller's choice. In 老人有忧色占 an old man (乾) goes toward 巽:
+
+```python
+cast = icp.PlumBlossomCaster().from_thing("乾", "巽", icp.EarthlyBranch.Mao)  # 姤, moving line 4
+cast.total, cast.is_posterior  # (10, True)
+```
+
+The trigrams come before the numbers, so this is a 后天 cast; the others start from numbers (先天). The book times
+the two differently (see the timing of the outcome below). The hour is required ("后天起卦定爻必加时而后可"), and the
+trigrams count by their 先天 numbers, which 先天后天论 chooses over the 洛书 numbers ("今人多以坎一、坤二……之数为用");
+the 洛书 numbering is not supported.
 
 ## Body and use (体用与生克)
 `PlumBlossomDivinationEngine` makes the chart of a cast: the original, nuclear and transformed hexagrams (本互变),
@@ -150,6 +166,107 @@ split at 、 and 。 outside parentheses, empty items are dropped, and doubtful 
 book lists no 动物 for 坎 and no 姓字 for 艮, so `get()` returns an empty tuple for them. The text is Chinese only,
 whatever the display language. The book ends the list with "右万物之象，庶事之多不止于此。占者宜各以其类而推之耳".
 
+## Outside omens (外应)
+An outside omen is something met during the cast, read by its trigram or its phase and related to the body like a
+further use trigram. 《梅花易数》卷三 占卜十应诀: "外应者，外卦之应也。占卜之际，偶见外物之来者，即看其物属何卦。如火
+得离、水得坎之类……并看其卦与体卦生克比和之理，以决吉凶". Which trigram a thing belongs to is the reader's call;
+`TrigramImage` lists the book's images. A colour has a phase only ("五色不论卦象").
+
+`PlumBlossomOmen` records an omen as observed: its kind (`OmenKind`: 外应, 天时, 地理, 人事, 方卦, 动物, 静物, 声音,
+五色, 日应), what it was, its trigram or phase, whether it came toward the one who casts or went away (向背), whether
+it moved (动静) and whether it was the real thing or only its form (真生真克). `chart.omen_readings` gives how each
+omen relates to the body. The book reads the rest so, and the library makes no judgment from it:
+
+- 向背: "其克体之卦，器物方来，其祸将至，去则祸散。其生体之卦，器物方来则吉，去则吉已过矣。其他应兆皆然".
+- 动静: "动而吉者，应吉之速；动而凶者，应凶之速；不动而应者，吉凶之末见也" (末 in the Wikisource transcription,
+  likely 未).
+- 真生真克: "真火能克金，形色则不能克", where what cannot overcome acts only lightly ("不能克则不顺而已"), and a lamp
+  is real fire but slight: "微细而轻，小不利耳".
+
+`PlumBlossomOmen` 记录外应：种类、所见之物、所属之卦或五行、向背、动静、真形。`chart.omen_readings` 给出每个外应与体卦的
+生克比和，不作吉凶判断。
+
+```python
+cast = icp.PlumBlossomCaster().from_thing("乾", "巽", icp.EarthlyBranch.Mao)  # 老人有忧色占, 姤之巽
+omens = [
+    icp.PlumBlossomOmen.of("乾", kind=icp.OmenKind.PERSON, thing="老人", bearing=icp.OmenBearing.APPROACHING, moving=True),
+    icp.PlumBlossomOmen(phase=icp.FivePhase.WATER, kind=icp.OmenKind.COLOUR, thing="黑衣"),
+]
+chart = icp.PlumBlossomDivinationEngine().interpret(cast, omens=omens)  # 巽 is the body
+[(r.omen.thing, r.relation.label) for r in chart.omen_readings]  # [('老人', '克体'), ('黑衣', '生体')]
+```
+
+Not covered: omens read by what they say rather than by a trigram (言语, 写字, and signs such as "鸦报灾，鹊报喜"); and
+from 复明方卦之应, the reading of the direction against the use trigram ("而以用卦参详"), the strength of a trigram by
+the direction it comes from ("水从坤、艮来，则坎之卦气衰"), and the rule that a direction which overcomes a trigram is
+not counted for it ("震、巽之方，不论坤、艮").
+With no omen the chart is read from the hexagrams alone, as 静占 says: "凡占在静室，无所闻见，则无外卦，即不论外卦".
+
+## Timing of the outcome (应期)
+`chart.timing` gives four of the ways the book reads the timing. They are candidates, each with its rule, not one
+answer. The counts have no unit: the book counts days for what passes soon and months or years for what lasts
+("远者，以全卦之数为年期；近者，以全卦之数为月期。又近者，以全卦为日期也").
+
+- `cast_total`: the cast total (成卦之数), and `cast_count` for the posture of the one who casts (端法):
+  "行则应速，以逐成卦之数，中分而取其半也。坐则事应迟，当倍其成卦之数而定之也。立则半迟半速，止以成卦之数定之可也".
+  `Posture` gives 1/2 for 行, 1 for 立 and 2 for 坐; the book gives no number for 走 and 卧 ("走则愈速，卧则愈迟").
+  卷二 先天后天论 keeps the rule to a cast from a thing and its direction (后天,
+  "后天则以卦数加时数，总之而分行卧坐立之迟速"), and reads a cast from numbers or the time (先天) by the qi of the
+  trigrams ("先天之卦，定事应之期，则取之卦气"). So `cast_count` is given only for a cast made by `from_thing()`, not
+  for a 先天 cast that adds the hour such as 邻夜扣门借物占. In 老人有忧色占 the total is 10 and the old man was met on
+  the road, so five days. The other examples count the total itself (少年 17, 牛 21, 鸡 10, 枯枝 10), although
+  枯枝坠地占 was cast while walking ("偶行至中途").
+- `whole_chart_total`: the whole chart total (全卦之数), for lasting things such as a house. 占卜克应之诀 says only
+  "于体用互变之中，视全卦之数", but its three houses fit the sum of the 先天 numbers of the six trigrams of the
+  original, nuclear and transformed hexagrams, which counts the body twice: 井之升 29 years, 丰之震 22, 益之中孚 31.
+  The five trigrams of 体用互变 alone give 24, 18 and 26, and the cast totals are 29, 27 and 44. 万物赋 may read 全卦
+  by the two trigrams of the original hexagram ("应远，则全卦相同……假如天地否卦，上天一而下地八"), which does not fit
+  the houses. For 乾为天 and 坤为地 it follows `PlumBlossomRules.pure_nuclear`.
+- `qi`: the branches and stems of the days, months and years of each trigram's qi (卦气之日) with its relation to
+  the body: "看卦中有生体之卦，则事应于生体卦气之日；有克体之卦，则事败于克体卦气之日". `number` is its 先天 number,
+  for the days a trigram that overcomes the body holds a good matter back ("若乾克体，阻一日，兑克体，阻二日之类推之")
+  and for the days of an outcome in 万物赋 ("巽五日而坤八日，离三朝而坎六朝"). The stems of each phase are those of
+  十天干, as 先天后天论 uses them: "乾、兑则应如庚、辛及申金之日".
+- `stage`: the use at once, the nuclear trigrams in the middle, the transformed use at the end
+  ("用为占之即应，互为中间之应，变为事占之终应").
+
+`chart.timing` 给出成卦之数（行立坐只用于后天物卦方卦起卦）、全卦之数、各卦卦气所值地支和天干及其与体卦的生克、
+用互变的先后。只列候选和依据，不定单一应期，年月日由读者按事之久暂选取。
+
+```python
+cast = icp.PlumBlossomCaster().from_thing("乾", "巽", icp.EarthlyBranch.Mao)  # 老人有忧色占
+chart = icp.PlumBlossomDivinationEngine().interpret(cast, posture=icp.Posture.WALKING)
+chart.timing.cast_total, chart.timing.cast_count  # (10, Fraction(5, 1))
+chart.timing.to_dict()["cast_count"]  # '5'; an odd total halved gives a fraction such as '17/2'
+[(q.trigram, q.relation and q.relation.label, "".join(b.label for b in q.branches)) for q in chart.timing.qi]
+# [('巽', None, '寅卯'), ('乾', '克体', '申酉'), ('乾', '克体', '申酉'), ('乾', '克体', '申酉'), ('巽', '比和', '寅卯')]
+```
+
+For 井之升, the house of the 田 family (屋宅之占诀), the whole chart total is 29, and the branches include the book's
+"亥子水年月日，当有进益" for the use 坎, "寅卯年当大快意，比和之气也" for the body 巽, and its warning for 兑:
+
+```python
+third = icp.PlumBlossomRules(three_number_line=icp.ThreeNumberLine.THIRD)
+hexagram = icp.PlumBlossomCaster(third).from_numbers(6, 5, 5).hexagram  # 井, line 5 moving
+chart = icp.PlumBlossomDivinationEngine().interpret(hexagram)
+chart.whole_chart_total  # 29
+[(q.trigram, q.relation and q.relation.label, "".join(b.label for b in q.branches)) for q in chart.timing.qi]
+# [('巽', None, '寅卯'), ('坎', '生体', '亥子'), ('兑', '克体', '申酉'), ('离', '体生', '巳午'), ('坤', '体克', '辰戌丑未')]
+```
+
+The book names the branches of a trigram's qi in two ways. 克应之诀 reads them by phase
+("看卦中有坤、艮，则断其辰、戌、丑、未之土月日"), and 占卦诀 by the trigram ("于八卦时序类决其日时"); 屋宅之占诀 has
+"酉年月日" for 兑 but "亥子水年月日" for 坎. 生产占 defines the qi of a trigram by 时序 ("于八卦时序之类次之"), while
+most worked readings go by phase, and 时序 also has entries by phase for 艮 and 坤 ("土年月日时", "辰戌丑未月").
+先天后天论 gives both ("乾、兑则应如庚、辛及申金之日，或坤为戌、亥之日时，兑为酉日时……或震取卯，巽取辰之类"), with
+戌亥, the branches of 乾, for 坤, probably an error of the text for 乾. `PlumBlossomRules.timing_branches` chooses, by
+phase by default. For 观梅占 and 牡丹占 the book reads the time from the trigrams rather than a count
+("午时者，离明之象", from the transformed use 离 of 姤之鼎), so the library does not pick one count or one time: it lists them.
+
+Not covered: the numbers in 时序 ("一四九年月日时" for 乾); the years of a phase that no trigram of the chart has,
+which the book still reads, as in 丰之震: "虽不见坎，终是利水年"; and joining the 先天 and 后天 numbers for a far
+outcome ("卦数时类，应近而不能决诸远者，必合先后之卦数取诀可也").
+
 ## Rules (规则)
 Where schools differ, `PlumBlossomRules` chooses:
 
@@ -163,6 +280,7 @@ Where schools differ, `PlumBlossomRules` chooses:
 | `pure_nuclear` | 互其变卦 (乾为天 and 坤为地 take the nuclear hexagram of the transformed hexagram) | 乾坤自互 |
 | `month_basis` | 农历月 (the lunar month of the cast) | 节气月 (the month branch of the four pillars) |
 | `declining_season` | 受克为衰 (衰 is 死, as in 体用总诀) | 泄气为衰 (衰 is 休, as in 八卦旺衰) |
+| `timing_branches` | 五行取支 (the branches of the trigram's phase, as in 克应之诀) | 卦位取支 (the branches of the trigram's direction, as in 时序) |
 
 The book defines 衰 twice. 体用总诀 has "衰者，春坤艮、秋震巽、夏乾兑、冬离、四季之月坎是也", where the month overcomes the
 trigram (死). The list 八卦旺衰 has "乾、兑旺于秋，衰于冬；震、巽旺于春，衰于夏；坤、艮旺于四季，衰于秋", where the trigram
