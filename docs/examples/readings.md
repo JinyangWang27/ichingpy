@@ -144,13 +144,13 @@ A line that is both clashed (冲) and combined (合) has `clash_combination`. `c
 - 合处逢冲 if the combination is nearer. 千金赋 on "合遭破以无功": "旧注爻相合……若日月动爻冲克者，则为合处逢冲"
 - 冲合并见 if both are equally far, which in practice means one from the day and one from the month. The book does not say which came first
 
-The order of nearness is this library's reading of the three passages: in 恒之豫 the clash is the line's own change and the combination is the day's, and in 童试章 and 千金赋 what the line meets (逢) comes from the day, the month or a changing line.
+The order of nearness is this library's reading of the three passages. In 恒之豫 the clash is the line's own change and the combination is the day's; in 千金赋 the lines combine each other and the clash comes from the day, the month or a changing line. 童试章 does not say where the clash comes from, so read alone it would call every changing line that is clashed and then combined by the day, the month or a changing line 冲中逢合; here a line that the day clashes and another changing line combines is 合处逢冲.
 
 `render()` shows the marks of a change after the line: 回头生 or 回头克, 化进神 or 化退神, the stage it changes into, 反吟 or 伏吟, and 化扶, and at the end 冲中逢合 or 合处逢冲. The other fields are in `to_dict()`.
 
 传入 `day_pillar` 后，每爻有 `day_stage`，即对日辰的十二长生。默认只报长生、帝旺、墓、绝（生旺墓绝章："余得验者，只验生旺墓绝，其余不验"）。被日、月所合之爻有 `day_combination`、`month_combination`：静爻为合起，动爻为合绊；`combined_by` 是与之相合的动爻。动爻另有：`change_relation`（回头生、回头克等）、`progression`（化进神、化退神）、`change_stage`（化墓、化绝等）、`recitation`（爻反吟、爻伏吟）、`changes_into_combination`（化合）。卦有 `harmony`（六冲、六合；六冲变六合等由本卦与变卦的 `harmony` 判断）、`inner_recitation` 和 `outer_recitation`（内外卦反吟、伏吟）、`three_harmonies`（三合章的四种成局）和 `lone_line`（独发、独静），以及 `inner_outer_moving`（内外竞发）和 `chaotic_moving`（乱动）。千金赋只说"内卦外卦纷纷乱动"，没有给出动爻数，本库以内外卦俱动且动爻不少于 `SixLinesRules.chaotic_moving_lines`（默认 4，即无论哪几爻动，内外卦都必然有动爻的最少数目）为乱动。
 
-一爻既被冲又被合时有 `clash_combination`：`clashes`、`combinations` 列出冲与合的来源（`RelationSource`：本爻所化之变爻、他爻之动、日辰、月建），`kind`（`ClashCombination`）按哪一方离本爻更近来定，由近及远依次为变爻、动爻、日月。冲在先为冲中逢合（六冲章恒之豫"世爻酉金，化卯相冲……幸辰日合之"；童试章"动而逢冲，若得日月动爻相合者"），合在先为合处逢冲（千金赋"爻相合……若日月动爻冲克者"），远近相同（实际只有日与月各占其一）原书未分先后，记为冲合并见。远近的次序是本库对这三段原文的归纳。`render()` 在行末标出冲中逢合或合处逢冲。
+一爻既被冲又被合时有 `clash_combination`：`clashes`、`combinations` 列出冲与合的来源（`RelationSource`：本爻所化之变爻、他爻之动、日辰、月建），`kind`（`ClashCombination`）按哪一方离本爻更近来定，由近及远依次为变爻、动爻、日月。冲在先为冲中逢合（六冲章恒之豫"世爻酉金，化卯相冲……幸辰日合之"；童试章"动而逢冲，若得日月动爻相合者"），合在先为合处逢冲（千金赋"爻相合……若日月动爻冲克者"），远近相同（实际只有日与月各占其一）原书未分先后，记为冲合并见。远近的次序是本库对这三段原文的归纳。童试章未言冲自何来，若只依童试章，凡动而逢冲又得日月动爻相合者皆为冲中逢合，与本库取舍不尽相同。`render()` 在行末标出冲中逢合或合处逢冲。
 
 ```python
 chart = icp.SixLinesDivinationEngine().interpret(hexagram, day_pillar=pillars.day, month_pillar=pillars.month)
@@ -211,7 +211,7 @@ chart = icp.SixLinesDivinationEngine(rules).interpret(hexagram, day_pillar=pilla
 - `strong`: the strengths that count as strong for 暗动, 冲散 and hidden void lines (旺相为强的范围)
 - `month_break_is_weak`: only matters for earth lines, since 辰戌 and 丑未 clash but have the same phase. With `False`, a 辰 line in a 戌 month is strong by phase, so a 戌 day moves it (只影响土爻：辰戌、丑未相冲而五行相同)
 - `void_day_clash`: `FILLED` gives 冲实. `BY_STRENGTH` treats a void line like any other static line (暗动 or 日破), and `IGNORED` gives it no `day_clash`. The day can clash a void branch only on days with stem 戊 or 己 (`BY_STRENGTH` 旬空之爻照常论暗动日破，`IGNORED` 不论日冲；只有戊、己日的日支会冲到空亡之支)
-- `scatter`: `WEAK` scatters a weak changing line, decided as for 日破, and a changed line only without strength (化散, see `has_qi`). 增删卜易 says even these are rarely scattered (休囚者间有冲散，亦千百中之一二耳), so `NEVER` follows it strictly. `EXCEPT_MONTH_BRANCH` scatters every changing line unless its branch is the month branch, after 《易冒》: "动爻遇日辰相冲，苟非月建，则谓之散。" (`WEAK` 休囚者散；`NEVER` 不散；`EXCEPT_MONTH_BRANCH` 依《易冒》，非月建者皆散)
+- `scatter`: `WEAK` scatters a weak changing line, decided as for 日破, and a changed line only without strength (化散, see `has_qi`). 增删卜易 says even these are rarely scattered (休囚者，间有冲散，亦千百中之一二耳), so `NEVER` follows it strictly. `EXCEPT_MONTH_BRANCH` scatters every changing line unless its branch is the month branch, after 《易冒》: "动爻遇日辰相冲，苟非月建，则谓之散。" (`WEAK` 休囚者散；`NEVER` 不散；`EXCEPT_MONTH_BRANCH` 依《易冒》，非月建者皆散)
 - `earth_growth`: `WITH_WATER` gives 土 the stages of 水 (长生在申), after 生旺墓绝章: "故知土长生于申". `WITH_FIRE` gives it those of 火 (长生在寅) (水土同宫或火土同宫)
 - `growth_stages`: the stages of growth that are reported; the others are `None` (报哪些长生阶段)
 - `trigram_reversal`: `BRANCH_CLASH` reverses a trigram (反吟) when its three branches clash those of the trigram it changes into, which fits every example of 《增删卜易》反伏章 (升变观, 观变坤, 巽变观, 比之井, 临之中孚). `DIRECTION` reverses it when the two trigrams are opposite in the later heaven order (乾巽, 坎离, 艮坤, 震兑), after 《卜筮正宗》. 伏吟 is the same either way: the trigram changes into one with the same branches, which only 乾 and 震 do (`BRANCH_CLASH` 爻支相冲为反吟；`DIRECTION` 依《卜筮正宗》以后天方位相冲为反吟)

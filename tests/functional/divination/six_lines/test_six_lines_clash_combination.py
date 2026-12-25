@@ -46,8 +46,8 @@ def sources(
 
 
 def expected(clashes: list[str], combinations: list[str]) -> str | None:
-    """六冲章 恒之豫 and 童试章: the clash is nearer (化冲), then 逢合. 千金赋: the combination is nearer (爻相合),
-    then 日月动爻冲克. The same distance has no name."""
+    """六冲章 恒之豫: the clash is nearer (化冲), then 逢合 (童试章 names 冲中逢合 without the clash's source).
+    千金赋: the combination is nearer (爻相合), then 日月动爻冲克. The same distance has no name."""
     if not (clashes and combinations):
         return None
     clash, combination = DISTANCE[clashes[0]], DISTANCE[combinations[0]]

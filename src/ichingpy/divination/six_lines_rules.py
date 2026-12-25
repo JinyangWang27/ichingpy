@@ -27,8 +27,9 @@ class ScatterRule(MixEnum):
     """Only a weak line is scattered, with weak decided as for 日破 (`SixLinesRules.strong` and
     `SixLinesRules.month_break_is_weak`).
 
-    《增删卜易》动散章: "旺相者冲之不散，有气者冲之不散，休囚者间有冲散，亦千百中之一二耳。" 野鹤 found that even a weak
-    line is rarely scattered, so the mark means the line can be scattered. Use `NEVER` to follow that strictly.
+    《增删卜易》动散章: "旺相者，冲之不散；有气者，冲之不散；休囚者，间有冲散，亦千百中之一二耳。" 野鹤 found
+    that even a weak line is rarely scattered, so the mark means the line can be scattered. Use `NEVER` to follow
+    that strictly.
     """
     EXCEPT_MONTH_BRANCH = 2, "非月建者散"
     """Every changing line is scattered unless its branch is the month branch.

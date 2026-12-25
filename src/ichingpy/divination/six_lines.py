@@ -865,7 +865,8 @@ class SixLinesDivinationEngine(DivinationEngineBase):
         - a static line that is void is filled (冲实). 日辰章: "爻遇旬空，日辰冲起而为用，谓之冲空则实。"
         - a static line that is strong moves (暗动), and one that is weak is broken (日破). 暗动章:
           "静爻旺相，日辰冲之，为暗动……静爻休囚，日辰冲之，为日破。"
-        - a changing line that is weak is scattered (冲散). 动散章: "旺相者冲之不散，有气者冲之不散，休囚者间有冲散。"
+        - a changing line that is weak is scattered (冲散). 动散章:
+          "旺相者，冲之不散；有气者，冲之不散；休囚者，间有冲散……"
           A changing line is never void (动不为空), so a void changing line follows the same rule.
 
         Args:

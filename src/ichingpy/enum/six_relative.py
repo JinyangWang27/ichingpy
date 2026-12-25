@@ -8,8 +8,9 @@ class SixRelative(MixEnum):
     (卦宫): 生我者为父母, 我生者为子孙, 克我者为官鬼, 我克者为妻财, 比和者为兄弟. In a changed hexagram (变卦) the
     relatives are read against the original hexagram's palace.
 
-    `SixLinesDivinationEngine` sets `SixLineLineInterpretation.relative` when it builds a chart, and a relative can
-    be passed as the useful god (用神) to `SixLinesDivinationEngine.interpret()` or `with_useful_god()`.
+    `SixLinesDivinationEngine` sets `SixLinesChartLine.relative` (and `SixLinesHiddenLine.relative` for a hidden
+    line) when it builds a chart, and a relative can be passed as the useful god (用神) to
+    `SixLinesDivinationEngine.interpret()` or `with_useful_god()`.
     """
 
     PARENTS = 1, "父母"
