@@ -21,6 +21,7 @@ from ichingpy import (
     OmenBearing,
     OmenForce,
     OmenKind,
+    PlumBlossomCast,
     PlumBlossomCaster,
     PlumBlossomChart,
     PlumBlossomDivinationEngine,
@@ -138,11 +139,27 @@ def test_from_thing() -> None:
             posterior = PlumBlossomCaster().from_thing(thing, direction, hour)
             assert same.hexagram.to_dict() == posterior.hexagram.to_dict()
             assert same.total == posterior.total
+    assert PlumBlossomCaster().from_thing(Trigram.from_pre_trigram_number(QIAN), "巽", B.Mao) == cast
     for bad in (0, 9, True, "天"):
         with pytest.raises(ValueError):
-            PlumBlossomCaster().from_thing(bad, 1, B.Zi)  # type: ignore[arg-type]
+            PlumBlossomCaster().from_thing(bad, 1, B.Zi)
     with pytest.raises(ValueError):
         PlumBlossomCaster().from_thing(1, 1.5, B.Zi)  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="EarthlyBranch"):
+        PlumBlossomCaster().from_thing(1, 1, 4)  # type: ignore[arg-type]
+
+
+def test_thing_direction_cast_is_checked() -> None:
+    with pytest.raises(ValueError, match="adds the hour"):
+        PlumBlossomCast(method=CastMethod.THING_DIRECTION, numbers=(1, 5), upper=1, lower=5, moving_line=6)
+    with pytest.raises(ValueError, match="do not match"):
+        PlumBlossomCast(
+            method=CastMethod.THING_DIRECTION, numbers=(1, 5), upper=1, lower=5, moving_line=3, added_hour=B.Mao
+        )
+    with pytest.raises(ValueError, match="do not match"):
+        PlumBlossomCast(
+            method=CastMethod.THING_DIRECTION, numbers=(9, 5), upper=1, lower=5, moving_line=4, added_hour=B.Mao
+        )
 
 
 def test_cast_total_of_numbers() -> None:
@@ -170,14 +187,14 @@ def test_posture(posture: Posture | None, count: Fraction | None) -> None:
     assert chart.timing.to_dict()["cast_count"] == (None if count is None else str(count))
 
 
-def test_posture_only_for_casts_with_the_hour() -> None:
+def test_posture_only_for_posterior_casts() -> None:
     """先天后天论: "后天则以卦数加时数，总之而分行卧坐立之迟速，以为事应之期", while
     "先天之卦，定事应之期，则取之卦气"."""
     plum = PlumBlossomCaster().from_lunar(B.Chen, 12, 17, B.Shen)
     numbers = PlumBlossomCaster().from_numbers(7, 8)
     # 邻夜扣门借物占 adds the hour but is 先天: "以上并是先得数，以数起卦，所谓先天之数也".
     knock = PlumBlossomCaster(ADD_HOUR).from_numbers(QIAN, XUN, hour=B.You)
-    three = PlumBlossomCaster(PlumBlossomRules(numbers_add_hour=True)).from_numbers(1, 2, 3, hour=B.Zi)
+    three = PlumBlossomCaster(ADD_HOUR).from_numbers(1, 2, 3, hour=B.Zi)
     for cast, total in ((plum, 43), (numbers, 15), (knock, 16), (three, 7)):
         chart = PlumBlossomDivinationEngine().interpret(cast, posture=Posture.SITTING)
         assert not cast.is_posterior

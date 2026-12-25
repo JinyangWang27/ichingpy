@@ -72,7 +72,7 @@ class PlumBlossomTimingQi(BaseModel):
     `stems` are the stems of the trigram's phase. 卷二 先天后天论 reads the timing of a cast that starts from numbers
     (先天) by the qi of a trigram, by stem as well as branch, and by the trigram's own branch too: "又先天之卦，定事应
     之期，则取之卦气，如乾、兑则应如庚、辛及申金之日，或坤为戌、亥之日时，兑为酉日时。如震、巽当应于甲、乙及支木之日，或
-    震取卯，巽取辰之类". Its "坤为戌、亥" gives 乾's branches to 坤 and may be an error of the online copy.
+    震取卯，巽取辰之类". Its "坤为戌、亥" gives 乾's branches to 坤 and is probably an error of the text for 乾.
 
     `number` is the trigram's 先天 number, which 占卦诀 uses for the days a trigram that overcomes the body holds a good
     matter back: "便看克体卦气阻于几日，若乾克体，阻一日，兑克体，阻二日之类推之", and 万物赋 for the days of an

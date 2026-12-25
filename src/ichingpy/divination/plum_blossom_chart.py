@@ -81,8 +81,8 @@ def season_month(cast: PlumBlossomCast | None, rules: PlumBlossomRules) -> Earth
 
     Returns:
         EarthlyBranch | None: For a time cast, the branch of its lunar month (正月 is 寅) or, with
-            `MonthBasis.SOLAR_TERM`, the month branch of its moment. None for a number cast, for no cast, and for a
-            cast from a lunar date with `MonthBasis.SOLAR_TERM`, since it has no moment.
+            `MonthBasis.SOLAR_TERM`, the month branch of its moment. None for a cast that is not a time cast, for no
+            cast, and for a cast from a lunar date with `MonthBasis.SOLAR_TERM`, since it has no moment.
     """
     if cast is None or cast.method is not CastMethod.TIME:
         return None
