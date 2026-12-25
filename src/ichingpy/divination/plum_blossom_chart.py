@@ -484,7 +484,7 @@ class PlumBlossomChart:
         """
         return {role: TrigramImage.of(trigram) for role, trigram in self._trigrams()}
 
-    def to_dict(self, images: bool = False) -> dict[str, Any]:
+    def to_dict(self, *, images: bool = False) -> dict[str, Any]:
         """Return the chart, ready for JSON.
 
         Args:

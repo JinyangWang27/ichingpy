@@ -130,11 +130,11 @@ the five trigrams of a chart. The book has three lists:
   Some categories, such as 婚姻 or 求名, are the book's readings for a matter of inquiry, often by season. They are
   the book's text, and the library does not apply them.
 
-The library does not choose which image fits a question, and it reads nothing from the images. In 观梅占 the book
-takes 兑为少女 from the body and 巽为股 from the use nuclear:
-
 `TrigramImage` 按《梅花易数》卷一列出八卦类象：物卦起例的八卦万物属类、八卦类象，以及分门类的八卦万物属类。库只给出
 书中所列，不取象，不断卦。
+
+The library does not choose which image fits a question, and it reads nothing from the images. In 观梅占 the book
+takes 兑为少女 from the body and 巽为股 from the use nuclear:
 
 ```python
 chart = icp.PlumBlossomDivinationEngine().interpret(cast)
@@ -144,8 +144,9 @@ icp.TrigramImage.of("乾").cast_things[:7]  # ('天', '父', '老人', '官贵',
 chart.to_dict(images=True)["images"]  # the images by role; left out of to_dict() by default
 ```
 
-The text is from the Wikisource transcription of the book, an online copy, converted to simplified characters.
-`TrigramImage.source()` names it and lists what was changed: items are split at 、, empty items are dropped, and
+The text is from the Wikisource transcription of the book, an online copy, taken from a copy of its raw text on
+GitHub and converted to simplified characters. `TrigramImage.source()` names it and lists what was changed: items are
+split at 、 and 。 outside parentheses, empty items are dropped, and
 doubtful readings are kept as transcribed. The book lists no 动物 for 坎 and no 姓字 for 艮, so `get()` returns an
 empty tuple for them. The text is Chinese only, whatever the display language. The book
 ends the list with "右万物之象，庶事之多不止于此。占者宜各以其类而推之耳".

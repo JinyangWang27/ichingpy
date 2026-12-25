@@ -27,6 +27,7 @@ from ichingpy import (
     PlumBlossomRules,
     SeasonalStrength,
     SeasonalVigor,
+    SupportSide,
     TrigramImage,
     TrigramRole,
 )
@@ -242,12 +243,14 @@ def test_plum_viewing() -> None:
     """观梅占: "右兑金为体，离火克之。互中巽木，复三起离火，则克体之卦气盛。兑为少女，因知女子之被伤，而互中巽木，
     又逢乾金兑金克之，则巽木被伤，而巽为股，故有伤股之应。幸变为艮土，兑金得生".
 
-    Other copies read "复生离火" for "复三起离火". The use nuclear 巽木 generates the use 离火 (生用), the metal of 乾
-    and 兑 overcomes it, and the transformed use 艮土 generates the body (生体). In 十二月 (丑, an earth month) 艮 is
-    flourishing (盛).
+    The xbxxsy.cn online copy quoted in `PlumBlossomSupport` reads "复生离火" for "复三起离火". The use nuclear 巽木
+    generates the use 离火 (生用): that is the 盛 of "克体之卦气盛", not a strength by season, since in 十二月 (丑, an
+    earth month) 离 is 休 and 巽 is 囚. The metal of 乾 and 兑 overcomes 巽, and the transformed use 艮土 generates the
+    body (生体). By season, only 艮 is flourishing (盛).
     """
     chart = plum_viewing()
     assert chart.use_relation is BodyUseRelation.OVERCOMES
+    assert [m.side for m in chart.support.members] == [SupportSide.NEITHER, SupportSide.USE, SupportSide.BODY]
     assert chart.support.use_support == (USE_NUCLEAR,)
     assert chart.support.body_support == (TRANSFORMED_USE,)
     assert chart.body.phase.relation_to(chart.use_nuclear.phase) is PhaseRelation.OVERCOMES
@@ -284,6 +287,7 @@ def test_peony() -> None:
     assert chart.parties.use_party == (BODY_NUCLEAR, USE_NUCLEAR)
     assert chart.parties.balance is PartyBalance.USE
     assert chart.support.body_support == ()
+    assert chart.support.use_support == ()
     assert chart.month is EarthlyBranch.Chen
     assert chart.seasonal_qi is not None
     assert [(q.trigram, q.strength) for q in chart.seasonal_qi] == [
@@ -312,7 +316,7 @@ def test_knock_at_night() -> None:
 
 def test_today() -> None:
     """今日动静如何: "卦中兑为口，坤为腹，为口腹之事", "客不多者，坤土独立，无同类之卦气也。酒不醉，卦中无坎。
-    味止黍鸡者，坤为黍稷耳。盖卦无相生之义". 卷二 心易占卜玄机: "得地风升，初爻动，用克体卦，俱无饮食矣".
+    味止黍鸡者，坤为黍稷耳。盖卦无相生之义". 卷二 卦断遗论: "得地风升，初爻动，用克体卦，俱无饮食矣".
 
     The body 坤 has no party, no 坎 is among the trigrams, and nothing generates the body.
     """
@@ -327,7 +331,7 @@ def test_today() -> None:
 
 
 def test_west_grove_temple() -> None:
-    """西林寺牌额占: "寺者，纯阳之所居，今卦得重阴之爻". 卷二 心易占卜玄机: "如起例中西林寺额得山地剥，体用互变，
+    """西林寺牌额占: "寺者，纯阳之所居，今卦得重阴之爻". 卷二 卦断遗论: "如起例中西林寺额得山地剥，体用互变，
     俱比和，则为吉，而乃不吉，何也？……此理甚明，不必拘体用也".
 
     Every trigram is earth, so every relation is 比和 and every trigram is in both parties. The book reads the
@@ -371,7 +375,7 @@ def test_old_man_with_worry() -> None:
 
 
 def test_youth_with_joy() -> None:
-    """少年有喜色占: "卦则贲之家人，互见震、坎，离为体，互变俱生之". 卷二 心易占卜玄机: "又有用不生体，互变生之而吉者，
+    """少年有喜色占: "卦则贲之家人，互见震、坎，离为体，互变俱生之". 卷二 卦断遗论: "又有用不生体，互变生之而吉者，
     若少年有喜色，占得山火贲是也".
 
     The use 艮土 does not generate the body 离火, which generates it (体生). The use nuclear 震木 and the transformed
@@ -389,7 +393,7 @@ def test_youth_with_joy() -> None:
 
 
 def test_ox_lowing() -> None:
-    """牛哀鸣占: "卦则师变升，互坤、震，乃坤为体，互变俱克之，并无生气". 卷二 心易占卜玄机: "又有用不生体，互变俱克之而
+    """牛哀鸣占: "卦则师变升，互坤、震，乃坤为体，互变俱克之，并无生气". 卷二 卦断遗论: "又有用不生体，互变俱克之而
     凶者，如牛哀鸣占得地水师是也", "互变俱克，愈见其凶。虽用爻不克，不能掩其凶也".
 
     The use 坎水 does not overcome the body 坤土, which overcomes it (体克). The use nuclear 震木 and the transformed

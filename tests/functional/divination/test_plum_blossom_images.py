@@ -14,7 +14,7 @@ from ichingpy import (
     TrigramImage,
     TrigramRole,
 )
-from ichingpy.divination.plum_blossom_images import load_trigram_images
+from ichingpy.divination.plum_blossom_images import _load_trigram_images
 
 NAMES = ["乾", "兑", "离", "震", "巽", "坎", "艮", "坤"]
 THIRD = PlumBlossomRules(three_number_line=ThreeNumberLine.THIRD)
@@ -28,12 +28,14 @@ def test_every_trigram() -> None:
         assert image == TrigramImage.of(name)
         assert image.trigram == name
         assert image.cast_things and image.things
-        assert list(image.categories) == [c for c in ImageCategory if c in image.categories]
+        present = [c for c, _ in image.categories]
+        assert present == [c for c in ImageCategory if c in present]
 
 
 def test_categories_the_book_lists() -> None:
     for name in NAMES:
-        missing = {c for c in ImageCategory if c not in TrigramImage.of(name).categories}
+        present = {c for c, _ in TrigramImage.of(name).categories}
+        missing = set(ImageCategory) - present
         assert missing == {"坎": {ImageCategory.ANIMAL}, "艮": {ImageCategory.SURNAME}}.get(name, set())
     assert TrigramImage.of("坎").get(ImageCategory.ANIMAL) == ()
     assert TrigramImage.of("艮").get(ImageCategory.SURNAME) == ()
@@ -42,7 +44,7 @@ def test_categories_the_book_lists() -> None:
 def test_items() -> None:
     for name in NAMES:
         image = TrigramImage.of(name)
-        lists = [image.cast_things, image.things, *image.categories.values()]
+        lists = [image.cast_things, image.things, *(items for _, items in image.categories)]
         for items in lists:
             assert items
             for item in items:
@@ -96,12 +98,12 @@ def test_unknown_name() -> None:
         TrigramImage.of("干")
 
 
-def test_image_is_frozen_and_new() -> None:
+def test_image_is_frozen_and_hashable() -> None:
     image = TrigramImage.of("兑")
     with pytest.raises(ValueError):
         image.trigram = "乾"
-    image.categories.clear()
-    assert TrigramImage.of("兑").get(ImageCategory.PERSON)[0] == "少女"
+    assert hash(image) == hash(TrigramImage.of("兑"))
+    assert len({TrigramImage.of(name) for name in NAMES + NAMES}) == 8
 
 
 def test_source() -> None:
@@ -112,7 +114,7 @@ def test_source() -> None:
     assert "OpenCC" in source["conversion"]
     source["book"] = "changed"
     assert TrigramImage.source()["book"] == "《梅花易数》卷一"
-    data = load_trigram_images()
+    data = _load_trigram_images()
     assert list(data["trigrams"]) == NAMES
     labels = {c.label for c in ImageCategory}
     for images in data["trigrams"].values():
