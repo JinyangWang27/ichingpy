@@ -6,4 +6,8 @@
 
 ::: ichingpy.divination.plum_blossom_chart.PlumBlossomPartyMember
 
+::: ichingpy.divination.plum_blossom_chart.PlumBlossomSupport
+
+::: ichingpy.divination.plum_blossom_chart.PlumBlossomSupportMember
+
 ::: ichingpy.divination.plum_blossom_chart.season_month

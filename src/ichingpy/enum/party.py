@@ -5,7 +5,9 @@ class PartySide(MixEnum):
     """Which side a nuclear or transformed trigram takes in Plum Blossom (梅花易数): the body's party (体党), the use's
     party (用党), both or neither.
 
-    Which relations make a trigram a member of a party is set by `PlumBlossomRules.party_relation`.
+    A trigram belongs to a party when it has that side's phase, as in 《梅花易数》体用总诀:
+    "如卦体是金，而互变皆金，则是体之党多". A trigram that generates a side is support (生体, 生用), given by
+    `SupportSide`, not a party member.
     """
 
     BODY = 1, "体党"

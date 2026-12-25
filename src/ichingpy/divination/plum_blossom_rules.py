@@ -85,17 +85,6 @@ class DecliningSeason(MixEnum):
     "乾、兑旺于秋，衰于冬；震、巽旺于春，衰于夏；坤、艮旺于四季，衰于秋", and so on for 离 and 坎."""
 
 
-class PartyRelation(MixEnum):
-    """Which relations make a nuclear or transformed trigram a member of the body's or the use's party (体党, 用党)."""
-
-    SAME_PHASE = 1, "比和为党"
-    """Only a trigram of the same phase, as in 体用总诀: "如卦体是金，而互变皆金，则是体之党多。如用卦是金，而互变皆金，
-    则是用之党多"."""
-    SAME_OR_GENERATING = 2, "比和生扶为党"
-    """A trigram of the same phase, or one whose phase generates the side's phase. The reading of 观梅占 counts the
-    generating use nuclear with the use: "互中巽木，复生离火，则克体之卦气盛"."""
-
-
 class PlumBlossomRules(BaseModel):
     """The conventions of a Plum Blossom (梅花易数) cast where schools differ.
 
@@ -105,8 +94,7 @@ class PlumBlossomRules(BaseModel):
     乾为天 or 坤为地 uses the nuclear hexagram of its transformed hexagram.
 
     For the strength by season (卦气), the month is the lunar month of the cast, and a trigram is declining (衰) when
-    the month overcomes it, as in 体用总诀. Only a nuclear or transformed trigram of the same phase as the body or the
-    use belongs to its party (体党, 用党).
+    the month overcomes it, as in 体用总诀.
     """
 
     model_config = ConfigDict(frozen=True)
@@ -133,5 +121,3 @@ class PlumBlossomRules(BaseModel):
     """Which month sets the strength of the trigrams by season (卦气旺衰)."""
     declining_season: DecliningSeason = DecliningSeason.OVERCOME_BY_SEASON
     """Which seasonal strength counts as declining (衰)."""
-    party_relation: PartyRelation = PartyRelation.SAME_PHASE
-    """Which relations make a nuclear or transformed trigram a member of the body's or the use's party."""

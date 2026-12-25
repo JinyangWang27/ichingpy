@@ -94,6 +94,7 @@ nav:
                         - TrigramRole: api/enum/trigram_role.md
                         - SeasonalVigor: api/enum/seasonal_vigor.md
                         - PartySide and PartyBalance: api/enum/party.md
+                        - SupportSide: api/enum/support.md
                 - Model:
                         - FourPillars: api/model/four_pillars.md
                         - Line: api/model/line.md

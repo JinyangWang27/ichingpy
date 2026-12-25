@@ -11,7 +11,6 @@ from ichingpy import (
     LeapMonth,
     MonthBasis,
     PartyBalance,
-    PartyRelation,
     PartySide,
     PhaseRelation,
     PlumBlossomCaster,
@@ -26,7 +25,6 @@ from ichingpy import (
 from ichingpy.divination.plum_blossom_chart import season_month
 
 THIRD = PlumBlossomRules(three_number_line=ThreeNumberLine.THIRD)
-GENEROUS = PlumBlossomRules(party_relation=PartyRelation.SAME_OR_GENERATING)
 RESTING = PlumBlossomRules(declining_season=DecliningSeason.GENERATES_SEASON)
 SINGLE_MOVING = list(product(range(1, 9), range(1, 9), range(1, 7)))
 # 先天 numbers of the trigrams
@@ -89,15 +87,6 @@ def test_plum_viewing_parties() -> None:
     use_nuclear = parties.members[1]
     assert use_nuclear.body_relation is PhaseRelation.OVERCOME_BY  # 金克木
     assert use_nuclear.use_relation is PhaseRelation.GENERATES  # 木生火
-
-    # The book reads 巽木 as strengthening the use ("互中巽木，复生离火，则克体之卦气盛") and 艮土 as helping the body
-    # ("变为艮土，兑金得生"): with generation counted, they join the use's and the body's parties.
-    generous = plum_viewing(GENEROUS).parties
-    assert [m.side for m in generous.members] == [PartySide.BODY, PartySide.USE, PartySide.BODY]
-    assert generous.body_party == (TrigramRole.BODY_NUCLEAR, TrigramRole.TRANSFORMED_USE)
-    assert generous.use_party == (TrigramRole.USE_NUCLEAR,)
-    assert generous.balance is PartyBalance.BODY
-    assert [m.side.label for m in generous.members] == ["体党", "用党", "体党"]
 
 
 def test_plum_viewing_to_dict() -> None:
@@ -211,13 +200,9 @@ def test_given_month_overrides_cast() -> None:
         ((QIAN, LI, 4), None, [PartySide.NEITHER, PartySide.USE, PartySide.NEITHER], PartyBalance.USE),
         # One member on each side: the book gives no rule.
         ((QIAN, LI, 5), None, [PartySide.NEITHER, PartySide.USE, PartySide.BODY], PartyBalance.EVEN),
-        ((QIAN, ZHEN, 3), GENEROUS, [PartySide.USE, PartySide.BODY, PartySide.NEITHER], PartyBalance.EVEN),
-        # 乾金 over 坎水: 兑金 has the body's phase and generates the use, so it counts for both.
-        ((QIAN, KAN, 1), GENEROUS, [PartySide.NEITHER, PartySide.NEITHER, PartySide.BOTH], PartyBalance.EVEN),
+        # 乾金 over 坎水: the transformed use 兑金 has the body's phase.
         ((QIAN, KAN, 1), None, [PartySide.NEITHER, PartySide.NEITHER, PartySide.BODY], PartyBalance.BODY),
-        ((QIAN, KAN, 3), GENEROUS, [PartySide.NEITHER, PartySide.NEITHER, PartySide.NEITHER], PartyBalance.NONE),
-        ((QIAN, GEN, 3), GENEROUS, [PartySide.BODY, PartySide.NEITHER, PartySide.BOTH], PartyBalance.BODY),
-        ((QIAN, KUN, 6), GENEROUS, [PartySide.BOTH, PartySide.NEITHER, PartySide.USE], PartyBalance.USE),
+        ((QIAN, KAN, 3), None, [PartySide.NEITHER, PartySide.NEITHER, PartySide.NEITHER], PartyBalance.NONE),
     ],
 )
 def test_parties(
@@ -231,19 +216,18 @@ def test_parties(
 def test_same_phase_body_and_use() -> None:
     # 乾 over 兑: body and use are both metal, so the parties are always even or empty.
     for upper, lower, moving in SINGLE_MOVING:
-        for rules in (None, GENEROUS):
-            chart = chart_of(upper, lower, moving, rules)
-            if chart.body.phase is chart.use.phase:
-                parties = chart.parties
-                assert parties.body_party == parties.use_party
-                assert parties.balance in (PartyBalance.EVEN, PartyBalance.NONE)
-                assert all(m.side in (PartySide.BOTH, PartySide.NEITHER) for m in parties.members)
+        chart = chart_of(upper, lower, moving)
+        if chart.body.phase is chart.use.phase:
+            parties = chart.parties
+            assert parties.body_party == parties.use_party
+            assert parties.balance in (PartyBalance.EVEN, PartyBalance.NONE)
+            assert all(m.side in (PartySide.BOTH, PartySide.NEITHER) for m in parties.members)
 
 
 @pytest.mark.parametrize(("upper", "lower", "moving"), SINGLE_MOVING)
 def test_every_chart(upper: int, lower: int, moving: int) -> None:
     month = EarthlyBranch((upper + lower + moving) % 12 + 1)
-    for rules in (PlumBlossomRules(), GENEROUS, RESTING):
+    for rules in (PlumBlossomRules(), RESTING):
         chart = chart_of(upper, lower, moving, rules, month)
         qi = chart.seasonal_qi
         assert qi is not None
@@ -260,10 +244,8 @@ def test_every_chart(upper: int, lower: int, moving: int) -> None:
             assert member.phase is trigram.phase
             assert member.body_relation is trigram.phase.relation_to(chart.body.phase)
             assert member.use_relation is trigram.phase.relation_to(chart.use.phase)
-            allied = {PhaseRelation.SAME} | (
-                {PhaseRelation.GENERATES} if rules.party_relation is PartyRelation.SAME_OR_GENERATING else set()
-            )
-            with_body, with_use = member.body_relation in allied, member.use_relation in allied
+            with_body = member.body_relation is PhaseRelation.SAME
+            with_use = member.use_relation is PhaseRelation.SAME
             expected = {
                 (True, True): PartySide.BOTH,
                 (True, False): PartySide.BODY,
@@ -287,8 +269,6 @@ def test_labels() -> None:
     assert [side.label for side in PartySide] == ["体党", "用党", "两党", "非党"]
     assert [balance.label for balance in PartyBalance] == ["体党多", "用党多", "党数相当", "无党"]
     assert [d.label for d in DecliningSeason] == ["受克为衰", "泄气为衰"]
-    assert [p.label for p in PartyRelation] == ["比和为党", "比和生扶为党"]
     rules = PlumBlossomRules()
     assert rules.month_basis is MonthBasis.LUNAR_MONTH
     assert rules.declining_season is DecliningSeason.OVERCOME_BY_SEASON
-    assert rules.party_relation is PartyRelation.SAME_PHASE

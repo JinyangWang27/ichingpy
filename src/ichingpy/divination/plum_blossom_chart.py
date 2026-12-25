@@ -9,7 +9,6 @@ from ichingpy.divination.plum_blossom_cast import PlumBlossomCast
 from ichingpy.divination.plum_blossom_rules import (
     DecliningSeason,
     MonthBasis,
-    PartyRelation,
     PlumBlossomRules,
     PureNuclear,
 )
@@ -23,6 +22,7 @@ from ichingpy.enum.party import PartyBalance, PartySide
 from ichingpy.enum.phase_relation import PhaseRelation
 from ichingpy.enum.seasonal_strength import SeasonalStrength
 from ichingpy.enum.seasonal_vigor import SeasonalVigor
+from ichingpy.enum.support import SupportSide
 from ichingpy.enum.trigram_position import TrigramPosition
 from ichingpy.enum.trigram_role import TrigramRole
 from ichingpy.model.hexagram import Hexagram
@@ -126,7 +126,7 @@ class PlumBlossomPartyMember(BaseModel):
     use_relation: PhaseRelation
     """How the trigram's phase relates to the use's: `GENERATES` means the trigram generates the use."""
     side: PartySide
-    """The party the trigram takes, by `PlumBlossomRules.party_relation`."""
+    """The party the trigram takes: the body's when it has the body's phase, the use's when it has the use's."""
 
     def to_dict(self) -> dict[str, Any]:
         """Return the member, ready for JSON."""
@@ -146,10 +146,11 @@ class PlumBlossomParties(BaseModel):
     《梅花易数》体用总诀: "体党多而体势盛，用党多则体势衰。如卦体是金，而互变皆金，则是体之党多。
     如用卦是金，而互变皆金，则是用之党多". The members are the body nuclear, the use nuclear and the transformed use.
 
-    Each member records its relations to the body and the use, so the result can be checked. A member of both parties
-    counts for both. When the body and the use have the same phase, every member of one party is a member of the
-    other, so the parties are always even or empty. The book gives no rule for even parties, and the library makes no
-    judgment of good or bad fortune.
+    Only a trigram of the same phase belongs to a party. A trigram that generates the body or the use is
+    support (生体, 生用), given separately by `PlumBlossomChart.support`. Each member records its relations to the
+    body and the use, so the result can be checked. A member of both parties counts for both. When the body and the
+    use have the same phase, every member of one party is a member of the other, so the parties are always even or
+    empty. The book gives no rule for even parties, and the library makes no judgment of good or bad fortune.
     """
 
     model_config = ConfigDict(frozen=True)
@@ -188,10 +189,82 @@ class PlumBlossomParties(BaseModel):
         }
 
 
-def _is_ally(member: FivePhase, side: FivePhase, relation: PartyRelation) -> bool:
-    if member is side:
-        return True
-    return relation is PartyRelation.SAME_OR_GENERATING and member.generates is side
+class PlumBlossomSupportMember(BaseModel):
+    """A nuclear or transformed trigram of a Plum Blossom chart and the side it generates (生体, 生用)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    role: TrigramRole
+    """Which trigram of the chart it is: the body nuclear, the use nuclear or the transformed use."""
+    trigram: str
+    """The name of the trigram, such as 巽."""
+    phase: FivePhase
+    """The phase of the trigram."""
+    side: SupportSide
+    """The side the trigram's phase generates: the body (生体), the use (生用), both or neither."""
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return the member, ready for JSON."""
+        return {
+            "role": self.role.to_dict(),
+            "trigram": self.trigram,
+            "phase": self.phase.to_dict(),
+            "side": self.side.to_dict(),
+        }
+
+
+class PlumBlossomSupport(BaseModel):
+    """The support of the body and the use (生体, 生用) in a Plum Blossom chart: which nuclear or transformed trigrams
+    generate the body (生体) and which generate the use (生用).
+
+    Support is not a party (党), which 体用总诀 limits to the same phase, and a trigram can be both: in 西林寺牌额占 the
+    use nuclear 坤 has the phase of the use 艮 and also generates the body 兑 ("用互俱生体"). The book reads support on
+    its own. In 观梅占 the use nuclear 巽木 strengthens the use that overcomes the body
+    ("互中巽木，复生离火，则克体之卦气盛") and the transformed use helps the body ("变为艮土，兑金得生"). In
+    少年有喜色占 it has "离为体，互变俱生之", and in 牡丹占 and 老人有忧色占, where nothing generates the body,
+    "卦中无生意" and "并无生气".
+
+    The use trigram itself is not a member: how it relates to the body is `PlumBlossomChart.use_relation`. The book
+    gives no rule for weighing the support of the body against that of the use, so the result has no balance, and the
+    library makes no judgment of good or bad fortune.
+    """
+
+    model_config = ConfigDict(frozen=True)
+
+    members: tuple[PlumBlossomSupportMember, ...]
+    """The body nuclear, the use nuclear and the transformed use, in this order."""
+
+    @property
+    def body_support(self) -> tuple[TrigramRole, ...]:
+        """The trigrams that generate the body (生体)."""
+        return tuple(m.role for m in self.members if m.side in (SupportSide.BODY, SupportSide.BOTH))
+
+    @property
+    def use_support(self) -> tuple[TrigramRole, ...]:
+        """The trigrams that generate the use (生用)."""
+        return tuple(m.role for m in self.members if m.side in (SupportSide.USE, SupportSide.BOTH))
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return the support, ready for JSON."""
+        return {
+            "members": [member.to_dict() for member in self.members],
+            "body_support": [role.to_dict() for role in self.body_support],
+            "use_support": [role.to_dict() for role in self.use_support],
+        }
+
+
+_PARTY_SIDES = {
+    (True, True): PartySide.BOTH,
+    (True, False): PartySide.BODY,
+    (False, True): PartySide.USE,
+    (False, False): PartySide.NEITHER,
+}
+_SUPPORT_SIDES = {
+    (True, True): SupportSide.BOTH,
+    (True, False): SupportSide.BODY,
+    (False, True): SupportSide.USE,
+    (False, False): SupportSide.NEITHER,
+}
 
 
 def _vigor(strength: SeasonalStrength, declining: DecliningSeason) -> SeasonalVigor:
@@ -214,7 +287,8 @@ class PlumBlossomChart:
     transformed use (变卦). The body does not change, so the transformed hexagram has the body on its other side.
 
     With a month, the chart also gives the strength of each trigram by season (卦气旺衰). The parties of the body and
-    the use (体党, 用党) need no month. These are explainable facts: the chart makes no judgment of good or bad fortune.
+    the use (体党, 用党) and their support (生体, 生用) need no month. These are explainable facts: the chart makes no
+    judgment of good or bad fortune.
 
     Only the line statuses, the rules and the month are stored. The hexagrams and trigrams are derived from them, and
     each access creates new objects, so changing one does not change the chart. The images (类象), outside omens (外应)
@@ -224,8 +298,8 @@ class PlumBlossomChart:
     statuses: tuple[LineStatus, ...]
     """The six lines of the original hexagram (本卦), starting from the bottom. Exactly one of them changes."""
     rules: PlumBlossomRules = field(default_factory=PlumBlossomRules)
-    """The conventions where schools differ. The chart uses `PlumBlossomRules.pure_nuclear`,
-    `PlumBlossomRules.declining_season` and `PlumBlossomRules.party_relation`."""
+    """The conventions where schools differ. The chart uses `PlumBlossomRules.pure_nuclear` and
+    `PlumBlossomRules.declining_season`."""
     cast: PlumBlossomCast | None = None
     """The cast the chart was made from, or None for a chart made from a hexagram."""
     month: EarthlyBranch | None = None
@@ -365,31 +439,38 @@ class PlumBlossomChart:
 
     @property
     def parties(self) -> PlumBlossomParties:
-        """The parties of the body and the use (体党, 用党), by `PlumBlossomRules.party_relation`."""
+        """The parties of the body and the use (体党, 用党): the nuclear and transformed trigrams of the same phase."""
         body, use = self.body.phase, self.use.phase
-        relation = self.rules.party_relation
         members = []
         for role, trigram in self._trigrams()[2:]:
             phase = trigram.phase
-            with_body, with_use = _is_ally(phase, body, relation), _is_ally(phase, use, relation)
-            if with_body and with_use:
-                side = PartySide.BOTH
-            elif with_body:
-                side = PartySide.BODY
-            elif with_use:
-                side = PartySide.USE
-            else:
-                side = PartySide.NEITHER
             member = PlumBlossomPartyMember(
                 role=role,
                 trigram=trigram.name,
                 phase=phase,
                 body_relation=phase.relation_to(body),
                 use_relation=phase.relation_to(use),
-                side=side,
+                side=_PARTY_SIDES[(phase is body, phase is use)],
             )
             members.append(member)
         return PlumBlossomParties(members=tuple(members))
+
+    @property
+    def support(self) -> PlumBlossomSupport:
+        """The support of the body and the use: the nuclear and transformed trigrams whose phase generates the body
+        (生体) or the use (生用)."""
+        body, use = self.body.phase, self.use.phase
+        members = []
+        for role, trigram in self._trigrams()[2:]:
+            phase = trigram.phase
+            member = PlumBlossomSupportMember(
+                role=role,
+                trigram=trigram.name,
+                phase=phase,
+                side=_SUPPORT_SIDES[(phase.generates is body, phase.generates is use)],
+            )
+            members.append(member)
+        return PlumBlossomSupport(members=tuple(members))
 
     def to_dict(self) -> dict[str, Any]:
         """Return the chart, ready for JSON.
@@ -398,7 +479,8 @@ class PlumBlossomChart:
             dict[str, Any]: The hexagrams have their name, lines from the bottom and trigrams. Each trigram after
                 "body" has its "relation" to the body (比和, 生体, 体生, 克体 or 体克) and the "phase_relation" of its
                 phase to the body's. "month" is the month branch or None, "seasonal_qi" the strength of each trigram by
-                season or None without a month, and "parties" the parties of the body and the use.
+                season or None without a month, "parties" the parties of the body and the use, and "support" the
+                trigrams that generate the body or the use.
         """
         body_position, use_position = self.body_position, self.use_position
         return {
@@ -416,4 +498,5 @@ class PlumBlossomChart:
             "month": None if self.month is None else self.month.to_dict(),
             "seasonal_qi": None if (qi := self.seasonal_qi) is None else [item.to_dict() for item in qi],
             "parties": self.parties.to_dict(),
+            "support": self.support.to_dict(),
         }

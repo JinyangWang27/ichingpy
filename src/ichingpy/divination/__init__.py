@@ -7,13 +7,14 @@ from ichingpy.divination.plum_blossom_chart import (
     PlumBlossomParties,
     PlumBlossomPartyMember,
     PlumBlossomSeasonalQi,
+    PlumBlossomSupport,
+    PlumBlossomSupportMember,
 )
 from ichingpy.divination.plum_blossom_rules import (
     DayBoundary,
     DecliningSeason,
     LeapMonth,
     MonthBasis,
-    PartyRelation,
     PlumBlossomRules,
     PureNuclear,
     ThreeNumberLine,
@@ -68,9 +69,10 @@ __all__ = [
     "PlumBlossomChart",
     "PlumBlossomSeasonalQi",
     "PlumBlossomPartyMember",
+    "PlumBlossomSupport",
+    "PlumBlossomSupportMember",
     "PlumBlossomParties",
     "MonthBasis",
     "DecliningSeason",
-    "PartyRelation",
     "PureNuclear",
 ]
