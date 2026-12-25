@@ -76,8 +76,41 @@ chart.to_dict()  # ready for JSON
 
 A hexagram cast another way can also be charted, if it has exactly one moving line: body and use are not defined
 for more or fewer. The hexagrams and trigrams are made anew on each access, so changing one does not change the
-chart. The strength of the trigrams by season (卦气), 体党 and 用党, the images (类象), outside omens (外应) and timing
-(应期) are not included yet.
+chart. The images (类象), outside omens (外应) and timing (应期) are not included yet.
+
+## Strength by season and the parties (卦气旺衰与体党用党)
+`chart.seasonal_qi` gives the strength of the body, the use, the body nuclear, the use nuclear and the transformed use
+in the month of the cast: the strength of its phase (旺相休囚死) and whether 《梅花易数》 calls it flourishing (盛) or
+declining (衰). 体用总诀 says "体之卦气，宜盛不宜衰", with "盛者，如春震巽、秋乾兑、夏离、冬坎，四季之月坤艮是也". The
+month is the lunar month of a time cast by default (正月 is 寅, 十二月 is 丑); give `month` to `interpret()` for another
+month or for a number cast. Without a month, `seasonal_qi` is None.
+
+`chart.parties` gives the body's and the use's parties (体党, 用党) among the body nuclear, the use nuclear and the
+transformed use: "体党多而体势盛，用党多则体势衰。如卦体是金，而互变皆金，则是体之党多". Each member records how its
+phase relates to the body's and the use's, and `balance` says which party is larger. When both are the same size, the
+book gives no rule, so the balance is `PartyBalance.EVEN` and no side is chosen. The library makes no judgment of good
+or bad fortune.
+
+`chart.seasonal_qi` 给出体、用、体互、用互、变卦在月令中的旺相休囚死及书中所说的盛衰；`chart.parties` 给出体党、用党
+及每一卦与体用的生克依据，党数相当时不作判断。
+
+For 观梅占, in 十二月 (丑, an earth month):
+```python
+chart = icp.PlumBlossomDivinationEngine().interpret(cast)
+chart.month.label  # '丑'
+[(q.trigram, q.strength.label, q.vigor.label) for q in chart.seasonal_qi]
+# [('兑', '相', '不盛不衰'), ('离', '休', '不盛不衰'), ('乾', '相', '不盛不衰'), ('巽', '囚', '不盛不衰'), ('艮', '旺', '盛')]
+[(m.trigram, m.side.label) for m in chart.parties.members]  # [('乾', '体党'), ('巽', '非党'), ('艮', '非党')]
+chart.parties.balance.label  # '体党多'
+```
+
+The book's reading of 观梅占 counts the use nuclear 巽木, which generates the use 离火, with the use ("互中巽木，复生离火，
+则克体之卦气盛"). `PartyRelation.SAME_OR_GENERATING` counts such generating trigrams too:
+```python
+rules = icp.PlumBlossomRules(party_relation=icp.PartyRelation.SAME_OR_GENERATING)
+chart = icp.PlumBlossomDivinationEngine(rules).interpret(cast)
+[(m.trigram, m.side.label) for m in chart.parties.members]  # [('乾', '体党'), ('巽', '用党'), ('艮', '体党')]
+```
 
 ## Rules (规则)
 Where schools differ, `PlumBlossomRules` chooses:
@@ -90,6 +123,14 @@ Where schools differ, `PlumBlossomRules` chooses:
 | `three_number_line` | 总数取爻 | 第三数取爻 |
 | `numbers_add_hour` | `False` | `True` adds the hour branch number to the moving line |
 | `pure_nuclear` | 互其变卦 (乾为天 and 坤为地 take the nuclear hexagram of the transformed hexagram) | 乾坤自互 |
+| `month_basis` | 农历月 (the lunar month of the cast) | 节气月 (the month branch of the four pillars) |
+| `declining_season` | 受克为衰 (衰 is 死, as in 体用总诀) | 泄气为衰 (衰 is 休, as in 八卦旺衰) |
+| `party_relation` | 比和为党 (same phase only, as in 体用总诀) | 比和生扶为党 (also a phase that generates the side) |
+
+The book defines 衰 twice. 体用总诀 has "衰者，春坤艮、秋震巽、夏乾兑、冬离、四季之月坎是也", where the month overcomes the
+trigram (死). The list 八卦旺衰 has "乾、兑旺于秋，衰于冬；震、巽旺于春，衰于夏；坤、艮旺于四季，衰于秋", where the trigram
+generates the month (休). The book also does not say whether its seasons start with the lunar months or with the 节.
+Both month bases take the whole months 辰, 未, 戌 and 丑 as the earth months, not the last 18 days of each season.
 
 `Hexagram.from_datetime()` is a different method (八字起卦): it uses the branches of the four pillars, with the month
 branch and the 立春 year. It is unchanged.

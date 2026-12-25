@@ -91,6 +91,9 @@ nav:
                         - CastMethod: api/enum/cast_method.md
                         - TrigramPosition: api/enum/trigram_position.md
                         - BodyUseRelation: api/enum/body_use_relation.md
+                        - TrigramRole: api/enum/trigram_role.md
+                        - SeasonalVigor: api/enum/seasonal_vigor.md
+                        - PartySide and PartyBalance: api/enum/party.md
                 - Model:
                         - FourPillars: api/model/four_pillars.md
                         - Line: api/model/line.md
