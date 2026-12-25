@@ -3,9 +3,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ichingpy.enum.mixed_enum import MixEnum
+from ichingpy.enum.phase_relation import PhaseRelation
 
 if TYPE_CHECKING:
-    from ichingpy.enum.phase_relation import PhaseRelation
     from ichingpy.enum.seasonal_strength import SeasonalStrength
 
 # Class-level mapping for "generates", Enum does not allow for ClassVar...
@@ -69,8 +69,6 @@ class FivePhase(MixEnum):
         Returns:
             PhaseRelation: For example, `FivePhase.WOOD.relation_to(FivePhase.FIRE)` is `PhaseRelation.GENERATES`.
         """
-        from ichingpy.enum.phase_relation import PhaseRelation
-
         if self == other:
             return PhaseRelation.SAME
         if self.generates == other:
