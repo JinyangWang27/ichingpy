@@ -46,8 +46,8 @@ def sources(
 
 
 def expected(clashes: list[str], combinations: list[str]) -> str | None:
-    """六冲章 恒之豫 and 童试章: the clash is nearer (化冲), then 逢合. 千金赋: the combination is nearer (爻相合),
-    then 日月动爻冲克. The same distance has no name."""
+    """六冲章 恒之豫: the clash is nearer (化冲), then 逢合 (童试章 names 冲中逢合 without the clash's source).
+    千金赋: the combination is nearer (爻相合), then 日月动爻冲克. The same distance has no name."""
     if not (clashes and combinations):
         return None
     clash, combination = DISTANCE[clashes[0]], DISTANCE[combinations[0]]
@@ -92,7 +92,7 @@ def test_clash_and_combination_of_every_change(index: int, hexagram: tuple[str, 
 
 
 def test_heng_changing_into_yu_is_a_clash_met_by_a_combination() -> None:
-    # 《增删卜易》六冲章: 午月丙辰日占出外经商贸易得恒之豫. "此卦世爻酉金化卯相冲及反复之卦，幸辰日合之，冲中逢合，
+    # 《增删卜易》六冲章: 午月丙辰日占出外经商贸易得恒之豫. "世爻酉金，化卯相冲，乃反吟之卦。幸辰日合之，冲中逢合，
     # 又得戌土为财，暗动生世，虽则反复不常，却有财利。"
     names = "震巽"  # 雷风恒
     chart = icp.SixLinesDivinationEngine().interpret(

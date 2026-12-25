@@ -209,14 +209,15 @@ class SixLinesChartLine:
     void_kind: VoidKind | None = None
     """真空 or 假空 if the line is void, otherwise None. It is also None without both pillars.
 
-    《增删卜易》旬空章: "旺不为空，动不为空，有日建动爻生扶者不为空，动而化空……皆不为空。月破为空，有气不动亦为空……
+    《增删卜易》旬空章: "旺不为空，动不为空，动而化空……皆不为空，有日建动爻生扶者，亦不为空。月破为空，有气不动亦为空……
     真空为空。" A void line of the cast is 假空 if, in this order:
 
     1. it is changing (动不为空), otherwise
     2. the day clash fills it (冲实, 冲空则实), otherwise
     3. it is 真空 if the month breaks it (月破为空), otherwise
     4. it is 假空 if its strength is in `SixLinesRules.void_strong` (旺不为空), otherwise
-    5. it is 假空 if the day or another changing line generates it or has its phase (有日建动爻生扶者不为空), otherwise
+    5. it is 假空 if the day or another changing line generates it or has its phase (有日建动爻生扶者，亦不为空),
+       otherwise
     6. it is 真空 (有气不动亦为空, 真空为空).
 
     The text gives no order between the cases. Here a changing line or 冲实 outweighs 月破, and 月破 outweighs support.
@@ -508,15 +509,15 @@ class SixLinesChart:
     inner_outer_moving: bool | None = None
     """Whether both the inner and the outer trigram have a changing line (内外竞发). None for a transformed chart.
 
-    增删黄金策千金赋: "内外竞发，事必翻腾。"
+    增删黄金策千金赋: "内外竞发，事必翻腾。" (not checked against a source text).
     """
     chaotic_moving: bool | None = None
     """Whether the lines move in confusion (乱动). None for a transformed chart.
 
     增删黄金策千金赋, on "内外竞发": "卦中动爻少者，吉凶自有条理，容易剖断。若内卦外卦纷纷乱动，则吉凶不定……须再占一卦，
-    合而决之。" The book gives no number of lines, so 乱动 is a chart where both trigrams have a changing line and at
-    least `SixLinesRules.chaotic_moving_lines` lines change (by default 4, the fewest with which both trigrams always
-    move).
+    合而决之。" (not checked against a source text). The book gives no number of lines, so 乱动 is a chart where both
+    trigrams have a changing line and at least `SixLinesRules.chaotic_moving_lines` lines change (by default 4, the
+    fewest with which both trigrams always move).
     """
     useful_god: SixLinesUsefulGod | None = None
     """The useful god (用神), if one was asked for. None for a transformed chart."""

@@ -377,7 +377,7 @@ def supports(supporter: str, branch: str) -> bool:
 
 
 def expected_void_kind(branch: str, day: str, month: str, changing: bool, moving: str) -> str | None:
-    """旬空章: 动不为空; 冲空则实; 月破为空; 旺不为空; 有日建动爻生扶者不为空; otherwise 真空."""
+    """旬空章: 动不为空; 冲空则实; 月破为空; 旺不为空; 有日建动爻生扶者，亦不为空; otherwise 真空."""
     if branch not in void_branches(day):
         return None
     if changing or CLASHES[branch] == day[1]:

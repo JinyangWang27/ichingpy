@@ -862,10 +862,11 @@ class SixLinesDivinationEngine(DivinationEngineBase):
 
         With the default `SixLinesRules`, from 增删卜易:
 
-        - a static line that is void is filled (冲实). 日辰章: "爻遇旬空，日辰冲起而有用，谓之冲空则实。"
+        - a static line that is void is filled (冲实). 日辰章: "爻遇旬空，日辰冲起而为用，谓之冲空则实。"
         - a static line that is strong moves (暗动), and one that is weak is broken (日破). 暗动章:
           "静爻旺相，日辰冲之，为暗动……静爻休囚，日辰冲之，为日破。"
-        - a changing line that is weak is scattered (冲散). 动散章: "旺相者冲之不散，有气者冲之不散，休囚者间有冲散。"
+        - a changing line that is weak is scattered (冲散). 动散章:
+          "旺相者，冲之不散；有气者，冲之不散；休囚者，间有冲散……"
           A changing line is never void (动不为空), so a void changing line follows the same rule.
 
         Args:
@@ -908,7 +909,7 @@ class SixLinesDivinationEngine(DivinationEngineBase):
     ) -> VoidKind:
         """Return whether a void line of the cast is 真空 or 假空. The line must be void.
 
-        《增删卜易》旬空章: "旺不为空，动不为空，有日建动爻生扶者不为空……月破为空，有气不动亦为空……真空为空。"
+        《增删卜易》旬空章: "旺不为空，动不为空……有日建动爻生扶者，亦不为空。月破为空，有气不动亦为空……真空为空。"
         See `SixLinesChartLine.void_kind` for the order of the cases.
 
         Args:
@@ -926,7 +927,7 @@ class SixLinesDivinationEngine(DivinationEngineBase):
         if branch.phase.seasonal_strength(month_branch.phase) in self.rules.void_strong:  # 旺不为空
             return VoidKind.FALSE_VOID
         supporting = (branch.phase, branch.phase.generated_by)
-        if any(other.phase in supporting for other in (day_branch, *moving)):  # 有日建动爻生扶者不为空
+        if any(other.phase in supporting for other in (day_branch, *moving)):  # 有日建动爻生扶者，亦不为空
             return VoidKind.FALSE_VOID
         return VoidKind.TRUE_VOID  # 有气不动亦为空; 真空为空
 
