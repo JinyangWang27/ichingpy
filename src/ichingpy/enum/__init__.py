@@ -1,3 +1,4 @@
+from ichingpy.enum.body_use_relation import BodyUseRelation
 from ichingpy.enum.branch import EarthlyBranch
 from ichingpy.enum.cast_method import CastMethod
 from ichingpy.enum.change_relation import ChangeRelation
@@ -23,10 +24,12 @@ from ichingpy.enum.seasonal_strength import SeasonalStrength
 from ichingpy.enum.six_relative import SixRelative
 from ichingpy.enum.six_spirit import SixSpirit
 from ichingpy.enum.stem import HeavenlyStem
+from ichingpy.enum.trigram_position import TrigramPosition
 from ichingpy.enum.useful_source import UsefulOrigin, UsefulSource
 from ichingpy.enum.void_kind import VoidKind
 
 __all__ = [
+    "BodyUseRelation",
     "CastMethod",
     "ChangeRelation",
     "ClashCombination",
@@ -58,4 +61,5 @@ __all__ = [
     "UsefulOrigin",
     "UsefulSource",
     "VoidKind",
+    "TrigramPosition",
 ]

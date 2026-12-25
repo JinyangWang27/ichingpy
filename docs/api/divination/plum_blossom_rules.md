@@ -7,3 +7,5 @@
 ::: ichingpy.divination.plum_blossom_rules.DayBoundary
 
 ::: ichingpy.divination.plum_blossom_rules.ThreeNumberLine
+
+::: ichingpy.divination.plum_blossom_rules.PureNuclear

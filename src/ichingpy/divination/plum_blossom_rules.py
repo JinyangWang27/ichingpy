@@ -48,12 +48,25 @@ class ThreeNumberLine(MixEnum):
     """The third number alone, divided by 6, as many modern practitioners do."""
 
 
+class PureNuclear(MixEnum):
+    """Which nuclear hexagram (互卦) a chart of 乾为天 or 坤为地 uses.
+
+    The nuclear hexagram of 乾 is 乾 and that of 坤 is 坤, so it adds nothing to the original hexagram.
+    """
+
+    TRANSFORMED = 1, "互其变卦"
+    """Use the nuclear hexagram of the transformed hexagram (变卦), as 《梅花易数》 says: "乾坤无互，互其变卦"."""
+    ORIGINAL = 2, "乾坤自互"
+    """Use the nuclear hexagram of the original hexagram, as for any other hexagram."""
+
+
 class PlumBlossomRules(BaseModel):
     """The conventions of a Plum Blossom (梅花易数) cast where schools differ.
 
     By default the year is the lunar year, which begins at the lunar new year as in 《梅花易数》卷一 年月日时起例, a
     leap month counts as the month it repeats, and the day changes at 23:00 as for `FourPillars`. A number cast does
-    not add the hour, and the three-number cast takes the moving line from the sum of the three numbers.
+    not add the hour, and the three-number cast takes the moving line from the sum of the three numbers. A chart of
+    乾为天 or 坤为地 uses the nuclear hexagram of its transformed hexagram.
     """
 
     model_config = ConfigDict(frozen=True)
@@ -74,3 +87,5 @@ class PlumBlossomRules(BaseModel):
     (物数占: "以时数配作下卦。即以卦数并时数总除六取动爻"). It has no rule for numbers that someone reports, and two or
     three numbers already give both trigrams, so by default the hour is not added.
     """
+    pure_nuclear: PureNuclear = PureNuclear.TRANSFORMED
+    """Which nuclear hexagram (互卦) a chart of 乾为天 or 坤为地 uses."""

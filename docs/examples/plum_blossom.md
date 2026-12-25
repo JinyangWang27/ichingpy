@@ -1,4 +1,4 @@
-# Plum Blossom casting (梅花易数起卦)
+# Plum Blossom (梅花易数)
 
 `PlumBlossomCaster` casts a hexagram as in 《梅花易数》. It supports the time cast (年月日时起卦) and casts from two
 or three numbers. The other casts of the book, such as from characters (字占), sounds (声音占) or things seen
@@ -45,6 +45,40 @@ rules = icp.PlumBlossomRules(three_number_line=icp.ThreeNumberLine.THIRD)
 cast = icp.PlumBlossomCaster(rules).from_numbers(7, 5, 3)  # 艮 over 巽, moving line 3
 ```
 
+## Body and use (体用与生克)
+`PlumBlossomDivinationEngine` makes the chart of a cast: the original, nuclear and transformed hexagrams (本互变),
+the body and use trigrams (体用), and how each of the other trigrams relates to the body (比和, 生体, 体生, 克体,
+体克). The trigram with the moving line is the use (用卦) and the other is the body (体卦). The nuclear trigram on the
+body's side is the body nuclear (体互), the one on the use's side the use nuclear (用互), and the trigram of the
+transformed hexagram on the use's side the transformed use (变卦).
+
+`PlumBlossomDivinationEngine` 排出本卦、互卦、变卦，定体用，并给出用卦、体互、用互、变卦与体卦的五行生克。
+
+For 观梅占:
+```python
+cast = icp.PlumBlossomCaster().from_lunar(icp.EarthlyBranch.Chen, 12, 17, icp.EarthlyBranch.Shen)
+chart = icp.PlumBlossomDivinationEngine().interpret(cast)
+chart.body.name, chart.body.phase.label  # ('兑', '金')
+chart.use.name, chart.use_relation.label  # ('离', '克体')
+chart.body_nuclear.name, chart.body_nuclear_relation.label  # ('乾', '比和')
+chart.use_nuclear.name, chart.use_nuclear_relation.label  # ('巽', '体克')
+chart.transformed_use.name, chart.transformed_use_relation.label  # ('艮', '生体')
+chart.to_dict()  # ready for JSON
+```
+
+| Trigram | 观梅占 | Relation to the body |
+| --- | --- | --- |
+| `body` (体卦) | 兑金 | |
+| `use` (用卦) | 离火 | 克体 |
+| `body_nuclear` (体互) | 乾金 | 比和 |
+| `use_nuclear` (用互) | 巽木 | 体克 |
+| `transformed_use` (变卦) | 艮土 | 生体 |
+
+A hexagram cast another way can also be charted, if it has exactly one moving line: body and use are not defined
+for more or fewer. The hexagrams and trigrams are made anew on each access, so changing one does not change the
+chart. The strength of the trigrams by season (卦气), 体党 and 用党, the images (类象), outside omens (外应) and timing
+(应期) are not included yet.
+
 ## Rules (规则)
 Where schools differ, `PlumBlossomRules` chooses:
 
@@ -55,6 +89,7 @@ Where schools differ, `PlumBlossomRules` chooses:
 | `day_boundary` | 子初换日 (23:00, as for `FourPillars`) | 子正换日 (midnight) |
 | `three_number_line` | 总数取爻 | 第三数取爻 |
 | `numbers_add_hour` | `False` | `True` adds the hour branch number to the moving line |
+| `pure_nuclear` | 互其变卦 (乾为天 and 坤为地 take the nuclear hexagram of the transformed hexagram) | 乾坤自互 |
 
 `Hexagram.from_datetime()` is a different method (八字起卦): it uses the branches of the four pillars, with the month
 branch and the 立春 year. It is unchanged.
