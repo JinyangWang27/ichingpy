@@ -2,10 +2,18 @@ from ichingpy.divination.iching import IChingDivinationEngine
 from ichingpy.divination.iching_reading import IChingReading
 from ichingpy.divination.plum_blossom import PlumBlossomDivinationEngine
 from ichingpy.divination.plum_blossom_cast import PlumBlossomCast, PlumBlossomCaster
-from ichingpy.divination.plum_blossom_chart import PlumBlossomChart
+from ichingpy.divination.plum_blossom_chart import (
+    PlumBlossomChart,
+    PlumBlossomParties,
+    PlumBlossomPartyMember,
+    PlumBlossomSeasonalQi,
+)
 from ichingpy.divination.plum_blossom_rules import (
     DayBoundary,
+    DecliningSeason,
     LeapMonth,
+    MonthBasis,
+    PartyRelation,
     PlumBlossomRules,
     PureNuclear,
     ThreeNumberLine,
@@ -58,5 +66,11 @@ __all__ = [
     "ThreeNumberLine",
     "PlumBlossomDivinationEngine",
     "PlumBlossomChart",
+    "PlumBlossomSeasonalQi",
+    "PlumBlossomPartyMember",
+    "PlumBlossomParties",
+    "MonthBasis",
+    "DecliningSeason",
+    "PartyRelation",
     "PureNuclear",
 ]

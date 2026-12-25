@@ -15,16 +15,19 @@ from ichingpy.enum.hidden_emergence import HiddenEmergence, HiddenObstruction
 from ichingpy.enum.line_status import LineStatus
 from ichingpy.enum.lone_line import LoneLine
 from ichingpy.enum.mixed_enum import MixEnum
+from ichingpy.enum.party import PartyBalance, PartySide
 from ichingpy.enum.phase_relation import PhaseRelation
 from ichingpy.enum.progression import Progression
 from ichingpy.enum.recitation import Recitation
 from ichingpy.enum.role import HexagramRole
 from ichingpy.enum.rule_outcome import RuleOutcome, RuleResolution
 from ichingpy.enum.seasonal_strength import SeasonalStrength
+from ichingpy.enum.seasonal_vigor import SeasonalVigor
 from ichingpy.enum.six_relative import SixRelative
 from ichingpy.enum.six_spirit import SixSpirit
 from ichingpy.enum.stem import HeavenlyStem
 from ichingpy.enum.trigram_position import TrigramPosition
+from ichingpy.enum.trigram_role import TrigramRole
 from ichingpy.enum.useful_source import UsefulOrigin, UsefulSource
 from ichingpy.enum.void_kind import VoidKind
 
@@ -49,11 +52,14 @@ __all__ = [
     "LineStatus",
     "LoneLine",
     "MixEnum",
+    "PartyBalance",
+    "PartySide",
     "PhaseRelation",
     "Progression",
     "Recitation",
     "RelationSource",
     "SeasonalStrength",
+    "SeasonalVigor",
     "SixRelative",
     "SixSpirit",
     "RuleOutcome",
@@ -62,4 +68,5 @@ __all__ = [
     "UsefulSource",
     "VoidKind",
     "TrigramPosition",
+    "TrigramRole",
 ]
