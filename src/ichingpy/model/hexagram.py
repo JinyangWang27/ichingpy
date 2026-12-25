@@ -78,6 +78,20 @@ class Hexagram(BaseModel):
         lines = [line.get_transformed() if line.is_transform else Line(status=line.status) for line in self.lines]
         return Hexagram(inner=Trigram(lines=lines[:3]), outer=Trigram(lines=lines[3:]))
 
+    def get_nuclear(self) -> "Hexagram":
+        """Create the nuclear Hexagram (互卦) from the current lines.
+
+        The inner trigram is the 2nd to 4th lines and the outer trigram is the 3rd to 5th lines, counted from the
+        bottom. The lines are static lines of the same yin or yang, so the result has no changing lines, and it shares
+        no lines with this Hexagram. Interpretations are not included.
+        """
+        statuses = [LineStatus.STATIC_YANG if line.is_yang else LineStatus.STATIC_YIN for line in self.lines]
+        # The two trigrams overlap, so each position gets its own Line.
+        return Hexagram(
+            inner=Trigram(lines=[Line(status=status) for status in statuses[1:4]]),
+            outer=Trigram(lines=[Line(status=status) for status in statuses[2:5]]),
+        )
+
     @classmethod
     def from_lines(cls, lines: list[Line]) -> Self:
         """Create a new instance of the Hexagram class from a list of Lines."""

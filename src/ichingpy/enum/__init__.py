@@ -13,6 +13,7 @@ from ichingpy.enum.hidden_emergence import HiddenEmergence, HiddenObstruction
 from ichingpy.enum.line_status import LineStatus
 from ichingpy.enum.lone_line import LoneLine
 from ichingpy.enum.mixed_enum import MixEnum
+from ichingpy.enum.phase_relation import PhaseRelation
 from ichingpy.enum.progression import Progression
 from ichingpy.enum.recitation import Recitation
 from ichingpy.enum.role import HexagramRole
@@ -43,6 +44,7 @@ __all__ = [
     "LineStatus",
     "LoneLine",
     "MixEnum",
+    "PhaseRelation",
     "Progression",
     "Recitation",
     "RelationSource",
