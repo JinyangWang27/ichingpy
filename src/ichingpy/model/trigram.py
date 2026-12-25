@@ -5,7 +5,7 @@ from typing import Any, ClassVar, Self
 
 from pydantic import BaseModel, field_validator
 
-from ichingpy.enum import LineStatus
+from ichingpy.enum import FivePhase, LineStatus
 from ichingpy.enum.palace import Palace
 from ichingpy.model.interpretation.line.base import LineInterpretationBase
 from ichingpy.model.interpretation.trigram.base import TrigramInterpretationBase
@@ -78,6 +78,11 @@ class Trigram(BaseModel):
         # 返回先天卦数
         value = (self.value[0] % 2, self.value[1] % 2, self.value[2] % 2)
         return list(self.NAME_MAP.keys()).index(value) + 1
+
+    @property
+    def phase(self) -> FivePhase:
+        """The FivePhase of this trigram (经卦五行): 乾兑金, 离火, 震巽木, 坎水, 艮坤土."""
+        return Palace(self.pre_trigram_number).phase
 
     @classmethod
     def from_pre_trigram_number(cls, trigram_number: int) -> Self:

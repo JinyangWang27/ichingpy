@@ -73,6 +73,7 @@ nav:
                         - DayClash: api/enum/day_clash.md
                         - VoidKind: api/enum/void_kind.md
                         - GrowthStage: api/enum/growth_stage.md
+                        - PhaseRelation: api/enum/phase_relation.md
                         - ChangeRelation: api/enum/change_relation.md
                         - Progression: api/enum/progression.md
                         - Recitation: api/enum/recitation.md

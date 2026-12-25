@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from ichingpy.enum.mixed_enum import MixEnum
 
 if TYPE_CHECKING:
+    from ichingpy.enum.phase_relation import PhaseRelation
     from ichingpy.enum.seasonal_strength import SeasonalStrength
 
 # Class-level mapping for "generates", Enum does not allow for ClassVar...
@@ -58,6 +59,27 @@ class FivePhase(MixEnum):
         # Reverse the overcomes_mapping
         reverse_mapping = {v: k for k, v in OVERCOME_MAPPING.items()}
         return FivePhase[reverse_mapping[self.name]]
+
+    def relation_to(self, other: FivePhase) -> PhaseRelation:
+        """Return how this phase relates to `other` (比和, 我生, 生我, 我克 or 克我).
+
+        Args:
+            other: The phase to compare with.
+
+        Returns:
+            PhaseRelation: For example, `FivePhase.WOOD.relation_to(FivePhase.FIRE)` is `PhaseRelation.GENERATES`.
+        """
+        from ichingpy.enum.phase_relation import PhaseRelation
+
+        if self == other:
+            return PhaseRelation.SAME
+        if self.generates == other:
+            return PhaseRelation.GENERATES
+        if self.generated_by == other:
+            return PhaseRelation.GENERATED_BY
+        if self.overcomes == other:
+            return PhaseRelation.OVERCOMES
+        return PhaseRelation.OVERCOME_BY
 
     def seasonal_strength(self, month_phase: FivePhase) -> SeasonalStrength:
         """Return this phase's elemental strength for the given month phase.

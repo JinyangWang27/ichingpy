@@ -70,3 +70,14 @@ hexagram = icp.Hexagram.from_binary([1, 1, 1, 0, 0, 0])
 - 3: CHANGING_YANG, unbroken line, will change (老阳/太阳)
 
 See [LineStatus](../api/enum/line_status.md) for explanation of the numbers.
+## Nuclear hexagram (互卦)
+`get_nuclear()` takes the 2nd to 4th lines as the inner trigram and the 3rd to 5th lines as the outer trigram, counted from the bottom. Its lines are static.
+
+`get_nuclear()` 以二至四爻为内卦、三至五爻为外卦，得到互卦。互卦的爻都是静爻。
+```python
+hexagram = icp.Hexagram.from_binary([1, 2, 1, 1, 1, 2])  # 泽火革
+nuclear = hexagram.get_nuclear()
+nuclear.outer.name, nuclear.inner.name  # ('乾', '巽')，天风姤
+nuclear.inner.phase  # FivePhase.WOOD
+icp.FivePhase.FIRE.relation_to(icp.FivePhase.METAL)  # PhaseRelation.OVERCOMES (火克金)
+```
