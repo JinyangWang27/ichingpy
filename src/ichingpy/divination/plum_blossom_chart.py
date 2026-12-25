@@ -222,8 +222,8 @@ class PlumBlossomSupport(BaseModel):
     use nuclear 坤 has the phase of the use 艮 and also generates the body 兑 ("用互俱生体"). The book reads support on
     its own. In 观梅占 the use nuclear 巽木 strengthens the use that overcomes the body
     ("互中巽木，复生离火，则克体之卦气盛"; the Wikisource transcription has 复三起离火) and the transformed use helps
-    the body ("变为艮土，兑金得生"). In 少年有喜色占 it has "离为体，互变俱生之", and in 牡丹占 and 老人有忧色占, where nothing generates the body,
-    "卦中无生意" and "并无生气".
+    the body ("变为艮土，兑金得生"). In 少年有喜色占 it has "离为体，互变俱生之", and in 牡丹占 and 老人有忧色占,
+    where nothing generates the body, "卦中无生意" and "并无生气".
 
     The use trigram itself is not a member: how it relates to the body is `PlumBlossomChart.use_relation`. The book
     gives no rule for weighing the support of the body against that of the use, so the result has no balance, and the
