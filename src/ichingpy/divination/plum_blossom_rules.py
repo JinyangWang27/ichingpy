@@ -78,13 +78,13 @@ class MonthBasis(MixEnum):
 class DecliningSeason(MixEnum):
     """Which seasonal strength counts as declining (衰). Copies of the book differ: the Wikisource transcription
     defines 衰 as overcome by the month in 卷一 卦气衰, 体用总诀 and 衰旺论, while other online copies also have a list
-    八卦旺衰 where 衰 is generating the month."""
+    八卦旺衰 where 衰 is the trigram that generates the month."""
 
     OVERCOME_BY_SEASON = 1, "受克为衰"
     """衰 is 死, the month's phase overcoming the trigram's, as in 体用总诀:
     "衰者，春坤、艮，秋震、巽，夏乾兑，冬离，四季之月坎是也"."""
     GENERATES_SEASON = 2, "泄气为衰"
-    """衰 is 休, the trigram's phase generating the month's, as in the list 八卦旺衰 of other online copies:
+    """衰 is 休, the trigram's phase generating the month's, as in the list 八卦旺衰 in other online copies:
     "乾、兑旺于秋，衰于冬；震、巽旺于春，衰于夏；坤、艮旺于四季，衰于秋", and so on for 离 and 坎. The list is not in
     the Wikisource transcription."""
 

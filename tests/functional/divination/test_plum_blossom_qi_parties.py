@@ -61,7 +61,7 @@ def test_plum_viewing_seasonal_qi() -> None:
     assert [(q.role, q.trigram, q.phase, q.strength, q.vigor) for q in qi] == expected
     assert [q.vigor.label for q in qi] == ["不盛不衰", "不盛不衰", "不盛不衰", "不盛不衰", "盛"]
 
-    # By 八卦旺衰 of other online copies, 离 declines in the earth months (离旺于夏，衰于四季).
+    # By 八卦旺衰 in other online copies, 离 declines in the earth months (离旺于夏，衰于四季).
     resting = plum_viewing(RESTING).seasonal_qi
     assert resting is not None
     assert [q.vigor for q in resting] == [

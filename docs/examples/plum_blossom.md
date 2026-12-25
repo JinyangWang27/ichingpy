@@ -98,8 +98,8 @@ below.
 ## Strength by season, the parties and support (卦气旺衰、体党用党与生体生用)
 `chart.seasonal_qi` gives the strength of the body, the use, the body nuclear, the use nuclear and the transformed use
 in the month of the cast: the strength of its phase (旺相休囚死) and whether 《梅花易数》 calls it flourishing (盛) or
-declining (衰). 体用总诀 says "体之卦气宜盛不宜衰" (the Wikisource transcription punctuates "应体之卦气", taking the 应 of the
-clause before), with "盛者如春震、巽、秋乾、兑，夏离，冬坎，四季之月坤、艮是也". The
+declining (衰). 体用总诀 says "体之卦气宜盛不宜衰" (the Wikisource transcription punctuates "刻应变卦为事之终。应体之卦气"; the 应 is
+read here as ending the clause before, 变卦为事之终应), with "盛者如春震、巽、秋乾、兑，夏离，冬坎，四季之月坤、艮是也". The
 month is the lunar month of a time cast by default (正月 is 寅, 十二月 is 丑); give `month` to `interpret()` for another
 month or for a number cast. Without a month, `seasonal_qi` is None.
 
@@ -282,13 +282,14 @@ Where schools differ, `PlumBlossomRules` chooses:
 | `numbers_add_hour` | `False` | `True` adds the hour branch number to the moving line |
 | `pure_nuclear` | 互其变卦 (乾为天 and 坤为地 take the nuclear hexagram of the transformed hexagram) | 乾坤自互 |
 | `month_basis` | 农历月 (the lunar month of the cast) | 节气月 (the month branch of the four pillars) |
-| `declining_season` | 受克为衰 (衰 is 死, as in 体用总诀) | 泄气为衰 (衰 is 休, as in a list 八卦旺衰 of other copies) |
+| `declining_season` | 受克为衰 (衰 is 死, as in 体用总诀) | 泄气为衰 (衰 is 休, as in the list 八卦旺衰 in other online copies) |
 | `timing_branches` | 五行取支 (the branches of the trigram's phase, as in 克应之诀) | 卦位取支 (the branches of the trigram's direction, as in 时序) |
 
 In the Wikisource transcription 衰 is always the trigram that the month overcomes (死): 体用总诀 has
 "衰者，春坤、艮，秋震、巽，夏乾兑，冬离，四季之月坎是也", and 卷一 卦气衰 and 衰旺论 list the same trigrams. Other online copies
 have a list 八卦旺衰, "乾、兑旺于秋，衰于冬；震、巽旺于春，衰于夏；坤、艮旺于四季，衰于秋", where the trigram generates the
-month (休). It is not in the Wikisource transcription, and `GENERATES_SEASON` follows it. The book also does not say whether its seasons start with the lunar months or with the 节.
+month (休). It is not in the Wikisource transcription, and `GENERATES_SEASON` follows it.
+The book also does not say whether its seasons start with the lunar months or with the 节.
 Both month bases take the whole months 辰, 未, 戌 and 丑 as the earth months, not the last 18 days of each season.
 
 `Hexagram.from_datetime()` is a different method (八字起卦): it uses the branches of the four pillars, with the month
