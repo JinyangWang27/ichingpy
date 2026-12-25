@@ -71,6 +71,8 @@ nav:
                         - LineStatus: api/enum/line_status.md
                         - SeasonalStrength: api/enum/seasonal_strength.md
                         - SixSpirit: api/enum/six_spirit.md
+                        - SixRelative: api/enum/six_relative.md
+                        - HexagramRole: api/enum/hexagram_role.md
                         - DayClash: api/enum/day_clash.md
                         - VoidKind: api/enum/void_kind.md
                         - GrowthStage: api/enum/growth_stage.md

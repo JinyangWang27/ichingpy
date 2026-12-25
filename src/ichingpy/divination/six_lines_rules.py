@@ -11,7 +11,8 @@ class VoidDayClash(MixEnum):
     FILLED = 1, "冲实"
     """The clash fills the void: 冲实, whatever the line's strength.
 
-    《增删卜易》日辰章: "爻遇旬空，日辰冲起而有用，谓之冲空则实。" 《易冒》日冲章: "空爻遇冲谓之实。"
+    《增删卜易》日辰章: "爻遇旬空，日辰冲起而为用，谓之冲空则实。"
+    《易冒》日冲章: "空爻遇冲谓之实。" (not checked against a source text).
     """
     BY_STRENGTH = 2, "论旺衰"
     """The void line is treated like any other static line: 暗动 if strong, 日破 if weak."""
@@ -26,13 +27,13 @@ class ScatterRule(MixEnum):
     """Only a weak line is scattered, with weak decided as for 日破 (`SixLinesRules.strong` and
     `SixLinesRules.month_break_is_weak`).
 
-    《增删卜易》动散章: "旺相者冲之不散，有气者冲之不散，休囚者间有冲散，亦千百中之一二也。" 野鹤 found that even a weak
+    《增删卜易》动散章: "旺相者冲之不散，有气者冲之不散，休囚者间有冲散，亦千百中之一二耳。" 野鹤 found that even a weak
     line is rarely scattered, so the mark means the line can be scattered. Use `NEVER` to follow that strictly.
     """
     EXCEPT_MONTH_BRANCH = 2, "非月建者散"
     """Every changing line is scattered unless its branch is the month branch.
 
-    《易冒》日冲章: "动爻遇日辰相冲，苟非月建，则谓之散。"
+    《易冒》日冲章: "动爻遇日辰相冲，苟非月建，则谓之散。" (not checked against a source text).
     """
     NEVER = 3, "不散"
     """No changing line is scattered."""
@@ -109,6 +110,12 @@ class SixLinesRules(BaseModel):
     useful god that appears twice (两现) the strong, changing, unbroken, not void and unhurt line is taken, and a useful
     god that no line has is the day, the month, or else the hidden line. A chart moves in confusion (乱动) when both
     trigrams have a changing line and at least four lines change.
+
+    Quotations of 《增删卜易》 in this library follow the online transcription of 劝学网 (quanxue.cn), whose base text
+    is the 1941 Shanghai 锦章书局 edition 《考证增删卜易》. Online copies differ from each other in places and may
+    differ from print; some docstrings give the reading of another online copy where it differs. Quotations of
+    《卜筮正宗》 were checked against an online transcription of its 反吟卦定例. Quotations of 《易冒》 and of
+    增删黄金策千金赋 are not checked against a source text.
     """
 
     model_config = ConfigDict(frozen=True)
@@ -126,7 +133,7 @@ class SixLinesRules(BaseModel):
     """What the day clash does to a void static line (旬空). The day can clash a void branch only on the days with
     stem 戊 or 己.
 
-    The default, `VoidDayClash.FILLED`, follows 《增删卜易》日辰章: "爻遇旬空，日辰冲起而有用，谓之冲空则实。"
+    The default, `VoidDayClash.FILLED`, follows 《增删卜易》日辰章: "爻遇旬空，日辰冲起而为用，谓之冲空则实。"
     """
     scatter: ScatterRule = ScatterRule.WEAK
     """Which changing lines the day clash scatters (冲散). The default, `ScatterRule.WEAK`, follows
@@ -160,7 +167,8 @@ class SixLinesRules(BaseModel):
     chaotic_moving_lines: int = Field(default=4, ge=2, le=6)
     """The fewest changing lines that make a chart move in confusion (乱动), when both trigrams have one.
 
-    增删黄金策千金赋: "卦中动爻少者，吉凶自有条理，容易剖断。若内卦外卦纷纷乱动，则吉凶不定。" The book gives no number.
+    增删黄金策千金赋: "卦中动爻少者，吉凶自有条理，容易剖断。若内卦外卦纷纷乱动，则吉凶不定。"
+    (not checked against a source text). The book gives no number.
     The default, 4, is the fewest with which both trigrams always have a changing line, wherever the lines are. Use 2
     to count every chart where both trigrams move (内外竞发) as 乱动.
     """

@@ -92,7 +92,7 @@ def test_clash_and_combination_of_every_change(index: int, hexagram: tuple[str, 
 
 
 def test_heng_changing_into_yu_is_a_clash_met_by_a_combination() -> None:
-    # 《增删卜易》六冲章: 午月丙辰日占出外经商贸易得恒之豫. "此卦世爻酉金化卯相冲及反复之卦，幸辰日合之，冲中逢合，
+    # 《增删卜易》六冲章: 午月丙辰日占出外经商贸易得恒之豫. "世爻酉金，化卯相冲，乃反吟之卦。幸辰日合之，冲中逢合，
     # 又得戌土为财，暗动生世，虽则反复不常，却有财利。"
     names = "震巽"  # 雷风恒
     chart = icp.SixLinesDivinationEngine().interpret(
