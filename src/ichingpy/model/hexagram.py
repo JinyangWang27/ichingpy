@@ -85,8 +85,12 @@ class Hexagram(BaseModel):
         bottom. The lines are static lines of the same yin or yang, so the result has no changing lines, and it shares
         no lines with this Hexagram. Interpretations are not included.
         """
-        lines = [Line(status=LineStatus.STATIC_YANG if line.is_yang else LineStatus.STATIC_YIN) for line in self.lines]
-        return Hexagram(inner=Trigram(lines=lines[1:4]), outer=Trigram(lines=lines[2:5]))
+        statuses = [LineStatus.STATIC_YANG if line.is_yang else LineStatus.STATIC_YIN for line in self.lines]
+        # The two trigrams overlap, so each position gets its own Line.
+        return Hexagram(
+            inner=Trigram(lines=[Line(status=status) for status in statuses[1:4]]),
+            outer=Trigram(lines=[Line(status=status) for status in statuses[2:5]]),
+        )
 
     @classmethod
     def from_lines(cls, lines: list[Line]) -> Self:

@@ -101,6 +101,10 @@ def test_nuclear_ignores_changing_lines() -> None:
     assert (nuclear.outer.name, nuclear.inner.name) == ("乾", "巽")
     assert nuclear.values == [2, 1, 1, 1, 1, 1]
     assert all(nuclear_line is not line for nuclear_line in nuclear.lines for line in hexagram.lines)
+    # The trigrams overlap, but each position has its own Line.
+    assert len({id(line) for line in nuclear.lines}) == 6
+    nuclear.lines[1].status = LineStatus.CHANGING_YANG
+    assert [line.is_transform for line in nuclear.lines] == [False, True, False, False, False, False]
     # The transformed hexagram is 泽山咸.
     transformed = hexagram.get_transformed()
     assert (transformed.outer.name, transformed.inner.name) == ("兑", "艮")
