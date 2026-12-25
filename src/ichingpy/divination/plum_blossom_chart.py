@@ -7,12 +7,14 @@ from ichingpy.calendar import get_sexagenary_year_month
 from ichingpy.divination.iching import load_iching_texts
 from ichingpy.divination.plum_blossom_cast import PlumBlossomCast
 from ichingpy.divination.plum_blossom_images import TrigramImage
+from ichingpy.divination.plum_blossom_omens import PlumBlossomOmen, PlumBlossomOmenReading
 from ichingpy.divination.plum_blossom_rules import (
     DecliningSeason,
     MonthBasis,
     PlumBlossomRules,
     PureNuclear,
 )
+from ichingpy.divination.plum_blossom_timing import TIMING_STAGES, PlumBlossomTiming, PlumBlossomTimingQi, qi_branches
 from ichingpy.enum.body_use_relation import BodyUseRelation
 from ichingpy.enum.branch import EarthlyBranch
 from ichingpy.enum.cast_method import CastMethod
@@ -21,6 +23,7 @@ from ichingpy.enum.language import Language
 from ichingpy.enum.line_status import LineStatus
 from ichingpy.enum.party import PartyBalance, PartySide
 from ichingpy.enum.phase_relation import PhaseRelation
+from ichingpy.enum.posture import Posture
 from ichingpy.enum.seasonal_strength import SeasonalStrength
 from ichingpy.enum.seasonal_vigor import SeasonalVigor
 from ichingpy.enum.support import SupportSide
@@ -291,10 +294,13 @@ class PlumBlossomChart:
     the use (体党, 用党) and their support (生体, 生用) need no month. These are explainable facts: the chart makes no
     judgment of good or bad fortune.
 
-    Only the line statuses, the rules and the month are stored. The hexagrams and trigrams are derived from them, and
-    each access creates new objects, so changing one does not change the chart. `images` gives the images of the five
-    trigrams (类象) as the book lists them, without choosing one. Outside omens (外应) and timing (应期) are not
-    included.
+    Outside omens (外应) met during the cast can be given: `omen_readings` gives how each relates to the body.
+    `timing` gives the counts and the times the book reads the timing of the outcome (应期) from, with the posture of
+    the one who casts if given.
+
+    Only the line statuses, the rules, the month, the omens and the posture are stored. The hexagrams and trigrams are
+    derived from them, and each access creates new objects, so changing one does not change the chart. `images` gives
+    the images of the five trigrams (类象) as the book lists them, without choosing one.
     """
 
     statuses: tuple[LineStatus, ...]
@@ -307,6 +313,10 @@ class PlumBlossomChart:
     month: EarthlyBranch | None = None
     """The month branch that sets the strength by season (卦气), or None for no month. `PlumBlossomDivinationEngine`
     takes it from a time cast by `PlumBlossomRules.month_basis` unless a month is given."""
+    omens: tuple[PlumBlossomOmen, ...] = ()
+    """The outside omens (外应) met during the cast, in the order given."""
+    posture: Posture | None = None
+    """What the one who casts was doing (行, 立, 坐 and so on), for the timing of the outcome, or None if not given."""
 
     def __post_init__(self) -> None:
         if len(self.statuses) != 6:
@@ -484,6 +494,50 @@ class PlumBlossomChart:
         """
         return {role: TrigramImage.of(trigram) for role, trigram in self._trigrams()}
 
+    @property
+    def omen_readings(self) -> tuple[PlumBlossomOmenReading, ...]:
+        """The outside omens (外应) and how the phase of each relates to the body, in the order given."""
+        body = self.body.phase
+        return tuple(
+            PlumBlossomOmenReading(omen=omen, relation=BodyUseRelation.of(body, omen.phase)) for omen in self.omens
+        )
+
+    @property
+    def whole_chart_total(self) -> int:
+        """The whole chart total (全卦之数): the sum of the 先天 numbers of the upper and lower trigrams of the
+        original, nuclear and transformed hexagrams. See `PlumBlossomTiming`."""
+        hexagrams = (self.original, self.nuclear, self.transformed)
+        return sum(h.outer.pre_trigram_number + h.inner.pre_trigram_number for h in hexagrams)
+
+    @property
+    def timing(self) -> PlumBlossomTiming:
+        """The timing of the outcome (应期): the cast total by posture, the whole chart total and the times of the qi
+        of each trigram, by `PlumBlossomRules.timing_branches`."""
+        basis = self.rules.timing_branches
+        qi = []
+        for role, trigram in self._trigrams():
+            is_body = role is TrigramRole.BODY
+            item = PlumBlossomTimingQi(
+                role=role,
+                trigram=trigram.name,
+                phase=trigram.phase,
+                number=trigram.pre_trigram_number,
+                relation=None if is_body else BodyUseRelation.of(self.body.phase, trigram.phase),
+                stage=TIMING_STAGES.get(role),
+                branches=qi_branches(trigram, basis),
+            )
+            qi.append(item)
+        total = None if self.cast is None else self.cast.total
+        factor = None if self.posture is None else self.posture.factor
+        return PlumBlossomTiming(
+            cast_total=total,
+            posture=self.posture,
+            cast_count=None if total is None or factor is None else total * factor,
+            whole_chart_total=self.whole_chart_total,
+            branch_basis=basis,
+            qi=tuple(qi),
+        )
+
     def to_dict(self, *, images: bool = False) -> dict[str, Any]:
         """Return the chart, ready for JSON.
 
@@ -496,7 +550,8 @@ class PlumBlossomChart:
                 "body" has its "relation" to the body (比和, 生体, 体生, 克体 or 体克) and the "phase_relation" of its
                 phase to the body's. "month" is the month branch or None, "seasonal_qi" the strength of each trigram by
                 season or None without a month, "parties" the parties of the body and the use, and "support" the
-                trigrams that generate the body or the use. With `images`, "images" lists each role with the images
+                trigrams that generate the body or the use, "omens" the outside omens with their relation to the
+                body, and "timing" the timing of the outcome. With `images`, "images" lists each role with the images
                 of its trigram.
         """
         body_position, use_position = self.body_position, self.use_position
@@ -516,6 +571,8 @@ class PlumBlossomChart:
             "seasonal_qi": None if (qi := self.seasonal_qi) is None else [item.to_dict() for item in qi],
             "parties": self.parties.to_dict(),
             "support": self.support.to_dict(),
+            "omens": [reading.to_dict() for reading in self.omen_readings],
+            "timing": self.timing.to_dict(),
         }
         if images:
             result["images"] = [{"role": role.to_dict(), **image.to_dict()} for role, image in self.images.items()]

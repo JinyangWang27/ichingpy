@@ -150,6 +150,87 @@ split at 、 and 。 outside parentheses, empty items are dropped, and doubtful 
 book lists no 动物 for 坎 and no 姓字 for 艮, so `get()` returns an empty tuple for them. The text is Chinese only,
 whatever the display language. The book ends the list with "右万物之象，庶事之多不止于此。占者宜各以其类而推之耳".
 
+## Outside omens (外应)
+An outside omen is something met during the cast, read by its trigram or its phase and related to the body like a
+further use trigram. 《梅花易数》卷三 占卜十应诀: "外应者，外卦之应也。占卜之际，偶见外物之来者，即看其物属何卦。如火
+得离、水得坎之类……并看其卦与体卦生克比和之理，以决吉凶". Which trigram a thing belongs to is the reader's call;
+`TrigramImage` lists the book's images. A colour has a phase only ("五色不论卦象").
+
+`PlumBlossomOmen` records an omen as observed: its kind (`OmenKind`: 外应, 天时, 地理, 人事, 方卦, 动物, 静物, 声音,
+五色, 日应), what it was, its trigram or phase, whether it came toward the one who casts or went away (向背), whether
+it moved (动静) and whether it was the real thing or only its form (真生真克). `chart.omen_readings` gives how each
+omen relates to the body. The book reads the rest so, and the library makes no judgment from it:
+
+- 向背: "其克体之卦，器物方来，其祸将至，去则祸散。其生体之卦，器物方来则吉，去则吉已过矣。其他应兆皆然".
+- 动静: "动而吉者，应吉之速；动而凶者，应凶之速；不动而应者，吉凶之末见也" (末 in the Wikisource transcription,
+  likely 未).
+- 真生真克: "真火能克金，形色则不能克", and a lamp is real fire but slight: "微细而轻，小不利耳".
+
+`PlumBlossomOmen` 记录外应：种类、所见之物、所属之卦或五行、向背、动静、真形。`chart.omen_readings` 给出每个外应与体卦的
+生克比和，不作吉凶判断。
+
+```python
+omens = [
+    icp.PlumBlossomOmen.of("乾", kind=icp.OmenKind.PERSON, thing="老人", bearing=icp.OmenBearing.APPROACHING, moving=True),
+    icp.PlumBlossomOmen(phase=icp.FivePhase.WATER, kind=icp.OmenKind.COLOUR, thing="黑衣"),
+]
+chart = icp.PlumBlossomDivinationEngine().interpret(cast, omens=omens)  # 姤之巽, 巽 is the body
+[(r.omen.thing, r.relation.label) for r in chart.omen_readings]  # [('老人', '克体'), ('黑衣', '生体')]
+```
+
+Not covered: omens read by what they say rather than by a trigram (言语, 写字, and signs such as "鸦报灾，鹊报喜"), and
+the rule of 复明方卦之应 that a direction which overcomes a trigram is not counted for it ("震、巽之方，不论坤、艮").
+With no omen the chart is read from the hexagrams alone, as 静占 says: "凡占在静室，无所闻见，则无外卦，即不论外卦".
+
+## Timing of the outcome (应期)
+`chart.timing` gives the counts and the times the book reads the timing from. They are candidates, each with its
+rule, not one answer. The counts have no unit: the book counts days for what passes soon and months or years for
+what lasts ("远者，以全卦之数为年期；近者，以全卦之数为月期。又近者，以全卦为日期也").
+
+- `cast_total`: the cast total (成卦之数), and `cast_count` for the posture of the one who casts (端法):
+  "行则应速，以逐成卦之数，中分而取其半也。坐则事应迟，当倍其成卦之数而定之也。立则半迟半速，止以成卦之数定之可也".
+  `Posture` gives 1/2 for 行, 1 for 立 and 2 for 坐; the book gives no number for 走 and 卧 ("走则愈速，卧则愈迟"). In
+  老人有忧色占 the total is 10 and the old man was met on the road, so five days. The other examples count the total
+  itself (少年 17, 牛 21, 鸡 10, 枯枝 10), although 枯枝坠地占 was cast while walking ("偶行至中途").
+- `whole_chart_total`: the whole chart total (全卦之数), for lasting things such as a house. The book does not define
+  it, but its three houses fit the sum of the 先天 numbers of the six trigrams of the original, nuclear and
+  transformed hexagrams: 井之升 29 years, 丰之震 22, 益之中孚 31.
+- `qi`: the branches of the days, months and years of each trigram's qi (卦气之日) with its relation to the body:
+  "看卦中有生体之卦，则事应于生体卦气之日；有克体之卦，则事败于克体卦气之日". `number` is its 先天 number, for the days
+  a trigram that overcomes the body holds a good matter back ("若乾克体，阻一日，兑克体，阻二日之类推之").
+- `stage`: the use at once, the nuclear trigrams in the middle, the transformed use at the end
+  ("用为占之即应，互为中间之应，变为事占之终应").
+
+`chart.timing` 给出成卦之数（按行立坐）、全卦之数、各卦卦气所值地支及其与体卦的生克、用互变的先后。只列候选和依据，
+不定单一应期，年月日由读者按事之久暂选取。
+
+```python
+rules = icp.PlumBlossomRules(numbers_add_hour=True)
+cast = icp.PlumBlossomCaster(rules).from_numbers(1, 5, hour=icp.EarthlyBranch.Mao)  # 老人有忧色占
+chart = icp.PlumBlossomDivinationEngine().interpret(cast, posture=icp.Posture.WALKING)
+chart.timing.cast_total, chart.timing.cast_count  # (10, Fraction(5, 1))
+[(q.trigram, q.relation and q.relation.label, "".join(b.label for b in q.branches)) for q in chart.timing.qi]
+# [('巽', None, '寅卯'), ('乾', '克体', '申酉'), ('乾', '克体', '申酉'), ('乾', '克体', '申酉'), ('巽', '比和', '寅卯')]
+```
+
+For 井之升, the house of the 田 family (屋宅之占诀), the whole chart total is 29, and the branches match the book's
+"亥子水年月日，当有进益" for the use 坎, "寅卯年当大快意，比和之气也" for the body 巽, and its warning for 兑:
+
+```python
+third = icp.PlumBlossomRules(three_number_line=icp.ThreeNumberLine.THIRD)
+hexagram = icp.PlumBlossomCaster(third).from_numbers(6, 5, 5).hexagram  # 井, line 5 moving
+chart = icp.PlumBlossomDivinationEngine().interpret(hexagram)
+chart.whole_chart_total  # 29
+[(q.trigram, q.relation and q.relation.label, "".join(b.label for b in q.branches)) for q in chart.timing.qi]
+# [('巽', None, '寅卯'), ('坎', '生体', '亥子'), ('兑', '克体', '申酉'), ('离', '体生', '巳午'), ('坤', '体克', '辰戌丑未')]
+```
+
+The book names the branches of a trigram's qi in two ways. 克应之诀 reads them by phase ("看卦中有坤、艮，则断其辰、
+戌、丑、未之土月日"), and 占卦诀 by the trigram ("于八卦时序类决其日时"); 屋宅之占诀 has "酉年月日" for 兑 but "亥子水
+年月日" for 坎. `PlumBlossomRules.timing_branches` chooses, by phase by default. For 观梅占 and 牡丹占 the book reads the
+time from the trigrams rather than a count ("午时者，离明之象", from the transformed use 离 of 姤之鼎), so the library
+does not pick one count or one time: it lists them.
+
 ## Rules (规则)
 Where schools differ, `PlumBlossomRules` chooses:
 
@@ -163,6 +244,7 @@ Where schools differ, `PlumBlossomRules` chooses:
 | `pure_nuclear` | 互其变卦 (乾为天 and 坤为地 take the nuclear hexagram of the transformed hexagram) | 乾坤自互 |
 | `month_basis` | 农历月 (the lunar month of the cast) | 节气月 (the month branch of the four pillars) |
 | `declining_season` | 受克为衰 (衰 is 死, as in 体用总诀) | 泄气为衰 (衰 is 休, as in 八卦旺衰) |
+| `timing_branches` | 五行取支 (the branches of the trigram's phase, as in 克应之诀) | 卦位取支 (the branches of the trigram's direction, as in 时序) |
 
 The book defines 衰 twice. 体用总诀 has "衰者，春坤艮、秋震巽、夏乾兑、冬离、四季之月坎是也", where the month overcomes the
 trigram (死). The list 八卦旺衰 has "乾、兑旺于秋，衰于冬；震、巽旺于春，衰于夏；坤、艮旺于四季，衰于秋", where the trigram

@@ -71,11 +71,23 @@ class PlumBlossomCast(BaseModel):
         lines[self.moving_line - 1] = lines[self.moving_line - 1].transform()
         return Hexagram.from_lines(lines=lines)
 
+    @property
+    def total(self) -> int:
+        """The cast total (成卦之数): the sum of the numbers of the cast and of the added hour, if any.
+
+        For a time cast it is the year, the month, the day and the hour, the total that 观梅占 divides by 6 for the
+        moving line ("又上下总四十三数，以六除"). For a cast from a thing and a direction with the hour added it is the
+        number of the timing in 老人有忧色占 ("以乾一巽五之数，加卯时四数，总十数"). With
+        `ThreeNumberLine.THIRD` the moving line comes from the third number alone, but the total is still the sum.
+        """
+        return sum(self.numbers) + (0 if self.added_hour is None else self.added_hour.value)
+
     def to_dict(self) -> dict[str, Any]:
         """Return the cast and its hexagram, ready for JSON."""
         return {
             "method": self.method.to_dict(),
             "numbers": list(self.numbers),
+            "total": self.total,
             "upper": self.upper_trigram.to_dict(),
             "lower": self.lower_trigram.to_dict(),
             "moving_line": self.moving_line,

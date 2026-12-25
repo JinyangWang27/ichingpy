@@ -3,8 +3,8 @@
 The passages are quoted from the Wikisource transcription of the book, converted to simplified characters, the same
 text as `data/plum_blossom_images_zh.json`. Where the book reads the chart, the test checks the facts it rests on:
 the hexagrams, body and use, the relations to the body, the strength by season, the parties and support, and the
-images (类象) it names. The book's judgments of good or bad fortune and its timing (应期) are not tested, since the
-library makes neither.
+images (类象) it names. The book's judgments of good or bad fortune are not tested, since the library makes none.
+The facts of its timing (应期) are tested in `test_plum_blossom_omens_timing.py`.
 
 The examples cast from what is seen or heard (后天) take the thing as the upper trigram, the direction as the lower
 trigram, and the moving line from the sum of both numbers and the hour: "以物为上卦，方位为下卦，合物卦之数与方卦之数
