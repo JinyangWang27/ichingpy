@@ -17,9 +17,10 @@ Features
 2. Converting a datetime to Four Pillars (八字), using exact solar terms
 3. Arithmetic operations on Heavenly Stems and Earthly Branches (干支)
 4. I-Ching readings (解卦), with the judgement chosen by the number of changing lines
-5. Six Lines charts (六爻排盘), with relatives, roles, spirits, void lines, hidden lines (伏神), strengths in the month, month breaks (月破), the day clash (暗动, 日破, 冲实, 冲散) and void lines that really count (真空, 假空), and the useful god (用神) with its 元神, 忌神 and 仇神, 两现 and whether a hidden line can come out (飞伏)
-6. Export to JSON with `to_dict()`
-7. Chinese and English display. The English I-Ching texts are James Legge's public-domain translation (1882).
+5. Six Lines charts (六爻排盘), with relatives, roles, spirits, void lines, hidden lines (伏神), strengths in the month, month breaks (月破), the day clash (暗动, 日破, 冲实, 冲散) and void lines that really count (真空, 假空), the useful god (用神) with its 元神, 忌神 and 仇神, 两现 and whether a hidden line can come out (飞伏), changes (回头生克, 进神退神, 反吟伏吟), 六冲 and 六合, clashes and combinations (合起, 合绊, 冲中逢合, 合处逢冲), 三合局, the stages of growth (十二长生), and 独发, 独静 and 乱动
+6. Plum Blossom charts (梅花易数): casts from the time, from numbers or from a thing and its direction, body and use (体用) with the nuclear and transformed trigrams, the strength by season (卦气旺衰), the parties and support (体党用党, 生体生用), the trigram images (八卦类象), outside omens (外应) and the counts and days for the timing (应期)
+7. Export to JSON with `to_dict()`
+8. Chinese and English display. The English I-Ching texts are James Legge's public-domain translation (1882).
 
 ## Installation
 

@@ -92,12 +92,14 @@ chart.to_dict()  # ready for JSON
 
 A hexagram cast another way can also be charted, if it has exactly one moving line: body and use are not defined
 for more or fewer. The hexagrams and trigrams are made anew on each access, so changing one does not change the
-chart. The images (类象) are below; outside omens (外应) and timing (应期) are not included yet.
+chart. The strength by season, the parties, the images (类象), the outside omens (外应) and the timing (应期) are
+below.
 
 ## Strength by season, the parties and support (卦气旺衰、体党用党与生体生用)
 `chart.seasonal_qi` gives the strength of the body, the use, the body nuclear, the use nuclear and the transformed use
 in the month of the cast: the strength of its phase (旺相休囚死) and whether 《梅花易数》 calls it flourishing (盛) or
-declining (衰). 体用总诀 says "体之卦气，宜盛不宜衰", with "盛者，如春震巽、秋乾兑、夏离、冬坎，四季之月坤艮是也". The
+declining (衰). 体用总诀 says "体之卦气宜盛不宜衰" (the Wikisource transcription punctuates "应体之卦气", taking the 应 of the
+clause before), with "盛者如春震、巽、秋乾、兑，夏离，冬坎，四季之月坤、艮是也". The
 month is the lunar month of a time cast by default (正月 is 寅, 十二月 is 丑); give `month` to `interpret()` for another
 month or for a number cast. Without a month, `seasonal_qi` is None.
 
@@ -123,7 +125,8 @@ chart.parties.balance.label  # '体党多'
 `chart.support` gives the trigrams among the same three whose phase generates the body (生体) or the use (生用).
 The book keeps this apart from the parties: a party has the same phase ("如卦体是金，而互变皆金，则是体之党多"), while
 its examples speak of generating trigrams on their own. In 观梅占 the use nuclear 巽木 strengthens the use 离火, which
-overcomes the body ("互中巽木，复生离火，则克体之卦气盛"; the Wikisource transcription has 复三起离火), and the transformed use 艮土 helps the body ("变为艮土，兑金得生").
+overcomes the body ("互中巽木，复三起离火，则克体之卦气盛"; other online copies read 复生离火 for 复三起离火), and
+the transformed use 艮土 helps the body ("变为艮土，兑金得生").
 In 西林寺牌额占 the use nuclear 坤 is in the use's party and still generates the body ("用互俱生体"). There is no
 balance of support: 体用论 counts the trigrams that generate the body ("生体多者则愈吉"), so `body_support` can be
 counted, together with `use_relation` for the use itself, but the book gives no rule for weighing the support of the body against that of the use.
@@ -279,12 +282,13 @@ Where schools differ, `PlumBlossomRules` chooses:
 | `numbers_add_hour` | `False` | `True` adds the hour branch number to the moving line |
 | `pure_nuclear` | 互其变卦 (乾为天 and 坤为地 take the nuclear hexagram of the transformed hexagram) | 乾坤自互 |
 | `month_basis` | 农历月 (the lunar month of the cast) | 节气月 (the month branch of the four pillars) |
-| `declining_season` | 受克为衰 (衰 is 死, as in 体用总诀) | 泄气为衰 (衰 is 休, as in 八卦旺衰) |
+| `declining_season` | 受克为衰 (衰 is 死, as in 体用总诀) | 泄气为衰 (衰 is 休, as in a list 八卦旺衰 of other copies) |
 | `timing_branches` | 五行取支 (the branches of the trigram's phase, as in 克应之诀) | 卦位取支 (the branches of the trigram's direction, as in 时序) |
 
-The book defines 衰 twice. 体用总诀 has "衰者，春坤艮、秋震巽、夏乾兑、冬离、四季之月坎是也", where the month overcomes the
-trigram (死). The list 八卦旺衰 has "乾、兑旺于秋，衰于冬；震、巽旺于春，衰于夏；坤、艮旺于四季，衰于秋", where the trigram
-generates the month (休). The book also does not say whether its seasons start with the lunar months or with the 节.
+In the Wikisource transcription 衰 is always the trigram that the month overcomes (死): 体用总诀 has
+"衰者，春坤、艮，秋震、巽，夏乾兑，冬离，四季之月坎是也", and 卷一 卦气衰 and 衰旺论 list the same trigrams. Other online copies
+have a list 八卦旺衰, "乾、兑旺于秋，衰于冬；震、巽旺于春，衰于夏；坤、艮旺于四季，衰于秋", where the trigram generates the
+month (休). It is not in the Wikisource transcription, and `GENERATES_SEASON` follows it. The book also does not say whether its seasons start with the lunar months or with the 节.
 Both month bases take the whole months 辰, 未, 戌 and 丑 as the earth months, not the last 18 days of each season.
 
 `Hexagram.from_datetime()` is a different method (八字起卦): it uses the branches of the four pillars, with the month

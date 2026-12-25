@@ -230,7 +230,7 @@ class PlumBlossomSupport(BaseModel):
     Support is not a party (党), which 体用总诀 limits to the same phase, and a trigram can be both: in 西林寺牌额占 the
     use nuclear 坤 has the phase of the use 艮 and also generates the body 兑 ("用互俱生体"). The book reads support on
     its own. In 观梅占 the use nuclear 巽木 strengthens the use that overcomes the body
-    ("互中巽木，复生离火，则克体之卦气盛"; the Wikisource transcription has 复三起离火) and the transformed use helps
+    ("互中巽木，复三起离火，则克体之卦气盛"; other online copies read 复生离火) and the transformed use helps
     the body ("变为艮土，兑金得生"). In 少年有喜色占 it has "离为体，互变俱生之", and in 牡丹占 and 老人有忧色占,
     where nothing generates the body, "卦中无生意" and "并无生气".
 
@@ -439,7 +439,7 @@ class PlumBlossomChart:
         """The strength by season (卦气旺衰) of the body, the use, the body nuclear, the use nuclear and the transformed
         use, in this order, or None without a month.
 
-        《梅花易数》体用总诀: "体之卦气，宜盛不宜衰". The month's phase is that of its branch, so 辰, 未, 戌 and 丑 are
+        《梅花易数》体用总诀: "体之卦气宜盛不宜衰". The month's phase is that of its branch, so 辰, 未, 戌 and 丑 are
         the earth months (四季之月). Each trigram has its strength (旺相休囚死) and whether the book calls it 盛 or 衰,
         by `PlumBlossomRules.declining_season`.
         """

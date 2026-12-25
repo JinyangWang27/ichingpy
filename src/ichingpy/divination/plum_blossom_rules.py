@@ -42,7 +42,8 @@ class ThreeNumberLine(MixEnum):
     """The sum of the three numbers, divided by 6.
 
     《梅花易数》 has no rule for numbers that someone reports, so this follows its rule for characters and names,
-    which take the moving line from the total: "又合二卦总数取爻", "姓为上卦，名为下卦，总数取动爻".
+    which take the moving line from the total: 一字占至十一字占 "又合二卦总数取爻". Other online copies also have
+    "姓为上卦，名为下卦，总数取动爻" for names, which is not in the Wikisource transcription.
     """
     THIRD = 2, "第三数取爻"
     """The third number alone, divided by 6, as many modern practitioners do."""
@@ -75,14 +76,17 @@ class MonthBasis(MixEnum):
 
 
 class DecliningSeason(MixEnum):
-    """Which seasonal strength counts as declining (衰). The book defines 衰 in two places, and they differ."""
+    """Which seasonal strength counts as declining (衰). Copies of the book differ: the Wikisource transcription
+    defines 衰 as overcome by the month in 卷一 卦气衰, 体用总诀 and 衰旺论, while other online copies also have a list
+    八卦旺衰 where 衰 is generating the month."""
 
     OVERCOME_BY_SEASON = 1, "受克为衰"
     """衰 is 死, the month's phase overcoming the trigram's, as in 体用总诀:
-    "衰者，春坤艮、秋震巽、夏乾兑、冬离、四季之月坎是也"."""
+    "衰者，春坤、艮，秋震、巽，夏乾兑，冬离，四季之月坎是也"."""
     GENERATES_SEASON = 2, "泄气为衰"
-    """衰 is 休, the trigram's phase generating the month's, as in the list 八卦旺衰:
-    "乾、兑旺于秋，衰于冬；震、巽旺于春，衰于夏；坤、艮旺于四季，衰于秋", and so on for 离 and 坎."""
+    """衰 is 休, the trigram's phase generating the month's, as in the list 八卦旺衰 of other online copies:
+    "乾、兑旺于秋，衰于冬；震、巽旺于春，衰于夏；坤、艮旺于四季，衰于秋", and so on for 离 and 坎. The list is not in
+    the Wikisource transcription."""
 
 
 class TimingBranches(MixEnum):

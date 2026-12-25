@@ -9,7 +9,7 @@ class SeasonalVigor(MixEnum):
     """
 
     FLOURISHING = 1, "盛"
-    """The trigram has the phase of the month (旺): "盛者，如春震巽、秋乾兑、夏离、冬坎，四季之月坤艮是也"."""
+    """The trigram has the phase of the month (旺): "盛者如春震、巽、秋乾、兑，夏离，冬坎，四季之月坤、艮是也"."""
     DECLINING = 2, "衰"
     """The trigram is declining, by `PlumBlossomRules.declining_season`."""
     NEITHER = 3, "不盛不衰"
