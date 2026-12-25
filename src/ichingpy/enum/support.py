@@ -8,8 +8,8 @@ class SupportSide(MixEnum):
     Support here is generation only (生体, 生用), not 生扶 in the wider sense that also counts the same phase
     (比扶): a trigram of the same phase is a party member (党), given by `PartySide`. 《梅花易数》体用总诀 counts only
     a trigram of the same phase in a party ("如卦体是金，而互变皆金，则是体之党多"), and its examples speak of a
-    generating trigram separately: 观梅占 has "互中巽木，复生离火，则克体之卦气盛" and "变为艮土，兑金得生", and
-    西林寺牌额占 has "用互俱生体" though the use nuclear 坤 is also of the use's phase.
+    generating trigram separately: 观梅占 has "互中巽木，复生离火，则克体之卦气盛" (复三起离火 in the Wikisource
+    transcription) and "变为艮土，兑金得生", and 西林寺牌额占 has "用互俱生体" though the use nuclear 坤 is also of the use's phase.
     """
 
     BODY = 1, "生体"

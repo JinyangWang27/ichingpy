@@ -243,7 +243,7 @@ def test_plum_viewing() -> None:
     """观梅占: "右兑金为体，离火克之。互中巽木，复三起离火，则克体之卦气盛。兑为少女，因知女子之被伤，而互中巽木，
     又逢乾金兑金克之，则巽木被伤，而巽为股，故有伤股之应。幸变为艮土，兑金得生".
 
-    The xbxxsy.cn online copy quoted in `PlumBlossomSupport` reads "复生离火" for "复三起离火". The use nuclear 巽木
+    Other online copies, quoted in `PlumBlossomSupport`, read "复生离火" for "复三起离火". The use nuclear 巽木
     generates the use 离火 (生用): that is the 盛 of "克体之卦气盛", not a strength by season, since in 十二月 (丑, an
     earth month) 离 is 休 and 巽 is 囚. The metal of 乾 and 兑 overcomes 巽, and the transformed use 艮土 generates the
     body (生体). By season, only 艮 is flourishing (盛).
