@@ -14,7 +14,13 @@ from ichingpy.divination.plum_blossom_rules import (
     PlumBlossomRules,
     PureNuclear,
 )
-from ichingpy.divination.plum_blossom_timing import TIMING_STAGES, PlumBlossomTiming, PlumBlossomTimingQi, qi_branches
+from ichingpy.divination.plum_blossom_timing import (
+    PHASE_STEMS,
+    TIMING_STAGES,
+    PlumBlossomTiming,
+    PlumBlossomTimingQi,
+    qi_branches,
+)
 from ichingpy.enum.body_use_relation import BodyUseRelation
 from ichingpy.enum.branch import EarthlyBranch
 from ichingpy.enum.cast_method import CastMethod
@@ -306,8 +312,8 @@ class PlumBlossomChart:
     statuses: tuple[LineStatus, ...]
     """The six lines of the original hexagram (本卦), starting from the bottom. Exactly one of them changes."""
     rules: PlumBlossomRules = field(default_factory=PlumBlossomRules)
-    """The conventions where schools differ. The chart uses `PlumBlossomRules.pure_nuclear` and
-    `PlumBlossomRules.declining_season`."""
+    """The conventions where schools differ. The chart uses `PlumBlossomRules.pure_nuclear`,
+    `PlumBlossomRules.declining_season` and `PlumBlossomRules.timing_branches`."""
     cast: PlumBlossomCast | None = None
     """The cast the chart was made from, or None for a chart made from a hexagram."""
     month: EarthlyBranch | None = None
@@ -326,6 +332,10 @@ class PlumBlossomChart:
             raise ValueError(f"Body and use (体用) need exactly one moving line, not {moving}")
         if self.cast is not None and tuple(line.status for line in self.cast.hexagram.lines) != self.statuses:
             raise ValueError("The lines of the chart are not those of its cast")
+        omens = tuple(self.omens)
+        if not all(isinstance(omen, PlumBlossomOmen) for omen in omens):
+            raise TypeError("The omens must be PlumBlossomOmen objects")
+        object.__setattr__(self, "omens", omens)
 
     @property
     def moving_line(self) -> int:
@@ -525,14 +535,13 @@ class PlumBlossomChart:
                 relation=None if is_body else BodyUseRelation.of(self.body.phase, trigram.phase),
                 stage=TIMING_STAGES.get(role),
                 branches=qi_branches(trigram, basis),
+                stems=PHASE_STEMS[trigram.phase],
             )
             qi.append(item)
-        total = None if self.cast is None else self.cast.total
-        factor = None if self.posture is None else self.posture.factor
         return PlumBlossomTiming(
-            cast_total=total,
+            cast_total=None if self.cast is None else self.cast.total,
+            hour_added=self.cast is not None and self.cast.added_hour is not None,
             posture=self.posture,
-            cast_count=None if total is None or factor is None else total * factor,
             whole_chart_total=self.whole_chart_total,
             branch_basis=basis,
             qi=tuple(qi),

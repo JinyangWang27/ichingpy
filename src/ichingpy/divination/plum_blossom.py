@@ -37,13 +37,15 @@ class PlumBlossomDivinationEngine(DivinationEngineBase):
             source (PlumBlossomCast | Hexagram): A Plum Blossom cast, or a hexagram cast another way.
             month (EarthlyBranch | None): The month branch for the strength by season (卦气). Without it, a time cast
                 gives its month by `PlumBlossomRules.month_basis`, and any other source has no month.
-            omens (Iterable[PlumBlossomOmen]): The outside omens (外应) met during the cast.
+            omens (Iterable[PlumBlossomOmen]): The outside omens (外应) met during the cast, such as a list. A single
+                omen must be in a list too.
             posture (Posture | None): What the one who casts was doing (行, 立, 坐 and so on), for the timing of the
                 outcome (应期).
 
         Raises:
             ValueError: If the hexagram does not have exactly one moving line, since body and use (体用) are only
                 defined for one.
+            TypeError: If an omen is not a `PlumBlossomOmen`.
         """
         if isinstance(source, PlumBlossomCast):
             statuses = tuple(line.status for line in source.hexagram.lines)

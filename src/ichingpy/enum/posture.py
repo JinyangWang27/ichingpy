@@ -10,7 +10,8 @@ class Posture(MixEnum):
     《梅花易数》卷一 老人有忧色占 (端法占例): "又凡占卜，克应之期看自己之动静，以决事之迟速，故行则应速，以逐成卦之数，
     中分而取其半也。坐则事应迟，当倍其成卦之数而定之也。立则半迟半速，止以成卦之数定之可也。" 卷二 动静 adds two more:
     "坐则应迟，行则应速，走则愈速，卧则愈迟", with no number for them. `factor` gives the multiple of the cast total
-    (成卦之数) where the book gives one.
+    (成卦之数) where the book gives one. 卷二 先天后天论 applies it to a cast from a thing or a direction with the hour
+    added (后天): "后天则以卦数加时数，总之而分行卧坐立之迟速，以为事应之期".
     """
 
     WALKING = 1, "行"

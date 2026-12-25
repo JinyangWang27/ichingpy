@@ -15,6 +15,7 @@ from ichingpy import (
     BodyUseRelation,
     EarthlyBranch,
     FivePhase,
+    HeavenlyStem,
     Hexagram,
     OmenBearing,
     OmenForce,
@@ -25,6 +26,7 @@ from ichingpy import (
     PlumBlossomOmen,
     PlumBlossomRules,
     Posture,
+    PureNuclear,
     ThreeNumberLine,
     TimingBranches,
     TimingStage,
@@ -138,8 +140,19 @@ def test_posture(posture: Posture | None, count: Fraction | None) -> None:
     chart = seen(GEN, LI, B.Wu, posture)
     assert chart.timing.cast_total == 17
     assert chart.timing.cast_count == count
-    expected = None if count is None else (int(count) if count.denominator == 1 else str(count))
-    assert chart.timing.to_dict()["cast_count"] == expected
+    assert chart.timing.to_dict()["cast_count"] == (None if count is None else str(count))
+
+
+def test_posture_only_for_casts_with_the_hour() -> None:
+    """先天后天论: "后天则以卦数加时数，总之而分行卧坐立之迟速，以为事应之期", while
+    "先天之卦，定事应之期，则取之卦气"."""
+    plum = PlumBlossomCaster().from_lunar(B.Chen, 12, 17, B.Shen)
+    chart = PlumBlossomDivinationEngine().interpret(plum, posture=Posture.WALKING)
+    assert (chart.timing.cast_total, chart.timing.hour_added, chart.timing.cast_count) == (43, False, None)
+    numbers = PlumBlossomCaster().from_numbers(7, 8)
+    chart = PlumBlossomDivinationEngine().interpret(numbers, posture=Posture.SITTING)
+    assert (chart.timing.cast_total, chart.timing.hour_added, chart.timing.cast_count) == (15, False, None)
+    assert seen(QIAN, XUN, B.Mao, Posture.SITTING).timing.hour_added is True
 
 
 def test_posture_factors() -> None:
@@ -158,30 +171,37 @@ def test_no_cast_total_from_a_hexagram() -> None:
 # 一十六，得四，震为上卦；又加午时，七数，总二十七数，去三八二十四，得三，离为下卦".
 
 
+def house_cast_total(surname_strokes: int) -> int:
+    """The cast total of 起卦加数例: the year, the month, the day, the strokes of the surname and the hour."""
+    return 3 + 12 + 1 + surname_strokes + 7
+
+
 def house(surname_strokes: int) -> PlumBlossomChart:
     """The house of a family cast from 寅年十二月初一日午时 with the strokes of its surname, as 起卦加数例 does it."""
-    upper_total = 3 + 12 + 1 + surname_strokes
-    lower_total = upper_total + 7
+    lower_total = house_cast_total(surname_strokes)
+    upper_total = lower_total - 7
     upper, lower, moving = (upper_total - 1) % 8 + 1, (lower_total - 1) % 8 + 1, (lower_total - 1) % 6 + 1
     return chart_of(upper, lower, moving)
 
 
 @pytest.mark.parametrize(
-    "surname, strokes, hexagrams, nuclear, total",
+    "surname, strokes, hexagrams, nuclear, total, cast_total",
     [
         # "其田姓加以田字六画，得水风井，变升，互见离、兑", "二十九年后，此屋当毁。盖二十九年者，全卦之成数也"
-        ("田", 6, ("井", "升"), {"离", "兑"}, 29),
-        # "得豐变震，互见兑、巽" (the moving line is the third: "余三为初爻" in the transcription),
+        ("田", 6, ("井", "升"), {"离", "兑"}, 29, 29),
+        # "得丰变震，互见兑、巽" (the moving line is the third: "余三为初爻" in the transcription),
         # "二十二年复为火所焚"
-        ("王", 4, ("丰", "震"), {"兑", "巽"}, 22),
+        ("王", 4, ("丰", "震"), {"兑", "巽"}, 22, 27),
         # "其韩姓加入二十一画之数，得益变中孚，互见艮、坤", "三十一年之后，遇申酉年，此居当毁"
-        ("韩", 21, ("益", "中孚"), {"艮", "坤"}, 31),
+        ("韩", 21, ("益", "中孚"), {"艮", "坤"}, 31, 44),
     ],
 )
 def test_house_whole_chart_total(
-    surname: str, strokes: int, hexagrams: tuple[str, str], nuclear: set[str], total: int
+    surname: str, strokes: int, hexagrams: tuple[str, str], nuclear: set[str], total: int, cast_total: int
 ) -> None:
+    """The cast totals are 29, 27 and 44: only the whole chart total fits all three houses."""
     chart = house(strokes)
+    assert house_cast_total(strokes) == cast_total
     assert (hexagram_name(chart.original), hexagram_name(chart.transformed)) == hexagrams
     assert {chart.nuclear.outer.name, chart.nuclear.inner.name} == nuclear
     assert chart.whole_chart_total == total
@@ -249,6 +269,29 @@ def test_obstruction_days() -> None:
     by_dui = chart_of(DUI, ZHEN, 6)  # 随, the use 兑 above the body 震
     assert [(q.trigram, q.number) for q in by_qian.timing.with_relation(BodyUseRelation.OVERCOMES)][0] == ("乾", 1)
     assert [(q.trigram, q.number) for q in by_dui.timing.with_relation(BodyUseRelation.OVERCOMES)][0] == ("兑", 2)
+
+
+def test_pure_whole_chart_total() -> None:
+    """For 乾为天 the nuclear hexagram follows `PlumBlossomRules.pure_nuclear`, and so does the whole chart total."""
+    transformed = chart_of(QIAN, QIAN, 3)  # 乾之履, nuclear of 履 is 家人 (巽, 离)
+    assert transformed.whole_chart_total == 1 + 1 + 5 + 3 + 1 + 2
+    original = chart_of(QIAN, QIAN, 3, PlumBlossomRules(pure_nuclear=PureNuclear.ORIGINAL))
+    assert original.whole_chart_total == 1 + 1 + 1 + 1 + 1 + 2
+
+
+def test_stems() -> None:
+    """先天后天论: "如乾、兑则应如庚、辛及申金之日……如震、巽当应于甲、乙及支木之日"."""
+    chart = chart_of(QIAN, ZHEN, 6)
+    assert [s.label for s in chart.timing.qi[0].stems] == ["甲", "乙"]
+    assert [s.label for s in chart.timing.qi[1].stems] == ["庚", "辛"]
+    stems = {q.phase: "".join(s.label for s in q.stems) for n in range(1, 9) for q in chart_of(n, n, 1).timing.qi}
+    assert stems == {
+        FivePhase.WOOD: "甲乙",
+        FivePhase.FIRE: "丙丁",
+        FivePhase.EARTH: "戊己",
+        FivePhase.METAL: "庚辛",
+        FivePhase.WATER: "壬癸",
+    }
 
 
 def test_stages() -> None:
@@ -328,9 +371,9 @@ def test_omens_inside_and_outside(body: int, omen: PlumBlossomOmen, relation: Bo
 
 
 def test_weather_omens() -> None:
-    """复明天时之应: "晴霽日中，为离之时，坤、兑为体则吉。雨雪为坎之时，震、巽为体则吉，离为体则不吉"."""
+    """复明天时之应: "晴霁日中，为离之时，坤、兑为体则吉。雨雪为坎之时，震、巽为体则吉，离为体则不吉"."""
     rain = PlumBlossomOmen.of("坎", kind=OmenKind.WEATHER, thing="雨")
-    sun = PlumBlossomOmen.of(Palace.FIRE, kind=OmenKind.WEATHER, thing="晴")
+    sun = PlumBlossomOmen.of(Trigram.from_pre_trigram_number(LI), kind=OmenKind.WEATHER, thing="晴")
     wood = PlumBlossomDivinationEngine().interpret(hexagram_of(KUN, ZHEN, 6), omens=(rain, sun))
     fire = PlumBlossomDivinationEngine().interpret(hexagram_of(KUN, LI, 6), omens=(rain, sun))
     earth = PlumBlossomDivinationEngine().interpret(hexagram_of(QIAN, KUN, 6), omens=(rain, sun))
@@ -340,9 +383,9 @@ def test_weather_omens() -> None:
 
 
 def test_omen_of() -> None:
-    assert PlumBlossomOmen.of("乾").trigram is Palace.HEAVEN
-    assert PlumBlossomOmen.of(Palace.EARTH).phase is FivePhase.EARTH
-    assert PlumBlossomOmen.of(Trigram.from_pre_trigram_number(LI)).trigram is Palace.FIRE
+    assert PlumBlossomOmen.of("乾").trigram == "乾"
+    assert PlumBlossomOmen.of("坤").phase is FivePhase.EARTH
+    assert PlumBlossomOmen.of(Trigram.from_pre_trigram_number(LI)).trigram == "离"
     omen = PlumBlossomOmen.of(
         "乾", thing="马", kind=OmenKind.ANIMAL, bearing=OmenBearing.APPROACHING, moving=True, force=OmenForce.REAL
     )
@@ -356,7 +399,21 @@ def test_omen_of() -> None:
     with pytest.raises(ValueError, match="not the name of a trigram"):
         PlumBlossomOmen.of("天")
     with pytest.raises(ValueError, match="phase of 乾"):
-        PlumBlossomOmen(phase=FivePhase.WOOD, trigram=Palace.HEAVEN)
+        PlumBlossomOmen(phase=FivePhase.WOOD, trigram="乾")
+    with pytest.raises(ValueError, match="not the name of a trigram"):
+        PlumBlossomOmen(phase=FivePhase.WOOD, trigram="木")
+
+
+def test_omens_are_checked() -> None:
+    hexagram = hexagram_of(KUN, ZHEN, 6)
+    omen = PlumBlossomOmen.of("乾")
+    with pytest.raises(TypeError, match="PlumBlossomOmen"):
+        PlumBlossomDivinationEngine().interpret(hexagram, omens=omen)  # type: ignore[arg-type]
+    with pytest.raises(TypeError, match="PlumBlossomOmen"):
+        PlumBlossomDivinationEngine().interpret(hexagram, omens="乾")  # type: ignore[arg-type]
+    chart = PlumBlossomChart(statuses=tuple(line.status for line in hexagram.lines), omens=[omen])  # type: ignore[arg-type]
+    assert chart.omens == (omen,)
+    hash(chart)
 
 
 def test_colour_has_a_phase_only() -> None:
@@ -402,7 +459,7 @@ def test_timing_to_dict() -> None:
     chart = seen(QIAN, XUN, B.Mao, Posture.WALKING)
     data = chart.to_dict()["timing"]
     assert data["cast_total"] == 10
-    assert data["cast_count"] == 5
+    assert data["cast_count"] == "5"
     assert data["posture"] == Posture.WALKING.to_dict()
     assert data["whole_chart_total"] == chart.whole_chart_total
     assert data["branch_basis"] == TimingBranches.BY_PHASE.to_dict()
@@ -414,8 +471,10 @@ def test_timing_to_dict() -> None:
         "relation": None,
         "stage": None,
         "branches": [B.Yin.to_dict(), B.Mao.to_dict()],
+        "stems": [HeavenlyStem.Jia.to_dict(), HeavenlyStem.Yi.to_dict()],
     }
     assert data["qi"][1]["stage"] == TimingStage.IMMEDIATE.to_dict()
     assert data["qi"][1]["relation"] == BodyUseRelation.OVERCOMES.to_dict()
     none = chart_of(QIAN, XUN, 4).to_dict()["timing"]
     assert none["cast_total"] is None and none["cast_count"] is None and none["posture"] is None
+    assert none["hour_added"] is False

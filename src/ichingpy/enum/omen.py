@@ -20,7 +20,10 @@ class OmenKind(MixEnum):
     PERSON = 4, "人事"
     """A person met, by the trigram of the person: "老人为乾，老妇为坤，少男为艮，少女为兑"."""
     DIRECTION = 5, "方卦"
-    """The direction of the one who comes to ask (方应): "看来占之人在何方位上"."""
+    """The direction of the one who comes to ask (方应): "看来占之人在何方位上". The relation to the body is that of
+    占卜十应诀 ("宜生体卦，又宜与体比和"). 十应目论 also reads the direction against the use trigram ("而以用卦参详")
+    and for the strength of a trigram that comes from it ("水从坤、艮来，则坎之卦气衰"), which the library does not
+    give."""
     ANIMAL = 6, "动物"
     """An animal, by its trigram: "乾为马，坤为牛，震为龙，巽为鸡，坎为豕，离为雉，艮为狗，兑为羊"."""
     OBJECT = 7, "静物"
@@ -58,6 +61,7 @@ class OmenForce(MixEnum):
     REAL = 1, "真"
     """The real thing, such as the fire of a stove or a kiln (炉中火，窑灶之火) or a sharp blade (快刀锐刃)."""
     FORM = 2, "形色"
-    """Only the colour or the shape of the thing, which does not act: "形色则不能克"."""
+    """Only the colour or the shape of the thing, which acts only lightly and cannot overcome: "形色则不能克",
+    "能克则不吉，不能克则不顺而已", and for water by colour "终忌而不深害也"."""
     SLIGHT = 3, "微"
     """The real thing, but slight, which acts a little: "微细而轻，小不利耳"."""

@@ -9,10 +9,7 @@ from ichingpy.enum.palace import Palace
 from ichingpy.model.trigram import Trigram
 
 
-def _palace(trigram: Trigram | Palace | str) -> Palace:
-    if isinstance(trigram, Palace):
-        return trigram
-    name = trigram.name if isinstance(trigram, Trigram) else trigram
+def _palace(name: str) -> Palace:
     palace = next((p for p in Palace if p.label == name), None)
     if palace is None:
         raise ValueError(f"{name!r} is not the name of a trigram")
@@ -29,8 +26,8 @@ class PlumBlossomOmen(BaseModel):
     The bearing (向背), whether the omen moves (动静) and its force (真生真克) are recorded as observed. The book reads
     them so: what an approaching omen brings is still to come, and what a leaving one brings has passed (向背);
     "动而吉者，应吉之速；动而凶者，应凶之速；不动而应者，吉凶之末见也" (体用动静之诀; the Wikisource transcription has
-    末, likely 未); a real thing acts in full, its form or colour does not, and a slight one a little (体用生克之诀).
-    The library makes no judgment from them.
+    末, likely 未); a real thing acts in full, its form or colour only lightly, and a slight one a little
+    (体用生克之诀). The library makes no judgment from them.
 
     With no omen, the chart is read from the hexagrams alone, as 静占 says:
     "凡占在静室，无所闻见，则无外卦，即不论外卦".
@@ -40,8 +37,8 @@ class PlumBlossomOmen(BaseModel):
 
     phase: FivePhase
     """The phase of the omen."""
-    trigram: Palace | None = None
-    """The trigram of the omen, if it has one. Its phase must be `phase`."""
+    trigram: str | None = None
+    """The name of the trigram of the omen, such as 乾, if it has one. Its phase must be `phase`."""
     kind: OmenKind = OmenKind.OUTSIDE
     """What kind of omen it is."""
     thing: str = ""
@@ -50,20 +47,21 @@ class PlumBlossomOmen(BaseModel):
     """Whether the omen comes toward the one who casts or goes away, or None if not observed."""
     moving: bool | None = None
     """Whether the omen moves (动), as a person carrying a thing or a horse, or is still (静), as a well or a rock, or
-    None if not observed. 体用动静之诀: "器物本静，人持其器物而来，则动矣"."""
+    None if not observed. 体用动静之诀: "器物本静，人持其器物而来，则动矣". It also says that the omens of a direction,
+    the sky and the place are still ("方应之卦，天地地理之卦，应皆静"), but the library records what is given."""
     force: OmenForce | None = None
     """Whether the omen is the real thing, only its form or colour, or slight, or None if not assessed."""
 
     @model_validator(mode="after")
     def _check_phase(self) -> Self:
-        if self.trigram is not None and self.trigram.phase is not self.phase:
-            raise ValueError(f"The phase of {self.trigram.label} is {self.trigram.phase.label}, not {self.phase.label}")
+        if self.trigram is not None and (palace := _palace(self.trigram)).phase is not self.phase:
+            raise ValueError(f"The phase of {self.trigram} is {palace.phase.label}, not {self.phase.label}")
         return self
 
     @classmethod
     def of(
         cls,
-        trigram: Trigram | Palace | str,
+        trigram: Trigram | str,
         *,
         kind: OmenKind = OmenKind.OUTSIDE,
         thing: str = "",
@@ -74,7 +72,7 @@ class PlumBlossomOmen(BaseModel):
         """Return an omen of a trigram, with the trigram's phase.
 
         Args:
-            trigram (Trigram | Palace | str): The trigram, or its name such as "乾".
+            trigram (Trigram | str): The trigram, or its name such as "乾".
             kind (OmenKind): What kind of omen it is.
             thing (str): What was met.
             bearing (OmenBearing | None): Whether it approaches or leaves.
@@ -84,10 +82,10 @@ class PlumBlossomOmen(BaseModel):
         Raises:
             ValueError: If the name is not that of a trigram.
         """
-        palace = _palace(trigram)
+        name = trigram.name if isinstance(trigram, Trigram) else trigram
         return cls(
-            phase=palace.phase,
-            trigram=palace,
+            phase=_palace(name).phase,
+            trigram=name,
             kind=kind,
             thing=thing,
             bearing=bearing,
@@ -100,7 +98,7 @@ class PlumBlossomOmen(BaseModel):
         return {
             "kind": self.kind.to_dict(),
             "thing": self.thing,
-            "trigram": None if self.trigram is None else self.trigram.to_dict(),
+            "trigram": None if self.trigram is None else _palace(self.trigram).to_dict(),
             "phase": self.phase.to_dict(),
             "bearing": None if self.bearing is None else self.bearing.to_dict(),
             "moving": self.moving,
