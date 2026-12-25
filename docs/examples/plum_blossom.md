@@ -76,7 +76,7 @@ chart.to_dict()  # ready for JSON
 
 A hexagram cast another way can also be charted, if it has exactly one moving line: body and use are not defined
 for more or fewer. The hexagrams and trigrams are made anew on each access, so changing one does not change the
-chart. The images (类象), outside omens (外应) and timing (应期) are not included yet.
+chart. The images (类象) are below; outside omens (外应) and timing (应期) are not included yet.
 
 ## Strength by season, the parties and support (卦气旺衰、体党用党与生体生用)
 `chart.seasonal_qi` gives the strength of the body, the use, the body nuclear, the use nuclear and the transformed use
@@ -107,7 +107,7 @@ chart.parties.balance.label  # '体党多'
 `chart.support` gives the trigrams among the same three whose phase generates the body (生体) or the use (生用).
 The book keeps this apart from the parties: a party has the same phase ("如卦体是金，而互变皆金，则是体之党多"), while
 its examples speak of generating trigrams on their own. In 观梅占 the use nuclear 巽木 strengthens the use 离火, which
-overcomes the body ("互中巽木，复生离火，则克体之卦气盛"), and the transformed use 艮土 helps the body ("变为艮土，兑金得生").
+overcomes the body ("互中巽木，复生离火，则克体之卦气盛"; the Wikisource transcription has 复三起离火), and the transformed use 艮土 helps the body ("变为艮土，兑金得生").
 In 西林寺牌额占 the use nuclear 坤 is in the use's party and still generates the body ("用互俱生体"). There is no
 balance of support: 体用论 counts the trigrams that generate the body ("生体多者则愈吉"), so `body_support` can be
 counted, together with `use_relation` for the use itself, but the book gives no rule for weighing the support of the body against that of the use.
@@ -118,6 +118,37 @@ counted, together with `use_relation` for the use itself, but the book gives no 
 [role.label for role in chart.support.body_support]  # ['变卦']
 [role.label for role in chart.support.use_support]  # ['用互']
 ```
+
+## Images (八卦类象)
+`TrigramImage` gives what each trigram stands for, as 《梅花易数》卷一 lists it, and `chart.images` gives the images of
+the five trigrams of a chart. The book has three lists:
+
+- `cast_things`: 八卦万物属类 in 物卦起例, the things that give the upper trigram when a cast starts from what is
+  seen ("以物为上卦"), as 老人 gives 乾 and 牛 gives 坤.
+- `things`: 八卦类象.
+- `categories`: the later 八卦万物属类, by `ImageCategory` (天时, 地理, 人物, 人事, 身体, 时序, 动物, 静物 and so on).
+  Some categories, such as 婚姻 or 求名, are the book's readings for a matter of inquiry, often by season. They are
+  the book's text, and the library does not apply them.
+
+`TrigramImage` 按《梅花易数》卷一列出八卦类象：物卦起例的八卦万物属类、八卦类象，以及分门类的八卦万物属类。库只给出
+书中所列，不取象，不断卦。
+
+The library does not choose which image fits a question, and it reads nothing from the images. In 观梅占 the book
+takes 兑为少女 from the body and 巽为股 from the use nuclear:
+
+```python
+chart = icp.PlumBlossomDivinationEngine().interpret(cast)
+chart.images[icp.TrigramRole.BODY].get(icp.ImageCategory.PERSON)  # ('少女', '妾', '歌妓', '伶人', '译人', '巫师')
+chart.images[icp.TrigramRole.USE_NUCLEAR].get(icp.ImageCategory.BODY)  # ('肱', '股', '气', '风疾')
+icp.TrigramImage.of("乾").cast_things[:7]  # ('天', '父', '老人', '官贵', '头', '骨', '马')
+chart.to_dict(images=True)["images"]  # the images by role; left out of to_dict() by default
+```
+
+The text is from the Wikisource transcription of the book, an online copy, taken from a copy of its raw text on
+GitHub and converted to simplified characters. `TrigramImage.source()` names it and lists what was changed: items are
+split at 、 and 。 outside parentheses, empty items are dropped, and doubtful readings are kept as transcribed. The
+book lists no 动物 for 坎 and no 姓字 for 艮, so `get()` returns an empty tuple for them. The text is Chinese only,
+whatever the display language. The book ends the list with "右万物之象，庶事之多不止于此。占者宜各以其类而推之耳".
 
 ## Rules (规则)
 Where schools differ, `PlumBlossomRules` chooses:

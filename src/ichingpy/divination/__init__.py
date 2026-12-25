@@ -10,6 +10,7 @@ from ichingpy.divination.plum_blossom_chart import (
     PlumBlossomSupport,
     PlumBlossomSupportMember,
 )
+from ichingpy.divination.plum_blossom_images import TrigramImage
 from ichingpy.divination.plum_blossom_rules import (
     DayBoundary,
     DecliningSeason,
@@ -71,6 +72,7 @@ __all__ = [
     "PlumBlossomPartyMember",
     "PlumBlossomSupport",
     "PlumBlossomSupportMember",
+    "TrigramImage",
     "PlumBlossomParties",
     "MonthBasis",
     "DecliningSeason",
