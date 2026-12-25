@@ -6,8 +6,8 @@ class PartySide(MixEnum):
     party (用党), both or neither.
 
     A trigram belongs to a party when it has that side's phase, as in 《梅花易数》体用总诀:
-    "如卦体是金，而互变皆金，则是体之党多". A trigram that generates a side is support (生扶), given by `SupportSide`,
-    not a party member.
+    "如卦体是金，而互变皆金，则是体之党多". A trigram that generates a side is support (生体, 生用), given by
+    `SupportSide`, not a party member.
     """
 
     BODY = 1, "体党"

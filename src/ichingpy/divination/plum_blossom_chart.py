@@ -146,11 +146,11 @@ class PlumBlossomParties(BaseModel):
     《梅花易数》体用总诀: "体党多而体势盛，用党多则体势衰。如卦体是金，而互变皆金，则是体之党多。
     如用卦是金，而互变皆金，则是用之党多". The members are the body nuclear, the use nuclear and the transformed use.
 
-    Only a trigram of the same phase belongs to a party. A trigram that generates the body or the use is support
-    (生扶), given separately by `PlumBlossomChart.support`. Each member records its relations to the body and the use,
-    so the result can be checked. A member of both parties counts for both. When the body and the use have the same
-    phase, every member of one party is a member of the other, so the parties are always even or empty. The book gives
-    no rule for even parties, and the library makes no judgment of good or bad fortune.
+    Only a trigram of the same phase belongs to a party. A trigram that generates the body or the use is
+    support (生体, 生用), given separately by `PlumBlossomChart.support`. Each member records its relations to the
+    body and the use, so the result can be checked. A member of both parties counts for both. When the body and the
+    use have the same phase, every member of one party is a member of the other, so the parties are always even or
+    empty. The book gives no rule for even parties, and the library makes no judgment of good or bad fortune.
     """
 
     model_config = ConfigDict(frozen=True)
@@ -190,7 +190,7 @@ class PlumBlossomParties(BaseModel):
 
 
 class PlumBlossomSupportMember(BaseModel):
-    """A nuclear or transformed trigram of a Plum Blossom chart and the side it generates (生扶)."""
+    """A nuclear or transformed trigram of a Plum Blossom chart and the side it generates (生体, 生用)."""
 
     model_config = ConfigDict(frozen=True)
 
@@ -214,7 +214,7 @@ class PlumBlossomSupportMember(BaseModel):
 
 
 class PlumBlossomSupport(BaseModel):
-    """The support (生扶) of the body and the use in a Plum Blossom chart: which nuclear or transformed trigrams
+    """The support of the body and the use (生体, 生用) in a Plum Blossom chart: which nuclear or transformed trigrams
     generate the body (生体) and which generate the use (生用).
 
     Support is not a party (党), which 体用总诀 limits to the same phase, and a trigram can be both: in 西林寺牌额占 the
@@ -287,7 +287,7 @@ class PlumBlossomChart:
     transformed use (变卦). The body does not change, so the transformed hexagram has the body on its other side.
 
     With a month, the chart also gives the strength of each trigram by season (卦气旺衰). The parties of the body and
-    the use (体党, 用党) and their support (生扶) need no month. These are explainable facts: the chart makes no
+    the use (体党, 用党) and their support (生体, 生用) need no month. These are explainable facts: the chart makes no
     judgment of good or bad fortune.
 
     Only the line statuses, the rules and the month are stored. The hexagrams and trigrams are derived from them, and
@@ -457,8 +457,8 @@ class PlumBlossomChart:
 
     @property
     def support(self) -> PlumBlossomSupport:
-        """The support of the body and the use (生扶): the nuclear and transformed trigrams whose phase generates the
-        body (生体) or the use (生用)."""
+        """The support of the body and the use: the nuclear and transformed trigrams whose phase generates the body
+        (生体) or the use (生用)."""
         body, use = self.body.phase, self.use.phase
         members = []
         for role, trigram in self._trigrams()[2:]:

@@ -1,4 +1,4 @@
-"""Support (生扶) and parties (体党, 用党) in the worked examples of 《梅花易数》.
+"""Support (生体, 生用) and parties (体党, 用党) in the worked examples of 《梅花易数》.
 
 The passages are quoted from an online copy of the book. 体用总诀 counts only a trigram of the same phase in a party:
 "如卦体是金，而互变皆金，则是体之党多。如用卦是金，而互变皆金，则是用之党多". The examples below speak of a trigram that
@@ -71,7 +71,7 @@ def test_plum_viewing() -> None:
 
 
 def test_west_grove_temple() -> None:
-    """西林寺牌额占, with 林 given two more strokes: "是山泽损",
+    """西林寺牌额占: "若添「林」字两勾，则十画，除八得二为兑卦，合上艮，是为山泽损",
     "第五爻变，动为中孚卦，互卦见坤、震，损者益之，用互俱生体，为吉卦".
 
     The use 艮土 and the use nuclear 坤土 both generate the body 兑金. 坤 also has the use's phase, so it is in the
@@ -143,12 +143,20 @@ def test_ox_lowing() -> None:
     assert chart.support.use_support == ()
 
 
+def test_support_of_both() -> None:
+    # 离 over 离, the first line moving: body and use are both fire, and the use nuclear 巽木 generates both.
+    chart = chart_of(LI, LI, 1)
+    assert names(chart) == ("离", "离", "兑", "巽", "艮")
+    assert [m.side for m in chart.support.members] == [SupportSide.NEITHER, SupportSide.BOTH, SupportSide.NEITHER]
+    assert chart.support.body_support == chart.support.use_support == (USE_NUCLEAR,)
+
+
 def test_support_to_dict() -> None:
     chart = chart_of(GEN, DUI, 5)
     result = chart.to_dict()
     assert json.loads(json.dumps(result, ensure_ascii=False)) == result
     support = result["support"]
-    assert [m["side"]["label"] for m in support["members"]] == ["无生扶", "生体", "无生扶"]
+    assert [m["side"]["label"] for m in support["members"]] == ["不生体用", "生体", "不生体用"]
     assert [m["trigram"] for m in support["members"]] == ["震", "坤", "巽"]
     assert [r["label"] for r in support["body_support"]] == ["用互"]
     assert support["use_support"] == []
@@ -186,7 +194,7 @@ def test_every_chart(upper: int, lower: int, moving: int) -> None:
 
 
 def test_labels() -> None:
-    assert [side.label for side in SupportSide] == ["生体", "生用", "生体生用", "无生扶"]
+    assert [side.label for side in SupportSide] == ["生体", "生用", "兼生体用", "不生体用"]
 
 
 def test_chart_from_statuses() -> None:

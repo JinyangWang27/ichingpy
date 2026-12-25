@@ -78,7 +78,7 @@ A hexagram cast another way can also be charted, if it has exactly one moving li
 for more or fewer. The hexagrams and trigrams are made anew on each access, so changing one does not change the
 chart. The images (类象), outside omens (外应) and timing (应期) are not included yet.
 
-## Strength by season, the parties and support (卦气旺衰、体党用党与生扶)
+## Strength by season, the parties and support (卦气旺衰、体党用党与生体生用)
 `chart.seasonal_qi` gives the strength of the body, the use, the body nuclear, the use nuclear and the transformed use
 in the month of the cast: the strength of its phase (旺相休囚死) and whether 《梅花易数》 calls it flourishing (盛) or
 declining (衰). 体用总诀 says "体之卦气，宜盛不宜衰", with "盛者，如春震巽、秋乾兑、夏离、冬坎，四季之月坤艮是也". The
@@ -109,11 +109,12 @@ The book keeps this apart from the parties: a party has the same phase ("如卦�
 its examples speak of generating trigrams on their own. In 观梅占 the use nuclear 巽木 strengthens the use 离火, which
 overcomes the body ("互中巽木，复生离火，则克体之卦气盛"), and the transformed use 艮土 helps the body ("变为艮土，兑金得生").
 In 西林寺牌额占 the use nuclear 坤 is in the use's party and still generates the body ("用互俱生体"). There is no
-balance of support, since the book gives no rule for weighing it.
+balance of support: 体用论 counts the trigrams that generate the body ("生体多者则愈吉"), so `body_support` can be
+counted, but the book gives no rule for weighing the support of the body against that of the use.
 
-`chart.support` 给出生体、生用的互卦和变卦。党只算比和，生扶另列，两者可以同时成立。
+`chart.support` 给出生体、生用的互卦和变卦。党只算比和，生体生用另列，两者可以同时成立。
 ```python
-[(m.trigram, m.side.label) for m in chart.support.members]  # [('乾', '无生扶'), ('巽', '生用'), ('艮', '生体')]
+[(m.trigram, m.side.label) for m in chart.support.members]  # [('乾', '不生体用'), ('巽', '生用'), ('艮', '生体')]
 [role.label for role in chart.support.body_support]  # ['变卦']
 [role.label for role in chart.support.use_support]  # ['用互']
 ```
