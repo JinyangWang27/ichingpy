@@ -7,8 +7,8 @@ class HexagramRole(MixEnum):
     Each hexagram has one 世 line, which stands for the asker, and one 应 line, three places away, which stands for
     the other party or the matter. `SixLinesDivinationEngine` places them by the hexagram's place in its palace (安世应)
     and sets `SixLinesChartLine.role`; the other four lines, and every line of `chart.transformed`, have no role
-    (`None`). A role can also be passed
-    as the useful god (用神) to `SixLinesDivinationEngine.interpret()` or `with_useful_god()`.
+    (`None`). A role can also be passed as the useful god (用神) to `SixLinesDivinationEngine.interpret()` or
+    `with_useful_god()`.
     """
 
     SUBJECT = 0, "世"

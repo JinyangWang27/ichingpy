@@ -37,10 +37,11 @@ class ClashCombination(MixEnum):
     童试章 does not say where the clash comes from (动而逢冲); read alone, it would call every changing line that is
     clashed and then combined by the day, the month or a changing line 冲中逢合. Here the first relation is taken to
     be the one nearer the line (its own change, then another changing line), and what it meets (逢) to come from
-    further out (another changing line, the day, the month), so a line that the day clashes and another changing line
-    combines is 合处逢冲. The kind is decided by the nearest source of each relation, in the order of
-    `RelationSource`. The text names no case where both come from the same distance, so those are `UNORDERED`. This
-    order of nearness is a reading of the three passages; the book does not state it as a rule.
+    further out (another changing line, the day, the month). So a line that the day or the month clashes is 合处逢冲
+    if another changing line combines it, and 冲合并见 if the month or the day combines it. The kind is decided by
+    the nearest source of each relation, in the order of `RelationSource`. The text names no case where both come
+    from the same distance, so those are `UNORDERED`. This order of nearness is a reading of the three passages; the
+    book does not state it as a rule.
     """
 
     CLASH_THEN_COMBINATION = 1, "冲中逢合"
