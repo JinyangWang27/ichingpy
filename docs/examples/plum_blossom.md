@@ -204,7 +204,8 @@ With no omen the chart is read from the hexagrams alone, as 静占 says: "凡占
 
 ## Timing of the outcome (应期)
 `chart.timing` gives four of the ways the book reads the timing. They are candidates, each with its rule, not one
-answer. The counts have no unit: the book counts days for what passes soon and months or years for what lasts ("远者，以全卦之数为年期；近者，以全卦之数为月期。又近者，以全卦为日期也").
+answer. The counts have no unit: the book counts days for what passes soon and months or years for what lasts
+("远者，以全卦之数为年期；近者，以全卦之数为月期。又近者，以全卦为日期也").
 
 - `cast_total`: the cast total (成卦之数), and `cast_count` for the posture of the one who casts (端法):
   "行则应速，以逐成卦之数，中分而取其半也。坐则事应迟，当倍其成卦之数而定之也。立则半迟半速，止以成卦之数定之可也".
@@ -253,14 +254,14 @@ chart.whole_chart_total  # 29
 # [('巽', None, '寅卯'), ('坎', '生体', '亥子'), ('兑', '克体', '申酉'), ('离', '体生', '巳午'), ('坤', '体克', '辰戌丑未')]
 ```
 
-The book names the branches of a trigram's qi in two ways. 克应之诀 reads them by phase ("看卦中有坤、艮，则断其辰、
-戌、丑、未之土月日"), and 占卦诀 by the trigram ("于八卦时序类决其日时"); 屋宅之占诀 has "酉年月日" for 兑 but "亥子水
-年月日" for 坎. 生产占 defines the qi of a trigram by 时序 ("于八卦时序之类次之"), while most worked readings go by
-phase, and 时序 also has entries by phase for 艮 and 坤 ("土年月日时", "辰戌丑未月"). 先天后天论 gives both ("乾、兑则应如
-庚、辛及申金之日，或坤为戌、亥之日时，兑为酉日时……或震取卯，巽取辰之类"), with 戌亥, the branches of 乾, for 坤, probably
-an error of the text for 乾. `PlumBlossomRules.timing_branches` chooses, by phase by default. For 观梅占 and 牡丹占 the book reads the
-time from the trigrams rather than a count ("午时者，离明之象", from the transformed use 离 of 姤之鼎), so the library
-does not pick one count or one time: it lists them.
+The book names the branches of a trigram's qi in two ways. 克应之诀 reads them by phase
+("看卦中有坤、艮，则断其辰、戌、丑、未之土月日"), and 占卦诀 by the trigram ("于八卦时序类决其日时"); 屋宅之占诀 has
+"酉年月日" for 兑 but "亥子水年月日" for 坎. 生产占 defines the qi of a trigram by 时序 ("于八卦时序之类次之"), while
+most worked readings go by phase, and 时序 also has entries by phase for 艮 and 坤 ("土年月日时", "辰戌丑未月").
+先天后天论 gives both ("乾、兑则应如庚、辛及申金之日，或坤为戌、亥之日时，兑为酉日时……或震取卯，巽取辰之类"), with
+戌亥, the branches of 乾, for 坤, probably an error of the text for 乾. `PlumBlossomRules.timing_branches` chooses, by
+phase by default. For 观梅占 and 牡丹占 the book reads the time from the trigrams rather than a count
+("午时者，离明之象", from the transformed use 离 of 姤之鼎), so the library does not pick one count or one time: it lists them.
 
 Not covered: the numbers in 时序 ("一四九年月日时" for 乾); the years of a phase that no trigram of the chart has,
 which the book still reads, as in 丰之震: "虽不见坎，终是利水年"; and joining the 先天 and 后天 numbers for a far
