@@ -45,6 +45,8 @@ hexagram = icp.Hexagram.from_yarrow_stalks(rng=Random(42))
 ```
 
 ## From datetime
+This is 八字起卦. For the time cast of 《梅花易数》, see [Plum Blossom casting](plum_blossom.md).
+
 IChingPy will first convert a datetime object into [FourPillars](../api/model/four_pillars.md)(八字/四柱), and generate a hexagram using the FourPillars.
 ```python
 from datetime import datetime 

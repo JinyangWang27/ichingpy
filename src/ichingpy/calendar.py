@@ -1,11 +1,12 @@
 """Exact solar term (节气) boundaries for the sexagenary year and month."""
 
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 
-from lunar_lite import SolarTerm, solar_term_datetime
+from lunar_lite import SolarDate, SolarTerm, solar_term_datetime
 
 BEIJING_TIME = timezone(timedelta(hours=8))
+GREGORIAN_START = date(1582, 10, 15)
 
 # The twelve 节 that start a sexagenary month, in the order of the solar year.
 # 小寒 starts the 丑 month, 立春 starts the 寅 month and the sexagenary year.
@@ -76,3 +77,22 @@ def get_sexagenary_year_month(dt: datetime) -> tuple[int, int]:
             if get_term_start(year, MONTH_START_TERMS[index]) <= dt:
                 return (year if index > 0 else year - 1), (index + 1) % 12 + 1
     raise NotImplementedError  # Should never reach here
+
+
+def to_solar_date(day: date) -> SolarDate:
+    """Return the lunar_lite SolarDate of the same day as a datetime.date.
+
+    datetime always uses the Gregorian calendar, while lunar_lite uses the Julian calendar before 15 October 1582, so
+    earlier days are converted.
+
+    Args:
+        day (date): The day.
+    """
+    if day >= GREGORIAN_START:
+        return SolarDate.from_date(day)
+    # Julian day number to the Julian calendar (Richards' algorithm).
+    c = day.toordinal() + 1721425 + 32082
+    d = (4 * c + 3) // 1461
+    e = c - 1461 * d // 4
+    m = (5 * e + 2) // 153
+    return SolarDate(d - 4800 + m // 10, m + 3 - 12 * (m // 10), e - (153 * m + 2) // 5 + 1)

@@ -1,9 +1,9 @@
-from datetime import UTC, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta, timezone
 
 import pytest
 from lunar_lite import SolarTerm
 
-from ichingpy.calendar import get_sexagenary_year_month, get_term_start, to_beijing_time
+from ichingpy.calendar import get_sexagenary_year_month, get_term_start, to_beijing_time, to_solar_date
 
 
 def test_to_beijing_time():
@@ -38,3 +38,18 @@ def test_year_and_month_at_the_ends_of_the_year():
 def test_outside_the_supported_solar_terms(dt: datetime):
     with pytest.raises(ValueError):
         get_sexagenary_year_month(dt)
+
+
+@pytest.mark.parametrize(
+    "gregorian, julian",
+    [
+        (date(1582, 10, 15), (1582, 10, 15)),  # the first Gregorian day
+        (date(1582, 10, 14), (1582, 10, 4)),  # the last Julian day
+        (date(1500, 3, 10), (1500, 2, 29)),  # a Julian leap day that datetime does not have
+        (date(1000, 3, 1), (1000, 2, 24)),
+        (date(2025, 1, 16), (2025, 1, 16)),
+    ],
+)
+def test_to_solar_date(gregorian: date, julian: tuple[int, int, int]):
+    solar = to_solar_date(gregorian)
+    assert (solar.year, solar.month, solar.day) == julian
