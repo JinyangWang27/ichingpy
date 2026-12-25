@@ -95,6 +95,7 @@ nav:
                         - SeasonalVigor: api/enum/seasonal_vigor.md
                         - PartySide and PartyBalance: api/enum/party.md
                         - SupportSide: api/enum/support.md
+                        - ImageCategory: api/enum/image_category.md
                 - Model:
                         - FourPillars: api/model/four_pillars.md
                         - Line: api/model/line.md
@@ -116,6 +117,7 @@ nav:
                         - PlumBlossomRules: api/divination/plum_blossom_rules.md
                         - PlumBlossom: api/divination/plum_blossom.md
                         - PlumBlossomChart: api/divination/plum_blossom_chart.md
+                        - TrigramImage: api/divination/plum_blossom_images.md
 markdown_extensions:
         - tables
         - toc:

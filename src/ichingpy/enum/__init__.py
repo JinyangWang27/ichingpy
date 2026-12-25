@@ -12,6 +12,7 @@ from ichingpy.enum.god_role import GodRole
 from ichingpy.enum.growth_stage import GrowthStage
 from ichingpy.enum.hexagram_harmony import HexagramHarmony
 from ichingpy.enum.hidden_emergence import HiddenEmergence, HiddenObstruction
+from ichingpy.enum.image_category import ImageCategory
 from ichingpy.enum.line_status import LineStatus
 from ichingpy.enum.lone_line import LoneLine
 from ichingpy.enum.mixed_enum import MixEnum
@@ -50,6 +51,7 @@ __all__ = [
     "HexagramRole",
     "HiddenEmergence",
     "HiddenObstruction",
+    "ImageCategory",
     "LineStatus",
     "LoneLine",
     "MixEnum",

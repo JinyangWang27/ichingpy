@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict
 from ichingpy.calendar import get_sexagenary_year_month
 from ichingpy.divination.iching import load_iching_texts
 from ichingpy.divination.plum_blossom_cast import PlumBlossomCast
+from ichingpy.divination.plum_blossom_images import TrigramImage
 from ichingpy.divination.plum_blossom_rules import (
     DecliningSeason,
     MonthBasis,
@@ -291,8 +292,9 @@ class PlumBlossomChart:
     judgment of good or bad fortune.
 
     Only the line statuses, the rules and the month are stored. The hexagrams and trigrams are derived from them, and
-    each access creates new objects, so changing one does not change the chart. The images (类象), outside omens (外应)
-    and timing (应期) are not included.
+    each access creates new objects, so changing one does not change the chart. `images` gives the images of the five
+    trigrams (类象) as the book lists them, without choosing one. Outside omens (外应) and timing (应期) are not
+    included.
     """
 
     statuses: tuple[LineStatus, ...]
@@ -472,18 +474,33 @@ class PlumBlossomChart:
             members.append(member)
         return PlumBlossomSupport(members=tuple(members))
 
-    def to_dict(self) -> dict[str, Any]:
+    @property
+    def images(self) -> dict[TrigramRole, TrigramImage]:
+        """The images (类象) of the body, the use, the body nuclear, the use nuclear and the transformed use, in this
+        order, as 《梅花易数》 lists them for each trigram.
+
+        In 观梅占 the book takes 兑为少女 from the body and 巽为股 from the use nuclear. Which image fits a question is
+        not decided here: the chart lists them all.
+        """
+        return {role: TrigramImage.of(trigram) for role, trigram in self._trigrams()}
+
+    def to_dict(self, images: bool = False) -> dict[str, Any]:
         """Return the chart, ready for JSON.
+
+        Args:
+            images (bool): Whether to add "images", the images of the five trigrams by role. They are long, so they
+                are left out by default.
 
         Returns:
             dict[str, Any]: The hexagrams have their name, lines from the bottom and trigrams. Each trigram after
                 "body" has its "relation" to the body (比和, 生体, 体生, 克体 or 体克) and the "phase_relation" of its
                 phase to the body's. "month" is the month branch or None, "seasonal_qi" the strength of each trigram by
                 season or None without a month, "parties" the parties of the body and the use, and "support" the
-                trigrams that generate the body or the use.
+                trigrams that generate the body or the use. With `images`, "images" lists each role with the images
+                of its trigram.
         """
         body_position, use_position = self.body_position, self.use_position
-        return {
+        result: dict[str, Any] = {
             "cast": None if self.cast is None else self.cast.to_dict(),
             "moving_line": self.moving_line,
             "original": _hexagram_to_dict(self.original),
@@ -500,3 +517,6 @@ class PlumBlossomChart:
             "parties": self.parties.to_dict(),
             "support": self.support.to_dict(),
         }
+        if images:
+            result["images"] = [{"role": role.to_dict(), **image.to_dict()} for role, image in self.images.items()]
+        return result
