@@ -32,7 +32,7 @@ Layers in `src/ichingpy`, from the bottom:
 
 ### Engines, rules and charts
 
-- `interpret()` returns a separate result (`IChingReading`, `SixLinesChart`, `PlumBlossomChart`) and does not change the hexagram. The older `execute()` sets `hexagram.interpretation` in place. The `Hexagram` classmethod constructors (`from_binary`, `from_three_coins`, `from_datetime`, `from_yarrow_stalks`, `random`) go through `from_lines()`, which calls `IChingDivinationEngine().execute()`, hence the local import there that avoids a cycle. Plain `Hexagram(inner=..., outer=...)` sets no interpretation.
+- `interpret()` returns a separate result (`IChingReading`, `SixLinesChart`, `PlumBlossomChart`) and does not change the hexagram. The older `execute()` (I-Ching and Six Lines engines only) sets `hexagram.interpretation` in place. The `Hexagram` classmethod constructors (`from_binary`, `from_three_coins`, `from_datetime`, `from_yarrow_stalks`, `random`) go through `from_lines()`, which calls `IChingDivinationEngine().execute()`, hence the local import there that avoids a cycle. Plain `Hexagram(inner=..., outer=...)` sets no interpretation.
 - Conventions where schools differ are fields of the frozen pydantic models `SixLinesRules` and `PlumBlossomRules`, usually with a `MixEnum` of options. Add an option there rather than hard-coding one school in an engine.
 - **Six Lines**: the engine (`six_lines.py`) computes everything, and `six_lines_chart.py` holds frozen dataclasses that store, export and render it. `interpret()` builds the chart in stages with `dataclasses.replace`. Many facts need the day pillar, the month pillar or both, and are `None` without them.
 - **Plum Blossom**: the reverse. `PlumBlossomCaster` makes a `PlumBlossomCast`, the engine is thin, and `PlumBlossomChart` stores only its inputs (line statuses, rules, cast, month, omens, posture) and derives the rest in properties. It needs exactly one moving line.
@@ -42,7 +42,7 @@ Layers in `src/ichingpy`, from the bottom:
 
 - Lines are ordered from the bottom up; only rendering reverses them. Line positions in charts are 1 to 6.
 - `LineStatus` values are 0 changing yin, 1 static yang, 2 static yin, 3 changing yang, so `value % 2` is 1 for yang. `Hexagram.from_binary` takes these values, not just 0 and 1.
-- `Hexagram.transformed` is a `cached_property` that shares the static lines of the original, and `execute()` writes interpretations onto it; `get_transformed()` returns a fresh copy that shares no lines.
+- `Hexagram.transformed` is a `cached_property` that shares the static lines of the original, and `SixLinesDivinationEngine.execute()` sets the interpretations of its trigrams; `get_transformed()` returns a fresh copy that shares no lines.
 - The display language is global class state (default Chinese), set by `ichingpy.set_language()`; an `IChingDivinationEngine` created with its own `language` keeps it. Tests that change it must set it back to `"zh"`. `to_dict()` output must not depend on it.
 - `load_iching_texts` is cached and shared, so never change its result.
 
