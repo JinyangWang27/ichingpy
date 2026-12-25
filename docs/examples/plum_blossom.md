@@ -110,7 +110,7 @@ its examples speak of generating trigrams on their own. In 观梅占 the use nuc
 overcomes the body ("互中巽木，复生离火，则克体之卦气盛"), and the transformed use 艮土 helps the body ("变为艮土，兑金得生").
 In 西林寺牌额占 the use nuclear 坤 is in the use's party and still generates the body ("用互俱生体"). There is no
 balance of support: 体用论 counts the trigrams that generate the body ("生体多者则愈吉"), so `body_support` can be
-counted, but the book gives no rule for weighing the support of the body against that of the use.
+counted, together with `use_relation` for the use itself, but the book gives no rule for weighing the support of the body against that of the use.
 
 `chart.support` 给出生体、生用的互卦和变卦。党只算比和，生体生用另列，两者可以同时成立。
 ```python
