@@ -30,8 +30,7 @@ PHASE_STEMS: dict[FivePhase, tuple[HeavenlyStem, HeavenlyStem]] = {
     FivePhase.METAL: (_S.Geng, _S.Xin),
     FivePhase.WATER: (_S.Ren, _S.Gui),
 }
-"""The stems of each phase. 先天后天论 names 庚辛 for 金 and 甲乙 for 木; the others follow the usual
-甲乙木 丙丁火 戊己土 庚辛金 壬癸水."""
+"""The stems of each phase, as 卷一 十天干 lists them: "甲乙东方木，丙丁南方火，戊己中央土，庚辛西方金，壬癸北方水"."""
 TRIGRAM_BRANCHES: dict[str, tuple[EarthlyBranch, ...]] = {
     "乾": (_B.Xu, _B.Hai),
     "兑": (_B.You,),
@@ -44,8 +43,8 @@ TRIGRAM_BRANCHES: dict[str, tuple[EarthlyBranch, ...]] = {
 }
 """The branches of each trigram's direction (后天方位), as 时序 in 八卦万物属类 lists them: 乾 "戌亥年月日时", 兑
 "酉年月日时", 离 "午火年月日时", 震 "卯年月日时", 巽 "辰巳月日时", 坎 "子年月日时", 艮 "十二月丑寅年月日时", 坤
-"未申年月日时". These are the entries of 时序 that name the branches of the direction; 时序 also lists other months,
-such as "辰戌丑未月" for 坤 and "土年月日时" for 艮, which are not used."""
+"未申年月日时". These are the entries of 时序 that name the branches of the direction; 时序 also has other entries,
+such as "辰戌丑未月" for 坤 and "土年月日时" for 艮, which go by phase and are not used here."""
 TIMING_STAGES: dict[TrigramRole, TimingStage] = {
     TrigramRole.USE: TimingStage.IMMEDIATE,
     TrigramRole.BODY_NUCLEAR: TimingStage.MIDDLE,
@@ -71,8 +70,9 @@ class PlumBlossomTimingQi(BaseModel):
     body's own qi as a good time: "寅卯年当大快意，比和之气也", "亦逢寅、卯，为体卦得局之时也".
 
     `stems` are the stems of the trigram's phase. 卷二 先天后天论 reads the timing of a cast that starts from numbers
-    (先天) by the qi of a trigram, by stem as well as branch: "又先天之卦，定事应之期，则取之卦气，如乾、兑则应如庚、辛
-    及申金之日……如震、巽当应于甲、乙及支木之日".
+    (先天) by the qi of a trigram, by stem as well as branch, and by the trigram's own branch too: "又先天之卦，定事应
+    之期，则取之卦气，如乾、兑则应如庚、辛及申金之日，或坤为戌、亥之日时，兑为酉日时。如震、巽当应于甲、乙及支木之日，或
+    震取卯，巽取辰之类". Its "坤为戌、亥" gives 乾's branches to 坤 and may be an error of the online copy.
 
     `number` is the trigram's 先天 number, which 占卦诀 uses for the days a trigram that overcomes the body holds a good
     matter back: "便看克体卦气阻于几日，若乾克体，阻一日，兑克体，阻二日之类推之", and 万物赋 for the days of an
@@ -119,28 +119,31 @@ class PlumBlossomTiming(BaseModel):
 
     - The cast total (成卦之数) by what the one who casts is doing (端法, 老人有忧色占):
       "行则应速，以逐成卦之数，中分而取其半也。坐则事应迟，当倍其成卦之数而定之也。立则半迟半速，止以成卦之数定之可也".
-      `cast_count` applies `Posture.factor`. 卷二 先天后天论 keeps this to a cast from a thing or a direction with the
-      hour added (后天): "后天则以卦数加时数，总之而分行卧坐立之迟速，以为事应之期", while a cast from numbers (先天)
+      `cast_count` applies `Posture.factor`. 卷二 先天后天论 keeps this to a cast from a thing and its direction
+      (后天): "后天则以卦数加时数，总之而分行卧坐立之迟速，以为事应之期", while a cast from numbers or the time (先天)
       takes the time from the qi of the trigrams: "先天之卦，定事应之期，则取之卦气". So `cast_count` is given only for
-      a number cast with the hour added (`PlumBlossomRules.numbers_add_hour`), the way the library casts from what is
-      seen. In 老人有忧色占 the total is 10 and the old man is met on the road, so "汝于五日内谨慎出入". The other
-      examples give the total itself: 少年有喜色占 17 ("子于十七日内"), 牛哀鸣占 21 ("此牛二十一日内"), 鸡悲鸣占 10
+      a cast made by `PlumBlossomCaster.from_thing()`. 先天 casts that add the hour, such as 邻夜扣门借物占, get none.
+      In 老人有忧色占 the total is 10 and the old man is met on the road, so "汝于五日内谨慎出入". The other examples
+      give the total itself: 少年有喜色占 17 ("子于十七日内"), 牛哀鸣占 21 ("此牛二十一日内"), 鸡悲鸣占 10
       ("此鸡十日当烹") and 枯枝坠地占 10 ("此树十日当伐"), although in 枯枝坠地占 the one who casts was walking
       ("偶行至中途"). The book does not say how to halve an odd total, so `cast_count` can be a fraction.
     - The whole chart total (全卦之数), for lasting things (占卜克应之诀):
-      "远者，以全卦之数为年期；近者，以全卦之数为月期。又近者，以全卦为日期也". The book does not define it. Its three
-      houses (屋宅之占诀) fit the sum of the 先天 numbers of the six trigrams of the original, nuclear and transformed
-      hexagrams: 井之升 29 ("盖二十九年者，全卦之成数也"), 丰之震 22 ("二十二年复为火所焚") and 益之中孚 31
-      ("三十一年之后"). Their cast totals are 29, 27 and 44, so only the first could be the cast total. 万物赋 may read
-      全卦 another way, by the two trigrams of the original hexagram ("应远，则全卦相同……假如天地否卦，上天一而下地八"),
-      which does not fit the houses. For 乾为天 and 坤为地 the nuclear hexagram follows `PlumBlossomRules.pure_nuclear`.
+      "卦成，则于体用互变之中，视全卦之数，以为约定之期", and
+      "远者，以全卦之数为年期；近者，以全卦之数为月期。又近者，以全卦为日期也". The book does not say how to count it.
+      Its three houses (屋宅之占诀) fit the sum of the 先天 numbers of the six trigrams of the original, nuclear and
+      transformed hexagrams, which counts the body twice: 井之升 29 ("盖二十九年者，全卦之成数也"), 丰之震 22
+      ("二十二年复为火所焚") and 益之中孚 31 ("三十一年之后"). The five trigrams of 体用互变 alone give 24, 18 and 26,
+      and the cast totals are 29, 27 and 44. 万物赋 may read 全卦 another way, by the two trigrams of the original
+      hexagram ("应远，则全卦相同……假如天地否卦，上天一而下地八"), which does not fit the houses. For 乾为天 and 坤为地
+      the nuclear hexagram follows `PlumBlossomRules.pure_nuclear`.
     - The qi of each trigram (卦气之日), in `qi`: the branches and stems of the days, months and years of the trigram
       that generates, overcomes or matches the body.
     - The stage of each trigram (`TimingStage`): the use at once, the nuclear trigrams in the middle, the transformed
       use at the end.
 
-    Not given: the numbers of 时序 in 八卦万物属类 ("一四九年月日时" for 乾), and the years of a phase that no trigram
-    of the chart has, as in 丰之震: "虽不见坎，终是利水年".
+    Not given: the numbers of 时序 in 八卦万物属类 ("一四九年月日时" for 乾); the years of a phase that no trigram of
+    the chart has, as in 丰之震: "虽不见坎，终是利水年"; and the joining of the 先天 and 后天 numbers for a far outcome
+    in 先天后天论: "卦数时类，应近而不能决诸远者，必合先后之卦数取诀可也".
 
     The counts have no unit. The book counts days for what passes soon, months or years for what lasts:
     "老少、鸡牛之占，亦只可以日计也", "若永远之占，则以日为月，以月为年矣". For 观梅占 and 牡丹占, both "旦夕之事", it
@@ -152,8 +155,9 @@ class PlumBlossomTiming(BaseModel):
 
     cast_total: int | None
     """The cast total (成卦之数), `PlumBlossomCast.total`, or None for a chart made from a hexagram."""
-    hour_added: bool
-    """Whether the cast is a number cast with the hour added (卦数加时数), the only cast `cast_count` is given for."""
+    posterior: bool
+    """Whether the cast is a 后天 cast, from a thing and its direction (`PlumBlossomCast.is_posterior`), the only cast
+    `cast_count` is given for."""
     posture: Posture | None
     """What the one who casts was doing, or None if not given."""
     whole_chart_total: int
@@ -167,10 +171,10 @@ class PlumBlossomTiming(BaseModel):
 
     @property
     def cast_count(self) -> Fraction | None:
-        """The cast total times `Posture.factor`, or None without a cast total, for a cast without the hour added,
-        without a posture, or for a posture with no number in the book (走, 卧)."""
+        """The cast total times `Posture.factor`, or None without a cast total, for a 先天 cast, without a posture, or
+        for a posture with no number in the book (走, 卧)."""
         factor = None if self.posture is None else self.posture.factor
-        if self.cast_total is None or not self.hour_added or factor is None:
+        if self.cast_total is None or not self.posterior or factor is None:
             return None
         return self.cast_total * factor
 
@@ -184,7 +188,7 @@ class PlumBlossomTiming(BaseModel):
         count = self.cast_count
         return {
             "cast_total": self.cast_total,
-            "hour_added": self.hour_added,
+            "posterior": self.posterior,
             "posture": None if self.posture is None else self.posture.to_dict(),
             "cast_count": None if count is None else str(count),
             "whole_chart_total": self.whole_chart_total,

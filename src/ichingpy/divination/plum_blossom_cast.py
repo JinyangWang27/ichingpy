@@ -24,6 +24,18 @@ def _remainder(total: int, divisor: int) -> int:
     return divisor if remainder == 0 else remainder
 
 
+def _trigram_number(trigram: int | str) -> int:
+    """Return the 先天 number of a trigram given by its number or its name."""
+    if isinstance(trigram, str):
+        names = list(Trigram.NAME_MAP.values())
+        if trigram not in names:
+            raise ValueError(f"{trigram!r} is not the name of a trigram")
+        return names.index(trigram) + 1
+    if isinstance(trigram, bool) or not isinstance(trigram, int) or not 1 <= trigram <= 8:
+        raise ValueError(f"A trigram number is from 1 to 8, not {trigram!r}")
+    return trigram
+
+
 class PlumBlossomCast(BaseModel):
     """A hexagram cast by Plum Blossom numerology (梅花易数起卦), with how it was cast.
 
@@ -72,13 +84,19 @@ class PlumBlossomCast(BaseModel):
         return Hexagram.from_lines(lines=lines)
 
     @property
+    def is_posterior(self) -> bool:
+        """Whether the trigrams came before the numbers (后天): True for a cast from a thing and its direction
+        (`CastMethod.THING_DIRECTION`). The other casts start from numbers (先天)."""
+        return self.method is CastMethod.THING_DIRECTION
+
+    @property
     def total(self) -> int:
         """The cast total (成卦之数): the sum of the numbers of the cast and of the added hour, if any.
 
         For a time cast it is the year, the month, the day and the hour, the total that 观梅占 divides by 6 for the
-        moving line ("又上下总四十三数，以六除"). For a cast from a thing and a direction with the hour added it is the
-        number of the timing in 老人有忧色占 ("以乾一巽五之数，加卯时四数，总十数"). With
-        `ThreeNumberLine.THIRD` the moving line comes from the third number alone, but the total is still the sum.
+        moving line ("又上下总四十三数，以六除"). For a cast from a thing and its direction it is the number of the
+        timing in 老人有忧色占 ("以乾一巽五之数，加卯时四数，总十数"). With `ThreeNumberLine.THIRD` the moving line
+        comes from the third number alone, but the total is still the sum.
         """
         return sum(self.numbers) + (0 if self.added_hour is None else self.added_hour.value)
 
@@ -88,6 +106,7 @@ class PlumBlossomCast(BaseModel):
             "method": self.method.to_dict(),
             "numbers": list(self.numbers),
             "total": self.total,
+            "is_posterior": self.is_posterior,
             "upper": self.upper_trigram.to_dict(),
             "lower": self.lower_trigram.to_dict(),
             "moving_line": self.moving_line,
@@ -101,8 +120,9 @@ class PlumBlossomCast(BaseModel):
 class PlumBlossomCaster:
     """Cast hexagrams by Plum Blossom numerology (梅花易数起卦).
 
-    Only the time cast (年月日时起卦) and the casts from two or three numbers are supported. The other casts of
-    《梅花易数》, such as from characters (字占), sounds (声音占) or things seen (物数占), are not.
+    The time cast (年月日时起卦), the casts from two or three numbers and the cast from a thing and its direction
+    (后天端法) are supported. The other casts of 《梅花易数》, such as from characters (字占), sounds (声音占) or the
+    number of things seen (物数占), are not.
 
     Args:
         rules (PlumBlossomRules | None): The conventions where schools differ. The default is `PlumBlossomRules()`.
@@ -212,5 +232,32 @@ class PlumBlossomCaster:
             upper=_remainder(numbers[0], 8),
             lower=_remainder(numbers[1], 8),
             moving_line=_remainder(line_total, 6),
+            added_hour=hour,
+        )
+
+    def from_thing(self, thing: int | str, direction: int | str, hour: EarthlyBranch) -> PlumBlossomCast:
+        """Cast from the trigram of a thing seen and the trigram of its direction, with the hour (后天端法).
+
+        《梅花易数》卷一 物卦起例: "以物为上卦，方位为下卦，合物卦之数与方卦之数加时数以取动爻", as in 老人有忧色占:
+        "以老人属乾为上卦，巽方为下卦……又以乾一巽五之数，加卯时四数，总十数，除六得四为动爻". Which trigram a thing or a
+        direction belongs to is the caller's choice; `TrigramImage.cast_things` lists the book's things.
+
+        Args:
+            thing (int | str): The trigram of the thing, by its 先天 number (乾1 兑2 离3 震4 巽5 坎6 艮7 坤8) or its
+                name such as "乾". It is the upper trigram.
+            direction (int | str): The trigram of the direction where it is seen, the same way. It is the lower
+                trigram.
+            hour (EarthlyBranch): The hour branch, whose number (子 is 1) is added for the moving line.
+
+        Raises:
+            ValueError: If a trigram is not a number from 1 to 8 or the name of a trigram.
+        """
+        upper, lower = _trigram_number(thing), _trigram_number(direction)
+        return PlumBlossomCast(
+            method=CastMethod.THING_DIRECTION,
+            numbers=(upper, lower),
+            upper=upper,
+            lower=lower,
+            moving_line=_remainder(upper + lower + hour.value, 6),
             added_hour=hour,
         )

@@ -540,7 +540,7 @@ class PlumBlossomChart:
             qi.append(item)
         return PlumBlossomTiming(
             cast_total=None if self.cast is None else self.cast.total,
-            hour_added=self.cast is not None and self.cast.added_hour is not None,
+            posterior=self.cast is not None and self.cast.is_posterior,
             posture=self.posture,
             whole_chart_total=self.whole_chart_total,
             branch_basis=basis,

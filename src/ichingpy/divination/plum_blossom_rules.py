@@ -89,11 +89,14 @@ class TimingBranches(MixEnum):
     """Which branches give the days, months and years of a trigram's qi (卦气之日) for the timing of the outcome
     (应期).
 
-    《梅花易数》 reads the timing by the qi of a trigram, as in 占卦诀: "事应于生体卦气之日；有克体之卦，则事败于克体卦
-    气之日", but it names the branches in two ways. Its definitions point to the trigram's own list, 时序 (生产占:
-    "所谓卦之气数者，即看何为用卦，于八卦时序之类次之"; 求名占: "于八卦所属时序类中断之"), while most of its worked
-    readings go by phase: both examples of 占卜克应之诀, and in 屋宅之占诀 "亥子水年月日" for 坎, "每遇火年月日" for 离
-    and "申酉年" for 兑, though also "酉年月日" for 兑. The default follows the worked readings.
+    《梅花易数》 reads the timing by the qi of a trigram, as in 占卦诀:
+    "事应于生体卦气之日；有克体之卦，则事败于克体卦气之日", but it names the branches in two ways. Its definitions
+    point to the trigram's own list, 时序 (生产占: "所谓卦之气数者，即看何为用卦，于八卦时序之类次之"; 求名占:
+    "于八卦所属时序类中断之"), though 时序 itself reads 艮 and 坤 by phase ("土年月日时", "辰戌丑未月"). Most of its
+    worked readings go by phase: both examples of 占卜克应之诀, and in 屋宅之占诀 "亥子水年月日" for 坎, "每遇火年月日"
+    for 离 and "申酉年" for 兑, though also "酉年月日" for 兑. 先天后天论 gives both:
+    "如乾、兑则应如庚、辛及申金之日，或坤为戌、亥之日时，兑为酉日时……或震取卯，巽取辰之类". It has 辰 only for 巽,
+    and 戌亥, the branches of 乾, for 坤, perhaps an error of the online copy. The default follows the worked readings.
     """
 
     BY_PHASE = 1, "五行取支"
@@ -103,7 +106,7 @@ class TimingBranches(MixEnum):
     BY_TRIGRAM = 2, "卦位取支"
     """The branches of the trigram's own direction (后天方位): 乾 戌亥, 坎 子, 艮 丑寅, 震 卯, 巽 辰巳, 离 午, 坤 未申,
     兑 酉, as 时序 in 八卦万物属类 lists them ("戌亥年月日时" for 乾) and as 占卦诀 says: "于八卦时序类决其日时".
-    屋宅之占诀 reads 兑 as "酉年月日". 时序 also lists other months, such as "辰戌丑未月" for 坤 and "土年月日时" for
+    屋宅之占诀 reads 兑 as "酉年月日". 时序 also has other entries, such as "辰戌丑未月" for 坤 and "土年月日时" for
     艮, which are not used."""
 
 

@@ -13,6 +13,7 @@ import pytest
 
 from ichingpy import (
     BodyUseRelation,
+    CastMethod,
     EarthlyBranch,
     FivePhase,
     HeavenlyStem,
@@ -61,7 +62,7 @@ def seen(
     posture: Posture | None = None,
 ) -> PlumBlossomChart:
     """A cast from what is seen (后天): the thing above, the direction below and the hour added to the moving line."""
-    cast = PlumBlossomCaster(ADD_HOUR).from_numbers(thing, direction, hour=hour)
+    cast = PlumBlossomCaster().from_thing(thing, direction, hour)
     return PlumBlossomDivinationEngine().interpret(cast, posture=posture)
 
 
@@ -118,6 +119,32 @@ def test_time_cast_totals() -> None:
     assert caster.from_lunar(B.Si, 3, 16, B.Mao).total == 29
 
 
+def test_from_thing() -> None:
+    """物卦起例: "以物为上卦，方位为下卦，合物卦之数与方卦之数加时数以取动爻"."""
+    cast = PlumBlossomCaster().from_thing("乾", "巽", B.Mao)
+    assert (cast.method, cast.numbers, cast.upper, cast.lower, cast.moving_line) == (
+        CastMethod.THING_DIRECTION,
+        (QIAN, XUN),
+        QIAN,
+        XUN,
+        4,
+    )
+    assert cast.added_hour is B.Mao and cast.is_posterior and cast.total == 10
+    assert cast.to_dict()["is_posterior"] is True
+    assert PlumBlossomCaster().from_thing(QIAN, XUN, B.Mao) == cast
+    for thing, direction in product(range(1, 9), range(1, 9)):
+        for hour in B:
+            same = PlumBlossomCaster(ADD_HOUR).from_numbers(thing, direction, hour=hour)
+            posterior = PlumBlossomCaster().from_thing(thing, direction, hour)
+            assert same.hexagram.to_dict() == posterior.hexagram.to_dict()
+            assert same.total == posterior.total
+    for bad in (0, 9, True, "天"):
+        with pytest.raises(ValueError):
+            PlumBlossomCaster().from_thing(bad, 1, B.Zi)  # type: ignore[arg-type]
+    with pytest.raises(ValueError):
+        PlumBlossomCaster().from_thing(1, 1.5, B.Zi)  # type: ignore[arg-type]
+
+
 def test_cast_total_of_numbers() -> None:
     assert PlumBlossomCaster().from_numbers(7, 8).total == 15
     assert PlumBlossomCaster(THIRD).from_numbers(4, 5, 6).total == 15
@@ -147,12 +174,15 @@ def test_posture_only_for_casts_with_the_hour() -> None:
     """先天后天论: "后天则以卦数加时数，总之而分行卧坐立之迟速，以为事应之期", while
     "先天之卦，定事应之期，则取之卦气"."""
     plum = PlumBlossomCaster().from_lunar(B.Chen, 12, 17, B.Shen)
-    chart = PlumBlossomDivinationEngine().interpret(plum, posture=Posture.WALKING)
-    assert (chart.timing.cast_total, chart.timing.hour_added, chart.timing.cast_count) == (43, False, None)
     numbers = PlumBlossomCaster().from_numbers(7, 8)
-    chart = PlumBlossomDivinationEngine().interpret(numbers, posture=Posture.SITTING)
-    assert (chart.timing.cast_total, chart.timing.hour_added, chart.timing.cast_count) == (15, False, None)
-    assert seen(QIAN, XUN, B.Mao, Posture.SITTING).timing.hour_added is True
+    # 邻夜扣门借物占 adds the hour but is 先天: "以上并是先得数，以数起卦，所谓先天之数也".
+    knock = PlumBlossomCaster(ADD_HOUR).from_numbers(QIAN, XUN, hour=B.You)
+    three = PlumBlossomCaster(PlumBlossomRules(numbers_add_hour=True)).from_numbers(1, 2, 3, hour=B.Zi)
+    for cast, total in ((plum, 43), (numbers, 15), (knock, 16), (three, 7)):
+        chart = PlumBlossomDivinationEngine().interpret(cast, posture=Posture.SITTING)
+        assert not cast.is_posterior
+        assert (chart.timing.cast_total, chart.timing.posterior, chart.timing.cast_count) == (total, False, None)
+    assert seen(QIAN, XUN, B.Mao, Posture.SITTING).timing.posterior is True
 
 
 def test_posture_factors() -> None:
@@ -477,4 +507,4 @@ def test_timing_to_dict() -> None:
     assert data["qi"][1]["relation"] == BodyUseRelation.OVERCOMES.to_dict()
     none = chart_of(QIAN, XUN, 4).to_dict()["timing"]
     assert none["cast_total"] is None and none["cast_count"] is None and none["posture"] is None
-    assert none["hour_added"] is False
+    assert none["posterior"] is False
