@@ -19,7 +19,7 @@ Features
 4. I-Ching readings (解卦), with the judgement chosen by the number of changing lines
 5. Six Lines charts (六爻排盘), with relatives, roles, spirits, void lines, hidden lines (伏神), strengths in the month, month breaks (月破), the day clash (暗动, 日破, 冲实, 冲散) and void lines that really count (真空, 假空), and the useful god (用神) with its 元神, 忌神 and 仇神, 两现 and whether a hidden line can come out (飞伏)
 6. Export to JSON with `to_dict()`
-7. Chinese and English display. The I-Ching texts are only available in Chinese.
+7. Chinese and English display. The English I-Ching texts are James Legge's public-domain translation (1882).
 
 ## Installation
 

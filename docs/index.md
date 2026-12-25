@@ -21,7 +21,7 @@ Python 3.12 or later is required. See [Installation](install.md) for the depende
 - Four Pillars with exact solar terms: [Datetime to FourPillars](examples/four_pillars.md)
 - I-Ching readings and Six Lines charts: [Readings and charts](examples/readings.md)
 - Results as plain data: [Export to JSON](examples/export.md)
-- Chinese and English can be used as the display language. The I-Ching texts are only available in Chinese.
+- Chinese and English can be used as the display language. The English I-Ching texts are James Legge's public-domain translation (1882): [Readings and charts](examples/readings.md)
 
 ## IChingPy examples
 

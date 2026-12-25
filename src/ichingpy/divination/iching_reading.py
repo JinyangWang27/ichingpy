@@ -22,7 +22,7 @@ class IChingReadingLine:
 
 @dataclass(frozen=True)
 class IChingReading:
-    """The texts of a hexagram in the I-Ching. The texts are only available in Chinese."""
+    """The texts of a hexagram in the I-Ching, in Chinese or English (James Legge's translation, 1882)."""
 
     name: str
     text: str

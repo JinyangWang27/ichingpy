@@ -24,9 +24,28 @@ for text in reading.judgement:
     print(text.hexagram, text.line, text.text, text.is_main)
 ```
 
-`judgement` has the texts that decide the judgement, depending on the number of changing lines. `line` is `None` for the text of a hexagram. `is_main` is `False` if another text is more important. The texts are only available in Chinese.
+`judgement` has the texts that decide the judgement, depending on the number of changing lines. `line` is `None` for the text of a hexagram. `is_main` is `False` if another text is more important.
 
 `judgement` 是根据动爻数量选出的断语。`line` 为 `None` 时表示卦辞；`is_main` 为 `False` 时，以另一条为主。
+
+### English texts (英文经文)
+
+The English texts are James Legge's translation, *The Yî King* (The Sacred Books of the East, vol. XVI, Oxford, 1882), which is in the public domain. `text` comes from Legge's Text (卦辞, 爻辞) and `image` from his Appendix II, the Treatise on the Symbolism (大象, 小象). The transcription is from sacred-texts.com; `source` in `data/iching_en.json` lists the few transcription errors that were corrected. Words in parentheses are Legge's own additions to the Chinese.
+
+Hexagram names are in Hanyu Pinyin with tone marks, so 履 (10) and 旅 (56) are both Lǚ. Line names translate the Chinese: 初九 is First Nine, 九二 is Nine Two, 上六 is Top Six and 用九 is Use of Nine.
+
+英文经文用理雅各（James Legge）1882 年《易经》英译（东方圣书第十六卷），已进入公有领域。`text` 取自其经文（卦辞、爻辞），`image` 取自其附录二象传（大象、小象）。录文来自 sacred-texts.com，所改正的少数录文错误列在 `data/iching_en.json` 的 `source` 中。括号内的词是理雅各为补足文意所加。卦名用带声调的汉语拼音，因此履（10）与旅（56）同为 Lǚ。爻名直译中文：初九为 First Nine，九二为 Nine Two，上六为 Top Six，用九为 Use of Nine。
+
+```python
+icp.set_language("en")  # every engine created without a language (未指定语言的引擎都随之切换)
+reading = icp.IChingDivinationEngine().interpret(icp.Hexagram.from_binary([3, 1, 1, 1, 1, 1]))
+print(reading.name, "->", reading.transformed.name)  # Qián -> Gòu
+print(reading.judgement[0].line, reading.judgement[0].text)
+# First Nine In the first (or lowest) NINE, undivided, (we see its subject as) the dragon lying hid (in the deep). It is not the time for active doing.
+icp.set_language("zh")
+
+english = icp.IChingDivinationEngine(language="en")  # keeps English whatever the display language (固定用英文)
+```
 
 ## Six Lines chart (六爻排盘)
 

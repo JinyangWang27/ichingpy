@@ -50,7 +50,7 @@ def test_interpretation_of_transformed_hexagram_can_be_shown():
 def test_hexagram_can_be_created_with_english_display():
     icp.set_language("en")
     try:
-        assert interpret([1, 1, 1, 1, 1, 1]).name == "乾"
+        assert interpret([1, 1, 1, 1, 1, 1]).name == "Qián"
     finally:
         icp.set_language("zh")
 
