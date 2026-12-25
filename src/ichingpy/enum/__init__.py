@@ -26,6 +26,7 @@ from ichingpy.enum.seasonal_vigor import SeasonalVigor
 from ichingpy.enum.six_relative import SixRelative
 from ichingpy.enum.six_spirit import SixSpirit
 from ichingpy.enum.stem import HeavenlyStem
+from ichingpy.enum.support import SupportSide
 from ichingpy.enum.trigram_position import TrigramPosition
 from ichingpy.enum.trigram_role import TrigramRole
 from ichingpy.enum.useful_source import UsefulOrigin, UsefulSource
@@ -62,6 +63,7 @@ __all__ = [
     "SeasonalVigor",
     "SixRelative",
     "SixSpirit",
+    "SupportSide",
     "RuleOutcome",
     "RuleResolution",
     "UsefulOrigin",

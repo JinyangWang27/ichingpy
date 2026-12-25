@@ -8,8 +8,8 @@ from ichingpy.model.hexagram import Hexagram
 
 class PlumBlossomDivinationEngine(DivinationEngineBase):
     """Make Plum Blossom charts (梅花易数排卦): the original, nuclear and transformed hexagrams, the body and use
-    trigrams, how each trigram relates to the body, the strength of each trigram by season (卦气) and the parties of
-    the body and the use (体党, 用党).
+    trigrams, how each trigram relates to the body, the strength of each trigram by season (卦气), the parties of
+    the body and the use (体党, 用党) and their support (生扶).
 
     Args:
         rules (PlumBlossomRules | None): The conventions where schools differ. The default is `PlumBlossomRules()`.
