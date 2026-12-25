@@ -1,4 +1,5 @@
 from ichingpy.enum.branch import EarthlyBranch
+from ichingpy.enum.cast_method import CastMethod
 from ichingpy.enum.change_relation import ChangeRelation
 from ichingpy.enum.clash_combination import ClashCombination, RelationSource
 from ichingpy.enum.combination import Combination
@@ -26,6 +27,7 @@ from ichingpy.enum.useful_source import UsefulOrigin, UsefulSource
 from ichingpy.enum.void_kind import VoidKind
 
 __all__ = [
+    "CastMethod",
     "ChangeRelation",
     "ClashCombination",
     "Combination",

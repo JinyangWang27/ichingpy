@@ -57,6 +57,7 @@ nav:
                 - Hexagram generation (起卦): examples/hexagram_generation.md
                 - Readings and charts (解卦与排盘): examples/readings.md
                 - Six Line Divination (六爻占卜): examples/six_line_engine.md
+                - Plum Blossom casting (梅花易数起卦): examples/plum_blossom.md
                 - Datetime to FourPillars (公历时间转八字): examples/four_pillars.md
                 - SexagenaryCycle (天干地支): examples/sexagenary_cycle.md
                 - Export to JSON (导出为 JSON): examples/export.md
@@ -87,6 +88,7 @@ nav:
                         - RuleOutcome: api/enum/rule_outcome.md
                         - FlyingRelation: api/enum/flying_relation.md
                         - HiddenEmergence: api/enum/hidden_emergence.md
+                        - CastMethod: api/enum/cast_method.md
                 - Model:
                         - FourPillars: api/model/four_pillars.md
                         - Line: api/model/line.md
@@ -104,6 +106,8 @@ nav:
                         - SixLines: api/divination/six_lines.md
                         - SixLinesChart: api/divination/six_lines_chart.md
                         - SixLinesRules: api/divination/six_lines_rules.md
+                        - PlumBlossomCast: api/divination/plum_blossom_cast.md
+                        - PlumBlossomRules: api/divination/plum_blossom_rules.md
 markdown_extensions:
         - tables
         - toc:

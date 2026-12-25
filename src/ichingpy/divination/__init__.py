@@ -1,5 +1,13 @@
 from ichingpy.divination.iching import IChingDivinationEngine
 from ichingpy.divination.iching_reading import IChingReading
+from ichingpy.divination.plum_blossom_cast import PlumBlossomCast, PlumBlossomCaster
+from ichingpy.divination.plum_blossom_rules import (
+    DayBoundary,
+    LeapMonth,
+    PlumBlossomRules,
+    ThreeNumberLine,
+    YearBoundary,
+)
 from ichingpy.divination.six_lines import SixLinesDivinationEngine
 from ichingpy.divination.six_lines_chart import (
     SixLinesChart,
@@ -38,4 +46,11 @@ __all__ = [
     "UsefulChoice",
     "AbsentUseful",
     "IChingReading",
+    "PlumBlossomCast",
+    "PlumBlossomCaster",
+    "PlumBlossomRules",
+    "YearBoundary",
+    "LeapMonth",
+    "DayBoundary",
+    "ThreeNumberLine",
 ]
