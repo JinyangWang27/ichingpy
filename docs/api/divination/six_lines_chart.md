@@ -12,4 +12,6 @@
 
 ::: ichingpy.divination.six_lines_chart.SixLinesUsefulGod
 
+::: ichingpy.divination.six_lines_chart.SixLinesUsefulLine
+
 ::: ichingpy.divination.six_lines_chart.SixLinesGodState

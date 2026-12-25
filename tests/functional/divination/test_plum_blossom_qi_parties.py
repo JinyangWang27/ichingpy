@@ -61,7 +61,7 @@ def test_plum_viewing_seasonal_qi() -> None:
     assert [(q.role, q.trigram, q.phase, q.strength, q.vigor) for q in qi] == expected
     assert [q.vigor.label for q in qi] == ["不盛不衰", "不盛不衰", "不盛不衰", "不盛不衰", "盛"]
 
-    # By 八卦旺衰, 离 declines in the earth months ("离旺于夏，衰于四季").
+    # By 八卦旺衰 in other online copies, 离 declines in the earth months (离旺于夏，衰于四季).
     resting = plum_viewing(RESTING).seasonal_qi
     assert resting is not None
     assert [q.vigor for q in resting] == [
@@ -103,9 +103,9 @@ def test_plum_viewing_to_dict() -> None:
 @pytest.mark.parametrize(
     ("season", "months", "flourishing", "overcome", "resting"),
     [
-        # 体用总诀: "盛者，如春震巽、秋乾兑、夏离、冬坎，四季之月坤艮是也。
-        # 衰者，春坤艮、秋震巽、夏乾兑、冬离、四季之月坎是也"
-        # 八卦旺衰: 乾兑衰于冬, 震巽衰于夏, 坤艮衰于秋, 离衰于四季, 坎衰于春.
+        # 体用总诀: "盛者如春震、巽、秋乾、兑，夏离，冬坎，四季之月坤、艮是也。
+        # 衰者，春坤、艮，秋震、巽，夏乾兑，冬离，四季之月坎是也"
+        # 八卦旺衰 (other online copies, not Wikisource): 乾兑衰于冬, 震巽衰于夏, 坤艮衰于秋, 离衰于四季, 坎衰于春.
         ("春", ["Yin", "Mao"], {ZHEN, XUN}, {KUN, GEN}, {KAN}),
         ("夏", ["Si", "Wu"], {LI}, {QIAN, DUI}, {ZHEN, XUN}),
         ("秋", ["Shen", "You"], {QIAN, DUI}, {ZHEN, XUN}, {KUN, GEN}),

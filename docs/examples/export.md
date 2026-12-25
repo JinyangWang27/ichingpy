@@ -41,6 +41,7 @@ Use `name` or `value` in programs, and `label` for display. The result does not 
 - `inner`, `outer`: the two trigrams (内卦、外卦)
 - `transformed`: the transformed hexagram, or `None` if no line changes (变卦，没有动爻时为 `None`)
 
-Interpretations are not included. [Readings and charts](readings.md) have their own `to_dict()`.
+Interpretations are not included. [Readings and charts](readings.md) and [Plum Blossom charts](plum_blossom.md) have
+their own `to_dict()`.
 
-不包含卦辞和装卦结果，它们由[解卦与排盘](readings.md)的 `to_dict()` 导出。
+不包含卦辞、装卦和梅花易数排卦结果，它们由[解卦与排盘](readings.md)和[梅花易数](plum_blossom.md)的 `to_dict()` 导出。

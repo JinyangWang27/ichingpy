@@ -20,6 +20,7 @@ Python 3.12 or later is required. See [Installation](install.md) for the depende
 - Hexagram generation from yarrow stalks, three coins or a datetime: [Hexagram generation](examples/hexagram_generation.md)
 - Four Pillars with exact solar terms: [Datetime to FourPillars](examples/four_pillars.md)
 - I-Ching readings and Six Lines charts: [Readings and charts](examples/readings.md)
+- Plum Blossom charts (梅花易数) with body and use, the strength by season, images, outside omens and timing: [Plum Blossom](examples/plum_blossom.md)
 - Results as plain data: [Export to JSON](examples/export.md)
 - Chinese and English can be used as the display language. The English I-Ching texts are James Legge's public-domain translation (1882): [Readings and charts](examples/readings.md)
 
