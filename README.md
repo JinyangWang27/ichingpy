@@ -22,9 +22,10 @@ the tests include the books' worked examples. The library makes no judgment of g
 3. Arithmetic on the Heavenly Stems and Earthly Branches (干支)
 4. I-Ching readings (解卦), with the judgement chosen by the number of changing lines
 5. Six Lines charts (六爻排盘), following 《增删卜易》 by default:
-   - relatives, subject and object (世应), spirits, void lines and hidden lines (伏神)
+   - relatives, subject and object (世应), spirits, void lines, and hidden lines (伏神) with their relation to the
+     line they hide under (飞伏生克)
    - with the month and day: strengths in the month, month breaks (月破), the day clash (暗动, 日破, 冲实, 冲散) and
-     真空 or 假空, and whether a hidden line can come out (飞伏)
+     真空 or 假空, and whether a hidden line can come out (伏神得出)
    - the useful god (用神) with its 元神, 忌神 and 仇神, and 两现
    - changes (回头生克, 进神退神, 反吟伏吟), 六冲 and 六合, clashes and combinations (合起, 合绊, 冲中逢合, 合处逢冲),
      三合局, the stages of growth (十二长生), and 独发, 独静 and 乱动
@@ -137,7 +138,7 @@ The chart also has:
 - for each changing line, its relation to its changed line (回头生克, 进神退神, 化墓, 化绝, 反吟, 伏吟)
 - for each line, its stage of growth against the day (十二长生) and its combinations with the day and month (合起, 合绊)
 - for the whole hexagram, 六冲, 六合, the 反吟 or 伏吟 of each trigram, 三合局, and 独发 or 独静
-- with both pillars, whether each hidden line can come out (飞伏)
+- with both pillars, whether each hidden line can come out (伏神得出)
 
 Pass `useful_god=icp.SixRelative.WEALTH` (or another relative, or 世 or 应) to mark the useful god (用神), 元神, 忌神
 and 仇神, and choose a line when it appears twice (两现). With both pillars, the chart also judges whether the 元神
