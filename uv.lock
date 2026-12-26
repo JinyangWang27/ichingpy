@@ -363,7 +363,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "ipykernel", marker = "extra == 'dev'" },
-    { name = "lunar-lite", specifier = "~=0.1" },
+    { name = "lunar-lite", specifier = ">=2.3.1,<3" },
     { name = "mkdocstrings", marker = "extra == 'dev'" },
     { name = "mkdocstrings-python", marker = "extra == 'dev'" },
     { name = "mypy", marker = "extra == 'dev'" },
@@ -602,16 +602,16 @@ wheels = [
 
 [[package]]
 name = "lunar-lite"
-version = "0.1.0"
+version = "2.4.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/6f/78/b7ed59f55e987bde964253eefd1f17173e7cd1033a7e5d0ea6445dab01e4/lunar_lite-0.1.0.tar.gz", hash = "sha256:164a18d778e1129ef566f3f2eb0f89301b74ae727e822834a387ac3cd374a2ca", size = 144897, upload-time = "2026-12-16T06:45:10.989Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/75/ea/670e5c9e551f19b4604bed6f31fabf924f0010cd583685374ce448f94d31/lunar_lite-2.4.0.tar.gz", hash = "sha256:ba93fb9ec743abbff9674c3de86d3bd1fcb80ce0ac78410f19c0a687b39fa526", size = 175614, upload-time = "2026-12-26T17:15:38.046Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/32/e8/ab97ff32899ed96ae6bde1815cc8f06002f27439a60ed89d7c2f37b4117a/lunar_lite-0.1.0-cp39-abi3-macosx_10_12_x86_64.whl", hash = "sha256:25d6bfc523b1eea412a05dea42c1ac7056496528b451d3499cb89f672433a194", size = 280489, upload-time = "2026-12-16T06:45:01.821Z" },
-    { url = "https://files.pythonhosted.org/packages/c9/41/d3e8faf552c53b04b2d736c2eb9c55e1dc957b5eaa7c8eb6573d58910f0d/lunar_lite-0.1.0-cp39-abi3-macosx_11_0_arm64.whl", hash = "sha256:0c0b3d1ecaef62f36c5666fe278819c538a445877df6b3284ba815cf467c0345", size = 275474, upload-time = "2026-12-16T06:45:03.463Z" },
-    { url = "https://files.pythonhosted.org/packages/c7/55/1c00181d2792170ce7a8f031d3e3ac9751ea872ade37870e7a4faf017bf3/lunar_lite-0.1.0-cp39-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:b716cd5407a7a84bafb63abf2bdf0f85b778181f95460c86e7e63cea1d44fde5", size = 284785, upload-time = "2026-12-16T06:45:05.068Z" },
-    { url = "https://files.pythonhosted.org/packages/e3/0e/3d6cfa944dd48b2e0b8848c6b92647fa1afdadf59308bb85277836bc0816/lunar_lite-0.1.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:c139d87cede0829a3d5376d07a1e283af7faaec39fc1526a150d7eb09e84c09b", size = 294966, upload-time = "2026-12-16T06:45:06.496Z" },
-    { url = "https://files.pythonhosted.org/packages/54/ab/94cfb6bc03b0ff70b5afe8ae0d6aa03d2bbdf42c78436d76035ebeb77c09/lunar_lite-0.1.0-cp39-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:ac52ae798fc80695c564c7f8600f36b9f92257bfce627b24f8fc346e846d5bd8", size = 507672, upload-time = "2026-12-16T06:45:08.233Z" },
-    { url = "https://files.pythonhosted.org/packages/26/e4/375e409e537e5303d60e106e789decc9c4e2d01b06a7ffc9f4785a4c195f/lunar_lite-0.1.0-cp39-abi3-win_amd64.whl", hash = "sha256:b3902a86e14ee982f5a8bdd15408fdfe2f62f29f58e97993abe1a1882418383c", size = 212283, upload-time = "2026-12-16T06:45:09.654Z" },
+    { url = "https://files.pythonhosted.org/packages/2a/56/7a28e246d3b0974d8c333905c660850197f6ea17709fa8c1f961e35bcd6c/lunar_lite-2.4.0-cp39-abi3-macosx_10_12_x86_64.whl", hash = "sha256:c567a06ad96c62c8d3759552e5669700d120d9e4cc274d603349d0ef707a8779", size = 285553, upload-time = "2026-12-26T17:15:30.237Z" },
+    { url = "https://files.pythonhosted.org/packages/3a/f4/21a1cae72b0db1f038b47cf54264c10cfae34fe178c40badd2a4dbe3e4a9/lunar_lite-2.4.0-cp39-abi3-macosx_11_0_arm64.whl", hash = "sha256:760f2d98b77c1235ca32fe801b0341960f483056d251b2b242d5e96f848175eb", size = 282380, upload-time = "2026-12-26T17:15:31.717Z" },
+    { url = "https://files.pythonhosted.org/packages/9d/55/8d6160555040b1f8c7badb621b36b9064052bb0515ad970783f0c32932f0/lunar_lite-2.4.0-cp39-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:0d692733f13c3d48532580b400d21f617b8e57d75f50d389196ef37f5aad1579", size = 290015, upload-time = "2026-12-26T17:15:33.107Z" },
+    { url = "https://files.pythonhosted.org/packages/36/2c/9e3713e067c79757921a8ea5b366cf173631cf9267c6097f2aeea53f1b3b/lunar_lite-2.4.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:abf992ec486c0e051012b38195a0ee26c20b64ce8297c26226d1fb36491dd316", size = 300582, upload-time = "2026-12-26T17:15:34.306Z" },
+    { url = "https://files.pythonhosted.org/packages/01/f4/a81179a631844a22133804e485a0c6d7d3c8c4ca6810c7d941b793722cc9/lunar_lite-2.4.0-cp39-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:dce5b585fc5a2bc45b18b7bebc093c5c3477e817825d1b4f5cb6238da3288450", size = 513594, upload-time = "2026-12-26T17:15:35.582Z" },
+    { url = "https://files.pythonhosted.org/packages/48/60/82e25022dc0d13f61d896555a0a72a21e055f17a48a76c2e866c534a0ef5/lunar_lite-2.4.0-cp39-abi3-win_amd64.whl", hash = "sha256:37b67fe3e433909b47fa6f53c23a97c4a4a8138e9bdac4ae208b61b8517596f1", size = 218071, upload-time = "2026-12-26T17:15:36.821Z" },
 ]
 
 [[package]]
