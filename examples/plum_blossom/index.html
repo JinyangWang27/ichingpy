@@ -1,0 +1,3326 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="An object-oriented Python library for working with the I-Ching with type annotations">
+      
+      
+      
+        <link rel="canonical" href="https://jinyangwang27.github.io/ichingpy/examples/plum_blossom/">
+      
+      
+      
+      
+        <link rel="prev" href="../six_line_engine/">
+      
+      
+        <link rel="next" href="../four_pillars/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.8">
+    
+    
+      
+        <title>Plum Blossom (梅花易数) - IChingPy</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/ichingpy.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="IChingPy" class="md-header__button md-logo" aria-label="IChingPy" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8 8 8 0 0 0 8 8 4 4 0 0 1-4-4 4 4 0 0 1 4-4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 2.5A1.5 1.5 0 0 1 13.5 8 1.5 1.5 0 0 1 12 9.5 1.5 1.5 0 0 1 10.5 8 1.5 1.5 0 0 1 12 6.5m0 8a1.5 1.5 0 0 0-1.5 1.5 1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5 1.5 1.5 0 0 0-1.5-1.5"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IChingPy
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Plum Blossom (梅花易数)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/JinyangWang27/ichingpy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    JinyangWang27/ichingpy
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  Get Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../hexagram_generation/" class="md-tabs__link">
+          
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../api/enum/stem/" class="md-tabs__link">
+          
+  
+  API Documentation
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="IChingPy" class="md-nav__button md-logo" aria-label="IChingPy" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8 8 8 0 0 0 8 8 4 4 0 0 1-4-4 4 4 0 0 1 4-4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 2.5A1.5 1.5 0 0 1 13.5 8 1.5 1.5 0 0 1 12 9.5 1.5 1.5 0 0 1 10.5 8 1.5 1.5 0 0 1 12 6.5m0 8a1.5 1.5 0 0 0-1.5 1.5 1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5 1.5 1.5 0 0 0-1.5-1.5"/></svg>
+
+    </a>
+    IChingPy
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/JinyangWang27/ichingpy" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    JinyangWang27/ichingpy
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Get Started
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Get Started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Welcome to IChingPy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Examples
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hexagram_generation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Hexagram generation (起卦)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../readings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Readings and charts (解卦与排盘)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../six_line_engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Six Line Divination (六爻占卜)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plum Blossom (梅花易数)
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plum Blossom (梅花易数)
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Page contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Page contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#from-the-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From the time (年月日时起卦)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From numbers (报数起卦)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-a-thing-and-its-direction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From a thing and its direction (后天端法)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#body-and-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Body and use (体用与生克)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strength-by-season-the-parties-and-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Strength by season, the parties and support (卦气旺衰、体党用党与生体生用)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#images" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Images (八卦类象)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outside-omens" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Outside omens (外应)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timing-of-the-outcome" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Timing of the outcome (应期)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rules (规则)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../four_pillars/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Datetime to FourPillars (公历时间转八字)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sexagenary_cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SexagenaryCycle (天干地支)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Export to JSON (导出为 JSON)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API Documentation
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API Documentation
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Enum
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Enum
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/stem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HeavenlyStem
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/branch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  EarthlyBranch
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/five_phase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FivePhase
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/mixed_enum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  MixEnum
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/line_status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LineStatus
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/seasonal_strength/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SeasonalStrength
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/six_spirit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SixSpirit
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/six_relative/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SixRelative
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/hexagram_role/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HexagramRole
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/day_clash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DayClash
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/void_kind/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VoidKind
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/growth_stage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GrowthStage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/phase_relation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PhaseRelation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/change_relation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ChangeRelation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/progression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Progression
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/recitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Recitation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/combination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Combination
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/hexagram_harmony/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HexagramHarmony
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/lone_line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LoneLine
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/clash_combination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ClashCombination
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/god_role/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GodRole
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/god_condition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GodCondition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/useful_source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  UsefulSource
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/rule_outcome/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RuleOutcome
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/flying_relation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FlyingRelation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/hidden_emergence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HiddenEmergence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/cast_method/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CastMethod
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/trigram_position/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  TrigramPosition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/body_use_relation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  BodyUseRelation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/trigram_role/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  TrigramRole
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/seasonal_vigor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SeasonalVigor
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/party/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PartySide and PartyBalance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SupportSide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/image_category/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ImageCategory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/omen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OmenKind, OmenBearing and OmenForce
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/posture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Posture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/timing_stage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  TimingStage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Model
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Model
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/model/four_pillars/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FourPillars
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/model/line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/model/trigram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trigram
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/model/hexagram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Hexagram
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/model/sexagenary_cycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SexagenaryCycle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2_6" id="__nav_3_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Interpretations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Interpretations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/model/interpretation/base/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  BaseInterpretation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2_6_2" id="__nav_3_2_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Line
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_2_6_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2_6_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Line
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/model/interpretation/line/six_line_line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SixLineLineInterpretation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Divination
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Divination
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/base/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  base
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/iching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  IChing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/iching_reading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  IChingReading
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/six_lines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SixLines
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/six_lines_chart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SixLinesChart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/six_lines_rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SixLinesRules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom_cast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PlumBlossomCast
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom_rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PlumBlossomRules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PlumBlossom
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom_chart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PlumBlossomChart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom_images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  TrigramImage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom_omens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PlumBlossomOmen
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom_timing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PlumBlossomTiming
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Page contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Page contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#from-the-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From the time (年月日时起卦)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From numbers (报数起卦)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-a-thing-and-its-direction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From a thing and its direction (后天端法)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#body-and-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Body and use (体用与生克)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strength-by-season-the-parties-and-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Strength by season, the parties and support (卦气旺衰、体党用党与生体生用)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#images" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Images (八卦类象)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outside-omens" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Outside omens (外应)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timing-of-the-outcome" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Timing of the outcome (应期)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rules (规则)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="plum-blossom">Plum Blossom (梅花易数)<a class="headerlink" href="#plum-blossom" title="Permanent link">&para;</a></h1>
+<p><code>PlumBlossomCaster</code> casts a hexagram as in 《梅花易数》. It supports the time cast (年月日时起卦), casts from two
+or three numbers, and the cast from a thing and its direction (后天端法). The other casts of the book, such as from
+characters (字占), sounds (声音占) or the number of things seen (物数占), are not supported yet.</p>
+<p><code>PlumBlossomCaster</code> 按《梅花易数》起卦，目前支持年月日时起卦、两数三数起卦和后天端法（物卦方卦）起卦，字占、声音占、
+物数占等尚未支持。</p>
+<p>Every cast has exactly one moving line. The cast records how it was made, and <code>hexagram</code> gives the original
+hexagram (本卦).</p>
+<h2 id="from-the-time">From the time (年月日时起卦)<a class="headerlink" href="#from-the-time" title="Permanent link">&para;</a></h2>
+<p>The year branch number (子 is 1), the lunar month and day and the hour branch number give the hexagram:</p>
+<ul>
+<li>upper trigram (上卦): (year + month + day) mod 8</li>
+<li>lower trigram (下卦): (year + month + day + hour) mod 8</li>
+<li>moving line (动爻): (year + month + day + hour) mod 6</li>
+</ul>
+<p>A remainder of 0 counts as 8 or 6. The example 观梅占 of the book, 辰年十二月十七日申时, is 16 January 2025 at 16:00:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">ichingpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">icp</span>
+
+<span class="n">cast</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomCaster</span><span class="p">()</span><span class="o">.</span><span class="n">from_datetime</span><span class="p">(</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">cast</span><span class="o">.</span><span class="n">numbers</span>  <span class="c1"># (5, 12, 17, 9)</span>
+<span class="n">cast</span><span class="o">.</span><span class="n">upper_trigram</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">cast</span><span class="o">.</span><span class="n">lower_trigram</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">cast</span><span class="o">.</span><span class="n">moving_line</span>  <span class="c1"># (&#39;兑&#39;, &#39;离&#39;, 1)</span>
+<span class="n">hexagram</span> <span class="o">=</span> <span class="n">cast</span><span class="o">.</span><span class="n">hexagram</span>  <span class="c1"># 革 -&gt; 咸</span>
+<span class="n">hexagram</span><span class="o">.</span><span class="n">get_nuclear</span><span class="p">()</span>  <span class="c1"># 姤</span>
+</code></pre></div>
+<p>The same cast from a lunar date:
+<div class="language-python highlight"><pre><span></span><code><span class="n">cast</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomCaster</span><span class="p">()</span><span class="o">.</span><span class="n">from_lunar</span><span class="p">(</span><span class="n">icp</span><span class="o">.</span><span class="n">EarthlyBranch</span><span class="o">.</span><span class="n">Chen</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="n">icp</span><span class="o">.</span><span class="n">EarthlyBranch</span><span class="o">.</span><span class="n">Shen</span><span class="p">)</span>
+</code></pre></div></p>
+<h2 id="from-numbers">From numbers (报数起卦)<a class="headerlink" href="#from-numbers" title="Permanent link">&para;</a></h2>
+<p>The first number gives the upper trigram and the second the lower trigram. Two numbers take the moving line from
+their sum. Three numbers take it from the sum of all three by default, or from the third alone.</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">cast</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomCaster</span><span class="p">()</span><span class="o">.</span><span class="n">from_numbers</span><span class="p">(</span><span class="mi">28</span><span class="p">,</span> <span class="mi">36</span><span class="p">)</span>  <span class="c1"># 震 over 震, moving line 4</span>
+<span class="n">rules</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomRules</span><span class="p">(</span><span class="n">three_number_line</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">ThreeNumberLine</span><span class="o">.</span><span class="n">THIRD</span><span class="p">)</span>
+<span class="n">cast</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomCaster</span><span class="p">(</span><span class="n">rules</span><span class="p">)</span><span class="o">.</span><span class="n">from_numbers</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>  <span class="c1"># 艮 over 巽, moving line 3</span>
+</code></pre></div>
+<h2 id="from-a-thing-and-its-direction">From a thing and its direction (后天端法)<a class="headerlink" href="#from-a-thing-and-its-direction" title="Permanent link">&para;</a></h2>
+<p>The trigram of a thing seen is the upper trigram and the trigram of its direction the lower trigram, and the moving
+line is their 先天 numbers and the hour: "以物为上卦，方位为下卦，合物卦之数与方卦之数加时数以取动爻" (物卦起例). Which
+trigram a thing or a direction belongs to is the caller's choice. In 老人有忧色占 an old man (乾) goes toward 巽:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">cast</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomCaster</span><span class="p">()</span><span class="o">.</span><span class="n">from_thing</span><span class="p">(</span><span class="s2">&quot;乾&quot;</span><span class="p">,</span> <span class="s2">&quot;巽&quot;</span><span class="p">,</span> <span class="n">icp</span><span class="o">.</span><span class="n">EarthlyBranch</span><span class="o">.</span><span class="n">Mao</span><span class="p">)</span>  <span class="c1"># 姤, moving line 4</span>
+<span class="n">cast</span><span class="o">.</span><span class="n">total</span><span class="p">,</span> <span class="n">cast</span><span class="o">.</span><span class="n">is_posterior</span>  <span class="c1"># (10, True)</span>
+</code></pre></div>
+<p>The trigrams come before the numbers, so this is a 后天 cast; the others start from numbers (先天). The book times
+the two differently (see the timing of the outcome below). The hour is required ("后天起卦定爻必加时而后可"), and the
+trigrams count by their 先天 numbers, which 先天后天论 chooses over the 洛书 numbers ("今人多以坎一、坤二……之数为用");
+the 洛书 numbering is not supported.</p>
+<h2 id="body-and-use">Body and use (体用与生克)<a class="headerlink" href="#body-and-use" title="Permanent link">&para;</a></h2>
+<p><code>PlumBlossomDivinationEngine</code> makes the chart of a cast: the original, nuclear and transformed hexagrams (本互变),
+the body and use trigrams (体用), and how each of the other trigrams relates to the body (比和, 生体, 体生, 克体,
+体克). The trigram with the moving line is the use (用卦) and the other is the body (体卦). The nuclear trigram on the
+body's side is the body nuclear (体互), the one on the use's side the use nuclear (用互), and the trigram of the
+transformed hexagram on the use's side the transformed use (变卦).</p>
+<p><code>PlumBlossomDivinationEngine</code> 排出本卦、互卦、变卦，定体用，并给出用卦、体互、用互、变卦与体卦的五行生克。</p>
+<p>For 观梅占:
+<div class="language-python highlight"><pre><span></span><code><span class="n">cast</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomCaster</span><span class="p">()</span><span class="o">.</span><span class="n">from_lunar</span><span class="p">(</span><span class="n">icp</span><span class="o">.</span><span class="n">EarthlyBranch</span><span class="o">.</span><span class="n">Chen</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="n">icp</span><span class="o">.</span><span class="n">EarthlyBranch</span><span class="o">.</span><span class="n">Shen</span><span class="p">)</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomDivinationEngine</span><span class="p">()</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">cast</span><span class="p">)</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">chart</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">phase</span><span class="o">.</span><span class="n">label</span>  <span class="c1"># (&#39;兑&#39;, &#39;金&#39;)</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">use</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">chart</span><span class="o">.</span><span class="n">use_relation</span><span class="o">.</span><span class="n">label</span>  <span class="c1"># (&#39;离&#39;, &#39;克体&#39;)</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">body_nuclear</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">chart</span><span class="o">.</span><span class="n">body_nuclear_relation</span><span class="o">.</span><span class="n">label</span>  <span class="c1"># (&#39;乾&#39;, &#39;比和&#39;)</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">use_nuclear</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">chart</span><span class="o">.</span><span class="n">use_nuclear_relation</span><span class="o">.</span><span class="n">label</span>  <span class="c1"># (&#39;巽&#39;, &#39;体克&#39;)</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">transformed_use</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">chart</span><span class="o">.</span><span class="n">transformed_use_relation</span><span class="o">.</span><span class="n">label</span>  <span class="c1"># (&#39;艮&#39;, &#39;生体&#39;)</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>  <span class="c1"># ready for JSON</span>
+</code></pre></div></p>
+<table>
+<thead>
+<tr>
+<th>Trigram</th>
+<th>观梅占</th>
+<th>Relation to the body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>body</code> (体卦)</td>
+<td>兑金</td>
+<td></td>
+</tr>
+<tr>
+<td><code>use</code> (用卦)</td>
+<td>离火</td>
+<td>克体</td>
+</tr>
+<tr>
+<td><code>body_nuclear</code> (体互)</td>
+<td>乾金</td>
+<td>比和</td>
+</tr>
+<tr>
+<td><code>use_nuclear</code> (用互)</td>
+<td>巽木</td>
+<td>体克</td>
+</tr>
+<tr>
+<td><code>transformed_use</code> (变卦)</td>
+<td>艮土</td>
+<td>生体</td>
+</tr>
+</tbody>
+</table>
+<p>A hexagram cast another way can also be charted, if it has exactly one moving line: body and use are not defined
+for more or fewer. The hexagrams and trigrams are made anew on each access, so changing one does not change the
+chart. The strength by season, the parties, the images (类象), the outside omens (外应) and the timing (应期) are
+below.</p>
+<h2 id="strength-by-season-the-parties-and-support">Strength by season, the parties and support (卦气旺衰、体党用党与生体生用)<a class="headerlink" href="#strength-by-season-the-parties-and-support" title="Permanent link">&para;</a></h2>
+<p><code>chart.seasonal_qi</code> gives the strength of the body, the use, the body nuclear, the use nuclear and the transformed use
+in the month of the cast: the strength of its phase (旺相休囚死) and whether 《梅花易数》 calls it flourishing (盛) or
+declining (衰). 体用总诀 says "体之卦气宜盛不宜衰" (the Wikisource transcription punctuates "刻应变卦为事之终。应体之卦气"; the 应 is
+read here as ending the clause before, 变卦为事之终应), with "盛者如春震、巽、秋乾、兑，夏离，冬坎，四季之月坤、艮是也". The
+month is the lunar month of a time cast by default (正月 is 寅, 十二月 is 丑); give <code>month</code> to <code>interpret()</code> for another
+month or for a number cast. Without a month, <code>seasonal_qi</code> is None.</p>
+<p><code>chart.parties</code> gives the body's and the use's parties (体党, 用党) among the body nuclear, the use nuclear and the
+transformed use: "体党多而体势盛，用党多则体势衰。如卦体是金，而互变皆金，则是体之党多". Each member records how its
+phase relates to the body's and the use's, and <code>balance</code> says which party is larger. When both are the same size, the
+book gives no rule, so the balance is <code>PartyBalance.EVEN</code> and no side is chosen. The library makes no judgment of good
+or bad fortune.</p>
+<p><code>chart.seasonal_qi</code> 给出体、用、体互、用互、变卦在月令中的旺相休囚死及书中所说的盛衰；<code>chart.parties</code> 给出体党、用党
+及每一卦与体用的生克依据，党数相当时不作判断。</p>
+<p>For 观梅占, in 十二月 (丑, an earth month):
+<div class="language-python highlight"><pre><span></span><code><span class="n">chart</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomDivinationEngine</span><span class="p">()</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">cast</span><span class="p">)</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">month</span><span class="o">.</span><span class="n">label</span>  <span class="c1"># &#39;丑&#39;</span>
+<span class="p">[(</span><span class="n">q</span><span class="o">.</span><span class="n">trigram</span><span class="p">,</span> <span class="n">q</span><span class="o">.</span><span class="n">strength</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">q</span><span class="o">.</span><span class="n">vigor</span><span class="o">.</span><span class="n">label</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">seasonal_qi</span><span class="p">]</span>
+<span class="c1"># [(&#39;兑&#39;, &#39;相&#39;, &#39;不盛不衰&#39;), (&#39;离&#39;, &#39;休&#39;, &#39;不盛不衰&#39;), (&#39;乾&#39;, &#39;相&#39;, &#39;不盛不衰&#39;), (&#39;巽&#39;, &#39;囚&#39;, &#39;不盛不衰&#39;), (&#39;艮&#39;, &#39;旺&#39;, &#39;盛&#39;)]</span>
+<span class="p">[(</span><span class="n">m</span><span class="o">.</span><span class="n">trigram</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">side</span><span class="o">.</span><span class="n">label</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">parties</span><span class="o">.</span><span class="n">members</span><span class="p">]</span>  <span class="c1"># [(&#39;乾&#39;, &#39;体党&#39;), (&#39;巽&#39;, &#39;非党&#39;), (&#39;艮&#39;, &#39;非党&#39;)]</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">parties</span><span class="o">.</span><span class="n">balance</span><span class="o">.</span><span class="n">label</span>  <span class="c1"># &#39;体党多&#39;</span>
+</code></pre></div></p>
+<p><code>chart.support</code> gives the trigrams among the same three whose phase generates the body (生体) or the use (生用).
+The book keeps this apart from the parties: a party has the same phase ("如卦体是金，而互变皆金，则是体之党多"), while
+its examples speak of generating trigrams on their own. In 观梅占 the use nuclear 巽木 strengthens the use 离火, which
+overcomes the body ("互中巽木，复三起离火，则克体之卦气盛"; other online copies read 复生离火 for 复三起离火), and
+the transformed use 艮土 helps the body ("变为艮土，兑金得生").
+In 西林寺牌额占 the use nuclear 坤 is in the use's party and still generates the body ("用互俱生体"). There is no
+balance of support: 体用论 counts the trigrams that generate the body ("生体多者则愈吉"), so <code>body_support</code> can be
+counted, together with <code>use_relation</code> for the use itself, but the book gives no rule for weighing the support of the body against that of the use.</p>
+<p><code>chart.support</code> 给出生体、生用的互卦和变卦。党只算比和，生体生用另列，两者可以同时成立。
+<div class="language-python highlight"><pre><span></span><code><span class="p">[(</span><span class="n">m</span><span class="o">.</span><span class="n">trigram</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">side</span><span class="o">.</span><span class="n">label</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">support</span><span class="o">.</span><span class="n">members</span><span class="p">]</span>  <span class="c1"># [(&#39;乾&#39;, &#39;不生体用&#39;), (&#39;巽&#39;, &#39;生用&#39;), (&#39;艮&#39;, &#39;生体&#39;)]</span>
+<span class="p">[</span><span class="n">role</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">support</span><span class="o">.</span><span class="n">body_support</span><span class="p">]</span>  <span class="c1"># [&#39;变卦&#39;]</span>
+<span class="p">[</span><span class="n">role</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">support</span><span class="o">.</span><span class="n">use_support</span><span class="p">]</span>  <span class="c1"># [&#39;用互&#39;]</span>
+</code></pre></div></p>
+<h2 id="images">Images (八卦类象)<a class="headerlink" href="#images" title="Permanent link">&para;</a></h2>
+<p><code>TrigramImage</code> gives what each trigram stands for, as 《梅花易数》卷一 lists it, and <code>chart.images</code> gives the images of
+the five trigrams of a chart. The book has three lists:</p>
+<ul>
+<li><code>cast_things</code>: 八卦万物属类 in 物卦起例, the things that give the upper trigram when a cast starts from what is
+  seen ("以物为上卦"), as 老人 gives 乾 and 牛 gives 坤.</li>
+<li><code>things</code>: 八卦类象.</li>
+<li><code>categories</code>: the later 八卦万物属类, by <code>ImageCategory</code> (天时, 地理, 人物, 人事, 身体, 时序, 动物, 静物 and so on).
+  Some categories, such as 婚姻 or 求名, are the book's readings for a matter of inquiry, often by season. They are
+  the book's text, and the library does not apply them.</li>
+</ul>
+<p><code>TrigramImage</code> 按《梅花易数》卷一列出八卦类象：物卦起例的八卦万物属类、八卦类象，以及分门类的八卦万物属类。库只给出
+书中所列，不取象，不断卦。</p>
+<p>The library does not choose which image fits a question, and it reads nothing from the images. In 观梅占 the book
+takes 兑为少女 from the body and 巽为股 from the use nuclear:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">chart</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomDivinationEngine</span><span class="p">()</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">cast</span><span class="p">)</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="n">icp</span><span class="o">.</span><span class="n">TrigramRole</span><span class="o">.</span><span class="n">BODY</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">icp</span><span class="o">.</span><span class="n">ImageCategory</span><span class="o">.</span><span class="n">PERSON</span><span class="p">)</span>  <span class="c1"># (&#39;少女&#39;, &#39;妾&#39;, &#39;歌妓&#39;, &#39;伶人&#39;, &#39;译人&#39;, &#39;巫师&#39;)</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="n">icp</span><span class="o">.</span><span class="n">TrigramRole</span><span class="o">.</span><span class="n">USE_NUCLEAR</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">icp</span><span class="o">.</span><span class="n">ImageCategory</span><span class="o">.</span><span class="n">BODY</span><span class="p">)</span>  <span class="c1"># (&#39;肱&#39;, &#39;股&#39;, &#39;气&#39;, &#39;风疾&#39;)</span>
+<span class="n">icp</span><span class="o">.</span><span class="n">TrigramImage</span><span class="o">.</span><span class="n">of</span><span class="p">(</span><span class="s2">&quot;乾&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">cast_things</span><span class="p">[:</span><span class="mi">7</span><span class="p">]</span>  <span class="c1"># (&#39;天&#39;, &#39;父&#39;, &#39;老人&#39;, &#39;官贵&#39;, &#39;头&#39;, &#39;骨&#39;, &#39;马&#39;)</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="n">images</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="s2">&quot;images&quot;</span><span class="p">]</span>  <span class="c1"># the images by role; left out of to_dict() by default</span>
+</code></pre></div>
+<p>The text is from the Wikisource transcription of the book, an online copy, taken from a copy of its raw text on
+GitHub and converted to simplified characters. <code>TrigramImage.source()</code> names it and lists what was changed: items are
+split at 、 and 。 outside parentheses, empty items are dropped, and doubtful readings are kept as transcribed. The
+book lists no 动物 for 坎 and no 姓字 for 艮, so <code>get()</code> returns an empty tuple for them. The text is Chinese only,
+whatever the display language. The book ends the list with "右万物之象，庶事之多不止于此。占者宜各以其类而推之耳".</p>
+<h2 id="outside-omens">Outside omens (外应)<a class="headerlink" href="#outside-omens" title="Permanent link">&para;</a></h2>
+<p>An outside omen is something met during the cast, read by its trigram or its phase and related to the body like a
+further use trigram. 《梅花易数》卷三 占卜十应诀: "外应者，外卦之应也。占卜之际，偶见外物之来者，即看其物属何卦。如火
+得离、水得坎之类……并看其卦与体卦生克比和之理，以决吉凶". Which trigram a thing belongs to is the reader's call;
+<code>TrigramImage</code> lists the book's images. A colour has a phase only ("五色不论卦象").</p>
+<p><code>PlumBlossomOmen</code> records an omen as observed: its kind (<code>OmenKind</code>: 外应, 天时, 地理, 人事, 方卦, 动物, 静物, 声音,
+五色, 日应), what it was, its trigram or phase, whether it came toward the one who casts or went away (向背), whether
+it moved (动静) and whether it was the real thing or only its form (真生真克). <code>chart.omen_readings</code> gives how each
+omen relates to the body. The book reads the rest so, and the library makes no judgment from it:</p>
+<ul>
+<li>向背: "其克体之卦，器物方来，其祸将至，去则祸散。其生体之卦，器物方来则吉，去则吉已过矣。其他应兆皆然".</li>
+<li>动静: "动而吉者，应吉之速；动而凶者，应凶之速；不动而应者，吉凶之末见也" (末 in the Wikisource transcription,
+  likely 未).</li>
+<li>真生真克: "真火能克金，形色则不能克", where what cannot overcome acts only lightly ("不能克则不顺而已"), and a lamp
+  is real fire but slight: "微细而轻，小不利耳".</li>
+</ul>
+<p><code>PlumBlossomOmen</code> 记录外应：种类、所见之物、所属之卦或五行、向背、动静、真形。<code>chart.omen_readings</code> 给出每个外应与体卦的
+生克比和，不作吉凶判断。</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">cast</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomCaster</span><span class="p">()</span><span class="o">.</span><span class="n">from_thing</span><span class="p">(</span><span class="s2">&quot;乾&quot;</span><span class="p">,</span> <span class="s2">&quot;巽&quot;</span><span class="p">,</span> <span class="n">icp</span><span class="o">.</span><span class="n">EarthlyBranch</span><span class="o">.</span><span class="n">Mao</span><span class="p">)</span>  <span class="c1"># 老人有忧色占, 姤之巽</span>
+<span class="n">omens</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomOmen</span><span class="o">.</span><span class="n">of</span><span class="p">(</span><span class="s2">&quot;乾&quot;</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">OmenKind</span><span class="o">.</span><span class="n">PERSON</span><span class="p">,</span> <span class="n">thing</span><span class="o">=</span><span class="s2">&quot;老人&quot;</span><span class="p">,</span> <span class="n">bearing</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">OmenBearing</span><span class="o">.</span><span class="n">APPROACHING</span><span class="p">,</span> <span class="n">moving</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomOmen</span><span class="p">(</span><span class="n">phase</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">FivePhase</span><span class="o">.</span><span class="n">WATER</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">OmenKind</span><span class="o">.</span><span class="n">COLOUR</span><span class="p">,</span> <span class="n">thing</span><span class="o">=</span><span class="s2">&quot;黑衣&quot;</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomDivinationEngine</span><span class="p">()</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">cast</span><span class="p">,</span> <span class="n">omens</span><span class="o">=</span><span class="n">omens</span><span class="p">)</span>  <span class="c1"># 巽 is the body</span>
+<span class="p">[(</span><span class="n">r</span><span class="o">.</span><span class="n">omen</span><span class="o">.</span><span class="n">thing</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">relation</span><span class="o">.</span><span class="n">label</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">omen_readings</span><span class="p">]</span>  <span class="c1"># [(&#39;老人&#39;, &#39;克体&#39;), (&#39;黑衣&#39;, &#39;生体&#39;)]</span>
+</code></pre></div>
+<p>Not covered: omens read by what they say rather than by a trigram (言语, 写字, and signs such as "鸦报灾，鹊报喜"); and
+from 复明方卦之应, the reading of the direction against the use trigram ("而以用卦参详"), the strength of a trigram by
+the direction it comes from ("水从坤、艮来，则坎之卦气衰"), and the rule that a direction which overcomes a trigram is
+not counted for it ("震、巽之方，不论坤、艮").
+With no omen the chart is read from the hexagrams alone, as 静占 says: "凡占在静室，无所闻见，则无外卦，即不论外卦".</p>
+<h2 id="timing-of-the-outcome">Timing of the outcome (应期)<a class="headerlink" href="#timing-of-the-outcome" title="Permanent link">&para;</a></h2>
+<p><code>chart.timing</code> gives four of the ways the book reads the timing. They are candidates, each with its rule, not one
+answer. The counts have no unit: the book counts days for what passes soon and months or years for what lasts
+("远者，以全卦之数为年期；近者，以全卦之数为月期。又近者，以全卦为日期也").</p>
+<ul>
+<li><code>cast_total</code>: the cast total (成卦之数), and <code>cast_count</code> for the posture of the one who casts (端法):
+  "行则应速，以逐成卦之数，中分而取其半也。坐则事应迟，当倍其成卦之数而定之也。立则半迟半速，止以成卦之数定之可也".
+  <code>Posture</code> gives 1/2 for 行, 1 for 立 and 2 for 坐; the book gives no number for 走 and 卧 ("走则愈速，卧则愈迟").
+  卷二 先天后天论 keeps the rule to a cast from a thing and its direction (后天,
+  "后天则以卦数加时数，总之而分行卧坐立之迟速"), and reads a cast from numbers or the time (先天) by the qi of the
+  trigrams ("先天之卦，定事应之期，则取之卦气"). So <code>cast_count</code> is given only for a cast made by <code>from_thing()</code>, not
+  for a 先天 cast that adds the hour such as 邻夜扣门借物占. In 老人有忧色占 the total is 10 and the old man was met on
+  the road, so five days. The other examples count the total itself (少年 17, 牛 21, 鸡 10, 枯枝 10), although
+  枯枝坠地占 was cast while walking ("偶行至中途").</li>
+<li><code>whole_chart_total</code>: the whole chart total (全卦之数), for lasting things such as a house. 占卜克应之诀 says only
+  "于体用互变之中，视全卦之数", but its three houses fit the sum of the 先天 numbers of the six trigrams of the
+  original, nuclear and transformed hexagrams, which counts the body twice: 井之升 29 years, 丰之震 22, 益之中孚 31.
+  The five trigrams of 体用互变 alone give 24, 18 and 26, and the cast totals are 29, 27 and 44. 万物赋 may read 全卦
+  by the two trigrams of the original hexagram ("应远，则全卦相同……假如天地否卦，上天一而下地八"), which does not fit
+  the houses. For 乾为天 and 坤为地 it follows <code>PlumBlossomRules.pure_nuclear</code>.</li>
+<li><code>qi</code>: the branches and stems of the days, months and years of each trigram's qi (卦气之日) with its relation to
+  the body: "看卦中有生体之卦，则事应于生体卦气之日；有克体之卦，则事败于克体卦气之日". <code>number</code> is its 先天 number,
+  for the days a trigram that overcomes the body holds a good matter back ("若乾克体，阻一日，兑克体，阻二日之类推之")
+  and for the days of an outcome in 万物赋 ("巽五日而坤八日，离三朝而坎六朝"). The stems of each phase are those of
+  十天干, as 先天后天论 uses them: "乾、兑则应如庚、辛及申金之日".</li>
+<li><code>stage</code>: the use at once, the nuclear trigrams in the middle, the transformed use at the end
+  ("用为占之即应，互为中间之应，变为事占之终应").</li>
+</ul>
+<p><code>chart.timing</code> 给出成卦之数（行立坐只用于后天物卦方卦起卦）、全卦之数、各卦卦气所值地支和天干及其与体卦的生克、
+用互变的先后。只列候选和依据，不定单一应期，年月日由读者按事之久暂选取。</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">cast</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomCaster</span><span class="p">()</span><span class="o">.</span><span class="n">from_thing</span><span class="p">(</span><span class="s2">&quot;乾&quot;</span><span class="p">,</span> <span class="s2">&quot;巽&quot;</span><span class="p">,</span> <span class="n">icp</span><span class="o">.</span><span class="n">EarthlyBranch</span><span class="o">.</span><span class="n">Mao</span><span class="p">)</span>  <span class="c1"># 老人有忧色占</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomDivinationEngine</span><span class="p">()</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">cast</span><span class="p">,</span> <span class="n">posture</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">Posture</span><span class="o">.</span><span class="n">WALKING</span><span class="p">)</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">timing</span><span class="o">.</span><span class="n">cast_total</span><span class="p">,</span> <span class="n">chart</span><span class="o">.</span><span class="n">timing</span><span class="o">.</span><span class="n">cast_count</span>  <span class="c1"># (10, Fraction(5, 1))</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">timing</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()[</span><span class="s2">&quot;cast_count&quot;</span><span class="p">]</span>  <span class="c1"># &#39;5&#39;; an odd total halved gives a fraction such as &#39;17/2&#39;</span>
+<span class="p">[(</span><span class="n">q</span><span class="o">.</span><span class="n">trigram</span><span class="p">,</span> <span class="n">q</span><span class="o">.</span><span class="n">relation</span> <span class="ow">and</span> <span class="n">q</span><span class="o">.</span><span class="n">relation</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">q</span><span class="o">.</span><span class="n">branches</span><span class="p">))</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">timing</span><span class="o">.</span><span class="n">qi</span><span class="p">]</span>
+<span class="c1"># [(&#39;巽&#39;, None, &#39;寅卯&#39;), (&#39;乾&#39;, &#39;克体&#39;, &#39;申酉&#39;), (&#39;乾&#39;, &#39;克体&#39;, &#39;申酉&#39;), (&#39;乾&#39;, &#39;克体&#39;, &#39;申酉&#39;), (&#39;巽&#39;, &#39;比和&#39;, &#39;寅卯&#39;)]</span>
+</code></pre></div>
+<p>For 井之升, the house of the 田 family (屋宅之占诀), the whole chart total is 29, and the branches include the book's
+"亥子水年月日，当有进益" for the use 坎, "寅卯年当大快意，比和之气也" for the body 巽, and its warning for 兑:</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">third</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomRules</span><span class="p">(</span><span class="n">three_number_line</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">ThreeNumberLine</span><span class="o">.</span><span class="n">THIRD</span><span class="p">)</span>
+<span class="n">hexagram</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomCaster</span><span class="p">(</span><span class="n">third</span><span class="p">)</span><span class="o">.</span><span class="n">from_numbers</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">hexagram</span>  <span class="c1"># 井, line 5 moving</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomDivinationEngine</span><span class="p">()</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">hexagram</span><span class="p">)</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">whole_chart_total</span>  <span class="c1"># 29</span>
+<span class="p">[(</span><span class="n">q</span><span class="o">.</span><span class="n">trigram</span><span class="p">,</span> <span class="n">q</span><span class="o">.</span><span class="n">relation</span> <span class="ow">and</span> <span class="n">q</span><span class="o">.</span><span class="n">relation</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">q</span><span class="o">.</span><span class="n">branches</span><span class="p">))</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">timing</span><span class="o">.</span><span class="n">qi</span><span class="p">]</span>
+<span class="c1"># [(&#39;巽&#39;, None, &#39;寅卯&#39;), (&#39;坎&#39;, &#39;生体&#39;, &#39;亥子&#39;), (&#39;兑&#39;, &#39;克体&#39;, &#39;申酉&#39;), (&#39;离&#39;, &#39;体生&#39;, &#39;巳午&#39;), (&#39;坤&#39;, &#39;体克&#39;, &#39;辰戌丑未&#39;)]</span>
+</code></pre></div>
+<p>The book names the branches of a trigram's qi in two ways. 克应之诀 reads them by phase
+("看卦中有坤、艮，则断其辰、戌、丑、未之土月日"), and 占卦诀 by the trigram ("于八卦时序类决其日时"); 屋宅之占诀 has
+"酉年月日" for 兑 but "亥子水年月日" for 坎. 生产占 defines the qi of a trigram by 时序 ("于八卦时序之类次之"), while
+most worked readings go by phase, and 时序 also has entries by phase for 艮 and 坤 ("土年月日时", "辰戌丑未月").
+先天后天论 gives both ("乾、兑则应如庚、辛及申金之日，或坤为戌、亥之日时，兑为酉日时……或震取卯，巽取辰之类"), with
+戌亥, the branches of 乾, for 坤, probably an error of the text for 乾. <code>PlumBlossomRules.timing_branches</code> chooses, by
+phase by default. For 观梅占 and 牡丹占 the book reads the time from the trigrams rather than a count
+("午时者，离明之象", from the transformed use 离 of 姤之鼎), so the library does not pick one count or one time: it lists them.</p>
+<p>Not covered: the numbers in 时序 ("一四九年月日时" for 乾); the years of a phase that no trigram of the chart has,
+which the book still reads, as in 丰之震: "虽不见坎，终是利水年"; and joining the 先天 and 后天 numbers for a far
+outcome ("卦数时类，应近而不能决诸远者，必合先后之卦数取诀可也").</p>
+<h2 id="rules">Rules (规则)<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h2>
+<p>Where schools differ, <code>PlumBlossomRules</code> chooses:</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Default</th>
+<th>Other choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>year_boundary</code></td>
+<td>春节换年 (lunar year, as in the book)</td>
+<td>立春换年</td>
+</tr>
+<tr>
+<td><code>leap_month</code></td>
+<td>闰月按本月</td>
+<td>闰月按下月</td>
+</tr>
+<tr>
+<td><code>day_boundary</code></td>
+<td>子初换日 (23:00, as for <code>FourPillars</code>)</td>
+<td>子正换日 (midnight)</td>
+</tr>
+<tr>
+<td><code>three_number_line</code></td>
+<td>总数取爻</td>
+<td>第三数取爻</td>
+</tr>
+<tr>
+<td><code>numbers_add_hour</code></td>
+<td><code>False</code></td>
+<td><code>True</code> adds the hour branch number to the moving line</td>
+</tr>
+<tr>
+<td><code>pure_nuclear</code></td>
+<td>互其变卦 (乾为天 and 坤为地 take the nuclear hexagram of the transformed hexagram)</td>
+<td>乾坤自互</td>
+</tr>
+<tr>
+<td><code>month_basis</code></td>
+<td>农历月 (the lunar month of the cast)</td>
+<td>节气月 (the month branch of the four pillars)</td>
+</tr>
+<tr>
+<td><code>declining_season</code></td>
+<td>受克为衰 (衰 is 死, as in 体用总诀)</td>
+<td>泄气为衰 (衰 is 休, as in the list 八卦旺衰 in other online copies)</td>
+</tr>
+<tr>
+<td><code>timing_branches</code></td>
+<td>五行取支 (the branches of the trigram's phase, as in 克应之诀)</td>
+<td>卦位取支 (the branches of the trigram's direction, as in 时序)</td>
+</tr>
+</tbody>
+</table>
+<p>In the Wikisource transcription 衰 is always the trigram that the month overcomes (死): 体用总诀 has
+"衰者，春坤、艮，秋震、巽，夏乾兑，冬离，四季之月坎是也", and 卷一 卦气衰 and 衰旺论 list the same trigrams. Other online copies
+have a list 八卦旺衰, "乾、兑旺于秋，衰于冬；震、巽旺于春，衰于夏；坤、艮旺于四季，衰于秋", where the trigram generates the
+month (休). It is not in the Wikisource transcription, and <code>GENERATES_SEASON</code> follows it.
+The book also does not say whether its seasons start with the lunar months or with the 节.
+Both month bases take the whole months 辰, 未, 戌 and 丑 as the earth months, not the last 18 days of each season.</p>
+<p><code>Hexagram.from_datetime()</code> is a different method (八字起卦): it uses the branches of the four pillars, with the month
+branch and the 立春 year. It is unchanged.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../six_line_engine/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Six Line Divination (六爻占卜)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Six Line Divination (六爻占卜)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../four_pillars/" class="md-footer__link md-footer__link--next" aria-label="Next: Datetime to FourPillars (公历时间转八字)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Datetime to FourPillars (公历时间转八字)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.annotate","content.code.copy","content.tabs.link","navigation.footer","navigation.instant","navigation.instant.prefetch","navigation.instant.preview","navigation.instant.progress","navigation.path","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+    
+  </body>
+</html>

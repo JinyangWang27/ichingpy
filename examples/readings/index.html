@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -13,6 +15,8 @@
         <link rel="canonical" href="https://jinyangwang27.github.io/ichingpy/examples/readings/">
       
       
+      
+      
         <link rel="prev" href="../hexagram_generation/">
       
       
@@ -23,7 +27,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -31,10 +35,16 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -48,14 +58,14 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
-      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+      <link rel="stylesheet" href="../../stylesheets/ichingpy.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -71,19 +81,16 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="amber">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#readings-and-charts" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -102,7 +109,8 @@
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -127,20 +135,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
       </label>
     
   
@@ -156,57 +164,29 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/JinyangWang27/ichingpy" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     JinyangWang27/ichingpy
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -227,11 +207,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../.." class="md-tabs__link">
           
-  
   
   Get Started
 
@@ -249,11 +231,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../hexagram_generation/" class="md-tabs__link">
           
-  
   
   Examples
 
@@ -269,6 +253,9 @@
   
   
     
+      
+    
+    
     
       
   
@@ -276,11 +263,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../api/enum/stem/" class="md-tabs__link">
           
-  
   
   API Documentation
 
@@ -328,7 +317,7 @@
       <a href="https://github.com/JinyangWang27/ichingpy" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     JinyangWang27/ichingpy
@@ -366,8 +355,7 @@
   <span class="md-ellipsis">
     
   
-    Get Started
-  
+  Get Started
 
     
   </span>
@@ -377,19 +365,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Get Started
-  
+  Get Started
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -402,8 +390,7 @@
   <span class="md-ellipsis">
     
   
-    Welcome to IChingPy
-  
+  Welcome to IChingPy
 
     
   </span>
@@ -414,10 +401,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -430,8 +417,7 @@
   <span class="md-ellipsis">
     
   
-    Installation
-  
+  Installation
 
     
   </span>
@@ -442,10 +428,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -484,8 +471,7 @@
   <span class="md-ellipsis">
     
   
-    Examples
-  
+  Examples
 
     
   </span>
@@ -495,19 +481,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Examples
-  
+  Examples
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -520,8 +506,7 @@
   <span class="md-ellipsis">
     
   
-    Hexagram generation (起卦)
-  
+  Hexagram generation (起卦)
 
     
   </span>
@@ -532,10 +517,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -544,7 +529,7 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -557,8 +542,7 @@
   <span class="md-ellipsis">
     
   
-    Readings and charts (解卦与排盘)
-  
+  Readings and charts (解卦与排盘)
 
     
   </span>
@@ -568,15 +552,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Readings and charts (解卦与排盘)
-  
+  Readings and charts (解卦与排盘)
 
     
   </span>
@@ -586,6 +569,7 @@
       </a>
       
         
+
 
   
 
@@ -605,31 +589,131 @@
         <li class="md-nav__item">
   <a href="#i-ching-reading" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         I-Ching reading (解卦)
-      
+      </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="I-Ching reading (解卦)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#english-texts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        English texts (英文经文)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#six-lines-chart" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Six Lines chart (六爻排盘)
-      
+      </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Six Lines chart (六爻排盘)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hidden-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Hidden lines (伏神)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-month-and-the-day" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The month and the day (月建与日辰)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#void-lines-and" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Void lines: 真空 and 假空 (旬空)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changes-combinations-and-stages-of-growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changes, combinations and stages of growth (动变、合冲与十二长生)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-useful-god" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The useful god (用神、元神、忌神、仇神与飞伏)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Schools (流派)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Quotations (引文)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#export" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Export (导出)
-      
+      </span>
     </span>
   </a>
   
@@ -642,10 +726,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -658,8 +742,7 @@
   <span class="md-ellipsis">
     
   
-    Six Line Divination (六爻占卜)
-  
+  Six Line Divination (六爻占卜)
 
     
   </span>
@@ -670,10 +753,37 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plum_blossom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plum Blossom (梅花易数)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
   
   
   
@@ -686,8 +796,7 @@
   <span class="md-ellipsis">
     
   
-    Datetime to FourPillars (公历时间转八字)
-  
+  Datetime to FourPillars (公历时间转八字)
 
     
   </span>
@@ -698,10 +807,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -714,8 +823,7 @@
   <span class="md-ellipsis">
     
   
-    SexagenaryCycle (天干地支)
-  
+  SexagenaryCycle (天干地支)
 
     
   </span>
@@ -726,10 +834,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -742,8 +850,7 @@
   <span class="md-ellipsis">
     
   
-    Export to JSON (导出为 JSON)
-  
+  Export to JSON (导出为 JSON)
 
     
   </span>
@@ -754,10 +861,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -791,8 +899,7 @@
   <span class="md-ellipsis">
     
   
-    API Documentation
-  
+  API Documentation
 
     
   </span>
@@ -802,19 +909,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    API Documentation
-  
+  API Documentation
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -841,8 +948,7 @@
   <span class="md-ellipsis">
     
   
-    Enum
-  
+  Enum
 
     
   </span>
@@ -852,19 +958,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Enum
-  
+  Enum
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -877,8 +983,7 @@
   <span class="md-ellipsis">
     
   
-    HeavenlyStem
-  
+  HeavenlyStem
 
     
   </span>
@@ -889,10 +994,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -905,8 +1010,7 @@
   <span class="md-ellipsis">
     
   
-    EarthlyBranch
-  
+  EarthlyBranch
 
     
   </span>
@@ -917,10 +1021,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -933,8 +1037,7 @@
   <span class="md-ellipsis">
     
   
-    FivePhase
-  
+  FivePhase
 
     
   </span>
@@ -945,10 +1048,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -961,8 +1064,7 @@
   <span class="md-ellipsis">
     
   
-    MixEnum
-  
+  MixEnum
 
     
   </span>
@@ -973,10 +1075,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -989,8 +1091,7 @@
   <span class="md-ellipsis">
     
   
-    LineStatus
-  
+  LineStatus
 
     
   </span>
@@ -1001,10 +1102,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1017,8 +1118,7 @@
   <span class="md-ellipsis">
     
   
-    SeasonalStrength
-  
+  SeasonalStrength
 
     
   </span>
@@ -1029,10 +1129,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1045,8 +1145,7 @@
   <span class="md-ellipsis">
     
   
-    SixSpirit
-  
+  SixSpirit
 
     
   </span>
@@ -1057,18 +1156,829 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/six_relative/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SixRelative
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/hexagram_role/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HexagramRole
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/day_clash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DayClash
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/void_kind/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VoidKind
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/growth_stage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GrowthStage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/phase_relation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PhaseRelation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/change_relation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ChangeRelation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/progression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Progression
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/recitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Recitation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/combination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Combination
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/hexagram_harmony/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HexagramHarmony
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/lone_line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LoneLine
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/clash_combination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ClashCombination
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/god_role/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GodRole
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/god_condition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GodCondition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/useful_source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  UsefulSource
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/rule_outcome/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RuleOutcome
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/flying_relation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FlyingRelation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/hidden_emergence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HiddenEmergence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/cast_method/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CastMethod
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/trigram_position/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  TrigramPosition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/body_use_relation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  BodyUseRelation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/trigram_role/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  TrigramRole
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/seasonal_vigor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SeasonalVigor
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/party/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PartySide and PartyBalance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SupportSide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/image_category/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ImageCategory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/omen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OmenKind, OmenBearing and OmenForce
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/posture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Posture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/timing_stage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  TimingStage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1095,8 +2005,7 @@
   <span class="md-ellipsis">
     
   
-    Model
-  
+  Model
 
     
   </span>
@@ -1106,19 +2015,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Model
-  
+  Model
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1131,8 +2040,7 @@
   <span class="md-ellipsis">
     
   
-    FourPillars
-  
+  FourPillars
 
     
   </span>
@@ -1143,10 +2051,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1159,8 +2067,7 @@
   <span class="md-ellipsis">
     
   
-    Line
-  
+  Line
 
     
   </span>
@@ -1171,10 +2078,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1187,8 +2094,7 @@
   <span class="md-ellipsis">
     
   
-    Trigram
-  
+  Trigram
 
     
   </span>
@@ -1199,10 +2105,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1215,8 +2121,7 @@
   <span class="md-ellipsis">
     
   
-    Hexagram
-  
+  Hexagram
 
     
   </span>
@@ -1227,10 +2132,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1243,8 +2148,7 @@
   <span class="md-ellipsis">
     
   
-    SexagenaryCycle
-  
+  SexagenaryCycle
 
     
   </span>
@@ -1255,10 +2159,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1285,8 +2189,7 @@
   <span class="md-ellipsis">
     
   
-    Interpretations
-  
+  Interpretations
 
     
   </span>
@@ -1296,19 +2199,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_2_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Interpretations
-  
+  Interpretations
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1321,8 +2224,7 @@
   <span class="md-ellipsis">
     
   
-    BaseInterpretation
-  
+  BaseInterpretation
 
     
   </span>
@@ -1333,10 +2235,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1363,8 +2265,7 @@
   <span class="md-ellipsis">
     
   
-    Line
-  
+  Line
 
     
   </span>
@@ -1374,19 +2275,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_2_6_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_2_6_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_2_6_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2_6_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Line
-  
+  Line
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1399,8 +2300,7 @@
   <span class="md-ellipsis">
     
   
-    SixLineLineInterpretation
-  
+  SixLineLineInterpretation
 
     
   </span>
@@ -1411,34 +2311,37 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1465,8 +2368,7 @@
   <span class="md-ellipsis">
     
   
-    Divination
-  
+  Divination
 
     
   </span>
@@ -1476,19 +2378,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Divination
-  
+  Divination
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1501,8 +2403,7 @@
   <span class="md-ellipsis">
     
   
-    base
-  
+  base
 
     
   </span>
@@ -1513,10 +2414,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1529,8 +2430,7 @@
   <span class="md-ellipsis">
     
   
-    IChing
-  
+  IChing
 
     
   </span>
@@ -1541,10 +2441,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1557,8 +2457,7 @@
   <span class="md-ellipsis">
     
   
-    IChingReading
-  
+  IChingReading
 
     
   </span>
@@ -1569,10 +2468,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1585,8 +2484,7 @@
   <span class="md-ellipsis">
     
   
-    SixLines
-  
+  SixLines
 
     
   </span>
@@ -1597,10 +2495,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1613,8 +2511,7 @@
   <span class="md-ellipsis">
     
   
-    SixLinesChart
-  
+  SixLinesChart
 
     
   </span>
@@ -1625,18 +2522,236 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/six_lines_rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SixLinesRules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom_cast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PlumBlossomCast
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom_rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PlumBlossomRules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PlumBlossom
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom_chart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PlumBlossomChart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom_images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  TrigramImage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom_omens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PlumBlossomOmen
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom_timing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PlumBlossomTiming
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1652,8 +2767,22 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
+
 
   
 
@@ -1673,31 +2802,131 @@
         <li class="md-nav__item">
   <a href="#i-ching-reading" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         I-Ching reading (解卦)
-      
+      </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="I-Ching reading (解卦)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#english-texts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        English texts (英文经文)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#six-lines-chart" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Six Lines chart (六爻排盘)
-      
+      </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Six Lines chart (六爻排盘)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hidden-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Hidden lines (伏神)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-month-and-the-day" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The month and the day (月建与日辰)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#void-lines-and" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Void lines: 真空 and 假空 (旬空)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changes-combinations-and-stages-of-growth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Changes, combinations and stages of growth (动变、合冲与十二长生)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-useful-god" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The useful god (用神、元神、忌神、仇神与飞伏)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Schools (流派)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Quotations (引文)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#export" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Export (导出)
-      
+      </span>
     </span>
   </a>
   
@@ -1721,9 +2950,9 @@
 
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
   
@@ -1738,17 +2967,30 @@
 
 <span class="n">dt</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
 <span class="n">hexagram</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">Hexagram</span><span class="o">.</span><span class="n">from_datetime</span><span class="p">(</span><span class="n">dt</span><span class="p">)</span>
-<span class="n">day_pillar</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">FourPillars</span><span class="o">.</span><span class="n">from_datetime</span><span class="p">(</span><span class="n">dt</span><span class="p">)</span><span class="o">.</span><span class="n">day</span>
+<span class="n">pillars</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">FourPillars</span><span class="o">.</span><span class="n">from_datetime</span><span class="p">(</span><span class="n">dt</span><span class="p">)</span>
 
 <span class="n">reading</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">IChingDivinationEngine</span><span class="p">()</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">hexagram</span><span class="p">)</span>
-<span class="n">chart</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">SixLinesDivinationEngine</span><span class="p">()</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">hexagram</span><span class="p">,</span> <span class="n">day_pillar</span><span class="o">=</span><span class="n">day_pillar</span><span class="p">)</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">SixLinesDivinationEngine</span><span class="p">()</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">hexagram</span><span class="p">,</span> <span class="n">day_pillar</span><span class="o">=</span><span class="n">pillars</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="n">month_pillar</span><span class="o">=</span><span class="n">pillars</span><span class="o">.</span><span class="n">month</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="i-ching-reading">I-Ching reading (解卦)<a class="headerlink" href="#i-ching-reading" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">reading</span><span class="o">.</span><span class="n">judgement</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">hexagram</span><span class="p">,</span> <span class="n">text</span><span class="o">.</span><span class="n">line</span><span class="p">,</span> <span class="n">text</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="n">text</span><span class="o">.</span><span class="n">is_main</span><span class="p">)</span>
 </code></pre></div>
-<p><code>judgement</code> has the texts that decide the judgement, depending on the number of changing lines. <code>line</code> is <code>None</code> for the text of a hexagram. <code>is_main</code> is <code>False</code> if another text is more important. The texts are only available in Chinese.</p>
+<p><code>judgement</code> has the texts that decide the judgement, depending on the number of changing lines. <code>line</code> is <code>None</code> for the text of a hexagram. <code>is_main</code> is <code>False</code> if another text is more important.</p>
 <p><code>judgement</code> 是根据动爻数量选出的断语。<code>line</code> 为 <code>None</code> 时表示卦辞；<code>is_main</code> 为 <code>False</code> 时，以另一条为主。</p>
+<h3 id="english-texts">English texts (英文经文)<a class="headerlink" href="#english-texts" title="Permanent link">&para;</a></h3>
+<p>The English texts are James Legge's translation, <em>The Yî King</em> (The Sacred Books of the East, vol. XVI, Oxford, 1882), which is in the public domain. <code>text</code> comes from Legge's Text (卦辞, 爻辞) and <code>image</code> from his Appendix II, the Treatise on the Symbolism (大象, 小象). The transcription is from sacred-texts.com; <code>source</code> in <code>data/iching_en.json</code> lists the few transcription errors that were corrected. Words in parentheses are Legge's own additions to the Chinese.</p>
+<p>Hexagram names are in Hanyu Pinyin with tone marks, so 履 (10) and 旅 (56) are both Lǚ. Line names translate the Chinese: 初九 is First Nine, 九二 is Nine Two, 上六 is Top Six and 用九 is Use of Nine.</p>
+<p>英文经文用理雅各（James Legge）1882 年《易经》英译（东方圣书第十六卷），已进入公有领域。<code>text</code> 取自其经文（卦辞、爻辞），<code>image</code> 取自其附录二象传（大象、小象）。录文来自 sacred-texts.com，所改正的少数录文错误列在 <code>data/iching_en.json</code> 的 <code>source</code> 中。括号内的词是理雅各为补足文意所加。卦名用带声调的汉语拼音，因此履（10）与旅（56）同为 Lǚ。爻名直译中文：初九为 First Nine，九二为 Nine Two，上六为 Top Six，用九为 Use of Nine。</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">icp</span><span class="o">.</span><span class="n">set_language</span><span class="p">(</span><span class="s2">&quot;en&quot;</span><span class="p">)</span>  <span class="c1"># every engine created without a language (未指定语言的引擎都随之切换)</span>
+<span class="n">reading</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">IChingDivinationEngine</span><span class="p">()</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">icp</span><span class="o">.</span><span class="n">Hexagram</span><span class="o">.</span><span class="n">from_binary</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">reading</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;-&gt;&quot;</span><span class="p">,</span> <span class="n">reading</span><span class="o">.</span><span class="n">transformed</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># Qián -&gt; Gòu</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">reading</span><span class="o">.</span><span class="n">judgement</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">line</span><span class="p">,</span> <span class="n">reading</span><span class="o">.</span><span class="n">judgement</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+<span class="c1"># First Nine In the first (or lowest) NINE, undivided, (we see its subject as) the dragon lying hid (in the deep). It is not the time for active doing.</span>
+<span class="n">icp</span><span class="o">.</span><span class="n">set_language</span><span class="p">(</span><span class="s2">&quot;zh&quot;</span><span class="p">)</span>
+
+<span class="n">english</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">IChingDivinationEngine</span><span class="p">(</span><span class="n">language</span><span class="o">=</span><span class="s2">&quot;en&quot;</span><span class="p">)</span>  <span class="c1"># keeps English whatever the display language (固定用英文)</span>
+</code></pre></div>
 <h2 id="six-lines-chart">Six Lines chart (六爻排盘)<a class="headerlink" href="#six-lines-chart" title="Permanent link">&para;</a></h2>
 <div class="language-python highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">chart</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">chart</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">lang</span><span class="o">=</span><span class="s2">&quot;en&quot;</span><span class="p">))</span>
@@ -1758,11 +3000,140 @@
 </code></pre></div>
 <p>The spirits (六神) and void lines (空亡) need <code>day_pillar</code>. Without it, <code>spirit</code> and <code>is_void</code> are <code>None</code>.</p>
 <p>六神和空亡需要 <code>day_pillar</code>。不传入时，<code>spirit</code> 和 <code>is_void</code> 为 <code>None</code>。</p>
-<p><code>chart.transformed</code> is the chart of the transformed hexagram, or <code>None</code> if no line changes. Its relatives (六亲) use the palace of the original hexagram, and it has no roles (世应) or spirits.</p>
-<p><code>chart.transformed</code> 是变卦的排盘，没有动爻时为 <code>None</code>。变卦的六亲按本卦的卦宫计算，不装世应和六神。</p>
+<h3 id="hidden-lines">Hidden lines (伏神)<a class="headerlink" href="#hidden-lines" title="Permanent link">&para;</a></h3>
+<p>When a relative (六亲) is missing from the hexagram, it is taken from the first hexagram of the palace (本宫首卦) and hides under the line at the same position. <code>line.hidden</code> has its stem, branch and relative, and <code>render()</code> shows it in a column after the spirits. Hidden lines need no pillar.</p>
+<p>本卦缺某一六亲时，取本宫首卦（八纯卦）同位之爻为伏神，伏于本卦该爻之下。<code>line.hidden</code> 为伏神的干支与六亲，<code>render()</code> 将其显示在六神之后的一列。伏神不需要日月。</p>
+<p>Every hexagram has an earth line in its outer trigram, and the other four phases appear once in each first hexagram, so a missing relative always hides under exactly one line.</p>
+<p>每个卦的外卦都有土爻，而八纯卦中其余四行各只出现一次，所以缺失的六亲总是只伏于一爻之下。</p>
+<h3 id="the-month-and-the-day">The month and the day (月建与日辰)<a class="headerlink" href="#the-month-and-the-day" title="Permanent link">&para;</a></h3>
+<p>With <code>month_pillar</code>, each line has:</p>
+<ul>
+<li><code>strength</code>: the strength of its phase in the month (旺相休囚死)</li>
+<li><code>is_month_broken</code>: whether the month branch clashes it (月破)</li>
+</ul>
+<p>With both <code>month_pillar</code> and <code>day_pillar</code>, a line that the day branch clashes (日冲) has <code>day_clash</code>:</p>
+<ul>
+<li><code>DayClash.HIDDEN_MOVEMENT</code> (暗动): a strong static line</li>
+<li><code>DayClash.DAY_BREAK</code> (日破): a weak static line</li>
+<li><code>DayClash.CLASH_FILLED</code> (冲实): a void static line, whatever its strength (冲空则实)</li>
+<li><code>DayClash.SCATTERED</code> (冲散): a weak changing line. A strong changing line has no <code>day_clash</code>.</li>
+</ul>
+<p>The lines of <code>chart.transformed</code> have no <code>day_clash</code>.</p>
+<p>传入 <code>month_pillar</code> 后，每爻有 <code>strength</code>（旺相休囚死）和 <code>is_month_broken</code>（月破）。同时传入 <code>month_pillar</code> 和 <code>day_pillar</code> 后，被日辰所冲之爻有 <code>day_clash</code>：静爻旺相为暗动，休囚为日破，旬空为冲实（冲空则实，不论旺衰）；动爻休囚为冲散，旺相则不散。变卦各爻没有 <code>day_clash</code>。</p>
+<div class="language-python highlight"><pre><span></span><code><span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">lines</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">branch</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">strength</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">is_month_broken</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">day_clash</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="void-lines-and">Void lines: 真空 and 假空 (旬空)<a class="headerlink" href="#void-lines-and" title="Permanent link">&para;</a></h3>
+<p>With both pillars, a void line has <code>void_kind</code>: <code>VoidKind.TRUE_VOID</code> (真空) if it really counts as void, or <code>VoidKind.FALSE_VOID</code> (假空) if it is void in name only. This follows 《增删卜易》旬空章: "旺不为空，动不为空，动而化空，伏而旺相，皆不为空，有日建动爻生扶者，亦不为空。月破为空，有气不动亦为空，伏而被克亦为空，真空为空。" A void line is, in this order:</p>
+<ol>
+<li>假空 if it is changing (动不为空)</li>
+<li>假空 if the day clash fills it (冲实)</li>
+<li>真空 if the month breaks it (月破为空)</li>
+<li>假空 if it is 旺 in the month (旺不为空)</li>
+<li>假空 if the day or a changing line generates it or has its phase (有日建动爻生扶者，亦不为空)</li>
+<li>真空 otherwise (有气不动亦为空)</li>
+</ol>
+<p>The text gives no order between these cases; this is the order used. In <code>chart.transformed</code>, a void line at a changing position is 假空 (动而化空). A hidden line (伏神) also has <code>is_void</code>, <code>strength</code>, <code>is_month_broken</code> and <code>void_kind</code>: a void hidden line is 假空 if it is strong (伏而旺相), and 真空 otherwise. <code>render()</code> shows 真空 or 假空 at the end of the line, before the day clash.</p>
+<p>同时传入两柱后，旬空之爻有 <code>void_kind</code>：真空或假空。依《增删卜易》旬空章，按以上顺序判断：动爻为假空；冲实为假空；月破为真空；旺为假空；日辰或动爻生扶为假空；其余为真空（有气不动亦为空）。原文没有给出各条的先后，此处的顺序是本库的取舍。变卦中动爻所化的空爻为假空（动而化空）。伏神也有 <code>is_void</code>、<code>strength</code>、<code>is_month_broken</code> 和 <code>void_kind</code>：伏而旺相为假空，否则为真空。</p>
+<p>真空 here means "really void". 增删卜易 also uses 真空 in a narrow sense, for a void line whose phase is dead (死) in the month ("春土夏金秋是木，三冬逢火是真空"); those lines are 真空 here too.</p>
+<p>此处"真空"取广义，即确实为空。《增删卜易》另有狭义的真空（春土夏金秋是木，三冬逢火是真空），在此同样判为真空。</p>
+<p>The end of a void (出空, 填实) is a prediction of when, not a part of the chart, so it is not included.</p>
+<p>出空、填实是应期的推断，不属于排盘，故不实现。</p>
+<h3 id="changes-combinations-and-stages-of-growth">Changes, combinations and stages of growth (动变、合冲与十二长生)<a class="headerlink" href="#changes-combinations-and-stages-of-growth" title="Permanent link">&para;</a></h3>
+<p>With <code>day_pillar</code>, each line has <code>day_stage</code>: its stage of growth (十二长生) against the day branch. By default only 长生, 帝旺, 墓 and 绝 are reported, after 《增删卜易》生旺墓绝章: "余得验者，只验生旺墓绝，其余不验。" A line that the day or month branch combines (六合) has <code>day_combination</code> or <code>month_combination</code>: 合起 if it is static and 合绊 if it is changing ("静而逢合，谓之合起；动而逢合，谓之合绊"). <code>combined_by</code> lists the changing lines whose branch combines it.</p>
+<p>A changing line also has, against its changed line (变爻):</p>
+<ul>
+<li><code>change_relation</code>: 回头生 or 回头克 if the changed line generates or overcomes it, and also 比和, 我生 or 我克</li>
+<li><code>progression</code>: 化进神 or 化退神 (进神退神章)</li>
+<li><code>change_stage</code>: the stage of growth of its phase at the changed branch, such as 化墓 or 化绝</li>
+<li><code>recitation</code>: 反吟 if the changed branch clashes it, 伏吟 if it is the same branch</li>
+<li><code>changes_into_combination</code>: whether the changed branch combines it (化扶, 化合)</li>
+</ul>
+<p>The chart has:</p>
+<ul>
+<li><code>harmony</code>: 六冲 if each line clashes the line three above it, 六合 if each combines it. 六冲变六合 and the like are read from <code>chart.harmony</code> and <code>chart.transformed.harmony</code></li>
+<li><code>inner_recitation</code> and <code>outer_recitation</code>: 反吟 or 伏吟 of the inner and outer trigram, if a line of the trigram changes</li>
+<li><code>three_harmonies</code>: the harmonies (三合局) formed by changing lines, in the four cases of 三合章: three changing lines; two changing lines and a static line; lines 1 and 3 changing, with a changed line; lines 4 and 6 changing, with a changed line</li>
+<li><code>lone_line</code>: 独发 if only one line changes, 独静 if only one line is static</li>
+<li><code>inner_outer_moving</code>: whether both trigrams have a changing line (内外竞发, 千金赋: "内外竞发，事必翻腾")</li>
+<li><code>chaotic_moving</code>: 乱动. 千金赋 says "卦中动爻少者，吉凶自有条理……若内卦外卦纷纷乱动，则吉凶不定", but gives no number, so a chart is 乱动 when both trigrams move and at least <code>SixLinesRules.chaotic_moving_lines</code> lines change (4 by default, the fewest with which both trigrams always move)</li>
+</ul>
+<p>A line that is both clashed (冲) and combined (合) has <code>clash_combination</code>. <code>clashes</code> and <code>combinations</code> list where each comes from (<code>RelationSource</code>): the line's own changed line (回头冲, 化合), another changing line (<code>clashed_by</code>, <code>combined_by</code>), the day, or the month. <code>kind</code> (<code>ClashCombination</code>) is decided by which relation is nearer the line, in that order:</p>
+<ul>
+<li>冲中逢合 if the clash is nearer. 六冲章, 午月丙辰日得恒之豫: "世爻酉金，化卯相冲……幸辰日合之，冲中逢合"; 童试章: "世与父爻，动而逢冲，若得日月动爻相合者，谓之冲中逢合"</li>
+<li>合处逢冲 if the combination is nearer. 千金赋 on "合遭破以无功": "旧注爻相合……若日月动爻冲克者，则为合处逢冲"</li>
+<li>冲合并见 if both are equally far, which in practice means one from the day and one from the month. The book does not say which came first</li>
+</ul>
+<p>The order of nearness is this library's reading of the three passages. In 恒之豫 the clash is the line's own change and the combination is the day's; in 千金赋 the lines combine each other and the clash comes from the day, the month or a changing line. 童试章 does not say where the clash comes from, so read alone it would call every changing line that is clashed and then combined by the day, the month or a changing line 冲中逢合; here a line that only the day or the month clashes is 合处逢冲 if another changing line combines it, and 冲合并见 if the day clashes it and only the month combines it, or the other way round.</p>
+<p><code>render()</code> shows the marks of a change after the line: 回头生 or 回头克, 化进神 or 化退神, the stage it changes into, 反吟 or 伏吟, and 化扶, and at the end 冲中逢合 or 合处逢冲. The other fields are in <code>to_dict()</code>.</p>
+<p>传入 <code>day_pillar</code> 后，每爻有 <code>day_stage</code>，即对日辰的十二长生。默认只报长生、帝旺、墓、绝（生旺墓绝章："余得验者，只验生旺墓绝，其余不验"）。被日、月所合之爻有 <code>day_combination</code>、<code>month_combination</code>：静爻为合起，动爻为合绊；<code>combined_by</code> 是与之相合的动爻。动爻另有：<code>change_relation</code>（回头生、回头克等）、<code>progression</code>（化进神、化退神）、<code>change_stage</code>（化墓、化绝等）、<code>recitation</code>（爻反吟、爻伏吟）、<code>changes_into_combination</code>（化合）。卦有 <code>harmony</code>（六冲、六合；六冲变六合等由本卦与变卦的 <code>harmony</code> 判断）、<code>inner_recitation</code> 和 <code>outer_recitation</code>（内外卦反吟、伏吟）、<code>three_harmonies</code>（三合章的四种成局）和 <code>lone_line</code>（独发、独静），以及 <code>inner_outer_moving</code>（内外竞发）和 <code>chaotic_moving</code>（乱动）。千金赋只说"内卦外卦纷纷乱动"，没有给出动爻数，本库以内外卦俱动且动爻不少于 <code>SixLinesRules.chaotic_moving_lines</code>（默认 4，即无论哪几爻动，内外卦都必然有动爻的最少数目）为乱动。</p>
+<p>一爻既被冲又被合时有 <code>clash_combination</code>：<code>clashes</code>、<code>combinations</code> 列出冲与合的来源（<code>RelationSource</code>：本爻所化之变爻、他爻之动、日辰、月建），<code>kind</code>（<code>ClashCombination</code>）按哪一方离本爻更近来定，由近及远依次为变爻、动爻、日月。冲在先为冲中逢合（六冲章恒之豫"世爻酉金，化卯相冲……幸辰日合之"；童试章"动而逢冲，若得日月动爻相合者"），合在先为合处逢冲（千金赋"爻相合……若日月动爻冲克者"），远近相同（实际只有日与月各占其一）原书未分先后，记为冲合并见。远近的次序是本库对这三段原文的归纳。童试章未言冲自何来，若只依童试章，凡动而逢冲又得日月动爻相合者皆为冲中逢合，与本库取舍不尽相同（唯日、月冲而他爻动来合者，本库为合处逢冲；唯日冲月合或月冲日合者，本库为冲合并见）。<code>render()</code> 在行末标出冲中逢合或合处逢冲。</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">chart</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">SixLinesDivinationEngine</span><span class="p">()</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">hexagram</span><span class="p">,</span> <span class="n">day_pillar</span><span class="o">=</span><span class="n">pillars</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="n">month_pillar</span><span class="o">=</span><span class="n">pillars</span><span class="o">.</span><span class="n">month</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">lines</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">branch</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">day_stage</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">change_relation</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">progression</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">recitation</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">chart</span><span class="o">.</span><span class="n">harmony</span><span class="p">,</span> <span class="n">chart</span><span class="o">.</span><span class="n">inner_recitation</span><span class="p">,</span> <span class="n">chart</span><span class="o">.</span><span class="n">outer_recitation</span><span class="p">,</span> <span class="n">chart</span><span class="o">.</span><span class="n">lone_line</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="the-useful-god">The useful god (用神、元神、忌神、仇神与飞伏)<a class="headerlink" href="#the-useful-god" title="Permanent link">&para;</a></h3>
+<p>Pass <code>useful_god</code> to <code>interpret()</code> to name the relative (六亲) that stands for the matter, or <code>icp.HexagramRole.SUBJECT</code> (世) or <code>OBJECT</code> (应). Which matter needs which relative is listed in 《增删卜易》用神章 (父母 for parents and documents, 官鬼 for office and a wife asking about her husband, 妻财 for wealth, and so on) and is left to you.</p>
+<ul>
+<li><code>chart.useful_god</code>: the relative, its phase, and where it is: on the lines (上卦), the day (日辰), the month (月建) or a hidden line (伏神). <code>candidates</code> lists every line that has it, each with its origin (<code>UsefulOrigin</code>): a line of the cast (本卦), a line that a changing line of another relative changes into (变出), or the hidden line (伏藏). More than one is 两现, as in 两现章's 豫之归妹, where the third 子孙 is the 巳火 that 初爻 changes into. The changed lines of static lines do not exist, so they never count. <code>chosen</code> is the line to take, or <code>None</code> if the rule cannot tell them apart, and <code>positions</code> are the positions of the lines of the cast</li>
+<li><code>line.god</code>: 用神, 元神 (generates the useful god), 忌神 (overcomes it) or 仇神 (overcomes the 元神 and generates the 忌神), after 用神元神忌神仇神章. Hidden lines have it too</li>
+<li><code>line.god_state</code>: for a 元神 or 忌神, with both pillars, the cases of 元神忌神衰旺章 that make it able or unable to act (<code>able</code>, <code>unable</code>), and the <code>outcome</code> (<code>RuleOutcome</code>): 有效, 无效, 规则冲突 (cases on both sides; the book gives no order) or 依据不足 (no case). The engine has no general priority or scoring. A conflict is settled only where the book's own text or example does it (<code>resolution</code>, <code>RuleResolution</code>): a 元神 and a 忌神 that both move generate in turn (元忌同动，接续相生, after 大过之鼎), so the 元神 is 有效 and the 忌神 无效. A 元神 with no case of 能生 is 无效 (<code>NOT_STRONG</code>, "元神虽生用神，须要旺相，方能生得用神"). <code>is_able</code> is <code>True</code>, <code>False</code> or <code>None</code> (不确定)</li>
+<li><code>hidden.flying_relation</code>: 飞生伏, 飞克伏, 伏生飞 (泄气), 伏克飞 or 比和 (飞伏神章), in every chart</li>
+<li><code>hidden.emergence</code>, <code>hidden.obstruction</code>, <code>hidden.outcome</code> and <code>hidden.can_emerge</code>: with both pillars, the six cases of 伏神有用 and the five of 伏神终不得出, and what they come to, in the same four outcomes. A case of 终不得出 does not outweigh a case of 有用 by itself: in the chapter's example 酉月丙辰日得地风升, the hidden 午火 is 休囚无气 but its flying line 丑 is void, and it comes out on a 午 day (空下伏神，易于引拔, <code>RuleResolution.VOID_FLYING</code>)</li>
+<li><code>line.change_day_clash</code>: whether the day clashes the changed line of a changing line (变爻逢日冲). This is the plain fact. 化散 is a judgment (<code>GodCondition.CHANGES_INTO_SCATTER</code>): 动散章 says "旺相者，冲之不散；有气者，冲之不散", so by default only a changed line without strength is scattered. 化破 is a changed line clashed by the month</li>
+</ul>
+<p>休囚无气 (in 衰而又绝, 伏神 and 化散) is not defined in the book, so <code>SixLinesDivinationEngine.has_qi</code> is an engineering approximation: a line has strength (有气) if it is 旺相, the month keeps some of its phase (月令余气: 木 in 辰, 火 in 未, 金 in 戌, 水 in 丑), the day has or generates its phase, the day or the month combines it, it is at 长生 or 帝旺 on the day, a supporter that itself has strength has or generates its phase (有效生扶), or it changes into a line that generates it (回头生).</p>
+<p><code>render()</code> shows <code>god</code> after 世 or 应. 应期 and the day a void line comes out (出空) are not implemented: the book gives them by kind of matter and by example, not as a rule that can be computed. 卦身 is not implemented.</p>
+<p><code>interpret()</code> 传入 <code>useful_god</code>（六亲，或 <code>icp.HexagramRole.SUBJECT</code> 世、<code>OBJECT</code> 应）即取用神。何事取何爻见《增删卜易》用神章，由调用者决定。<code>chart.useful_god</code> 给出用神的五行与所在：上卦、日辰、月建或伏神；<code>positions</code> 多于一个即两现，<code>chosen</code> 为所取之爻，无法区分时为 <code>None</code>。<code>candidates</code> 列出所有用神，并注明来源（<code>UsefulOrigin</code>）：本卦、动爻变出（动爻本身不是用神而化出用神，如两现章豫之归妹，初爻未土化出之巳火即三现之一）、伏藏；静爻无变爻，不计变卦之爻。每爻（含伏神）有 <code>god</code>：用神、元神、忌神、仇神。两柱俱全时，元神、忌神有 <code>god_state</code>，列出元神忌神衰旺章中能生能克、不能生不能克的情形，以及结论 <code>outcome</code>：有效、无效、规则冲突（两类情形并存，原书未分先后）、依据不足（无一情形）。引擎不设通用的优先级或打分，只在原文或卦例有据时裁决冲突（<code>resolution</code>）：元神忌神同动则接续相生（大过之鼎），元神有效、忌神无效。元神无一能生之情形者，依"元神虽生用神，须要旺相，方能生得用神"判为无效。伏神有 <code>flying_relation</code>（飞来生伏、飞来克伏、伏去生飞等），两柱俱全时另有 <code>emergence</code>（伏神有用者六）、<code>obstruction</code>（伏神终不得出者五）及同样四种结论；终不得出不一票否决，如飞伏神章酉月丙辰日得地风升，午火休囚无气而丑土飞神旬空，伏神易出，应午日（空下伏神，易于引拔）。动爻另有 <code>change_day_clash</code>，即变爻逢日冲这一事实；化散是判断，依动散章"旺相者，冲之不散；有气者，冲之不散"，默认只有无气之变爻逢日冲才算化散；化破为变爻逢月冲。原书未定义"休囚无气"，<code>has_qi</code> 为工程近似：旺相、月令余气（辰月木、未月火、戌月金、丑月水）、日辰比扶生扶、日月合扶、长生帝旺于日、有效生扶（生扶者本身有气）、回头生，有其一即为有气。应期、出空日期原书按事类举例而无可计算的通则，未实现；卦身未实现。</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">chart</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">SixLinesDivinationEngine</span><span class="p">()</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span>
+    <span class="n">hexagram</span><span class="p">,</span> <span class="n">day_pillar</span><span class="o">=</span><span class="n">pillars</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="n">month_pillar</span><span class="o">=</span><span class="n">pillars</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="n">useful_god</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">SixRelative</span><span class="o">.</span><span class="n">WEALTH</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">chart</span><span class="o">.</span><span class="n">useful_god</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">chart</span><span class="o">.</span><span class="n">useful_god</span><span class="o">.</span><span class="n">candidates</span><span class="p">,</span> <span class="n">chart</span><span class="o">.</span><span class="n">useful_god</span><span class="o">.</span><span class="n">chosen</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">lines</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">branch</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">god</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">god_state</span> <span class="ow">and</span> <span class="n">line</span><span class="o">.</span><span class="n">god_state</span><span class="o">.</span><span class="n">outcome</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">hidden</span> <span class="ow">and</span> <span class="n">line</span><span class="o">.</span><span class="n">hidden</span><span class="o">.</span><span class="n">outcome</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="schools">Schools (流派)<a class="headerlink" href="#schools" title="Permanent link">&para;</a></h3>
+<p>Schools differ on some cases. The defaults follow 增删卜易, and <code>SixLinesRules</code> changes them:</p>
+<p>各家对部分情形看法不同。默认依《增删卜易》，可用 <code>SixLinesRules</code> 修改：</p>
+<div class="language-python highlight"><pre><span></span><code><span class="n">rules</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">SixLinesRules</span><span class="p">(</span>
+    <span class="n">strong</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">({</span><span class="n">icp</span><span class="o">.</span><span class="n">SeasonalStrength</span><span class="o">.</span><span class="n">PROSPEROUS</span><span class="p">,</span> <span class="n">icp</span><span class="o">.</span><span class="n">SeasonalStrength</span><span class="o">.</span><span class="n">STRONG</span><span class="p">}),</span>  <span class="c1"># 旺相为强（默认）</span>
+    <span class="n">month_break_is_weak</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># 月破之爻不论五行旺衰，皆为弱（默认）</span>
+    <span class="n">void_day_clash</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">VoidDayClash</span><span class="o">.</span><span class="n">FILLED</span><span class="p">,</span>  <span class="c1"># 旬空之爻逢日冲为冲实（默认）</span>
+    <span class="n">scatter</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">ScatterRule</span><span class="o">.</span><span class="n">WEAK</span><span class="p">,</span>  <span class="c1"># 动爻休囚逢日冲为冲散（默认）</span>
+    <span class="n">void_strong</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">({</span><span class="n">icp</span><span class="o">.</span><span class="n">SeasonalStrength</span><span class="o">.</span><span class="n">PROSPEROUS</span><span class="p">}),</span>  <span class="c1"># 旺不为空（默认）</span>
+    <span class="n">earth_growth</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">EarthGrowth</span><span class="o">.</span><span class="n">WITH_WATER</span><span class="p">,</span>  <span class="c1"># 水土同宫，土长生在申（默认）</span>
+    <span class="n">growth_stages</span><span class="o">=</span><span class="nb">frozenset</span><span class="p">(</span><span class="n">icp</span><span class="o">.</span><span class="n">GrowthStage</span><span class="p">),</span>  <span class="c1"># 报全部十二长生（默认只报生旺墓绝）</span>
+    <span class="n">trigram_reversal</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">TrigramReversal</span><span class="o">.</span><span class="n">BRANCH_CLASH</span><span class="p">,</span>  <span class="c1"># 内外卦反吟以爻支相冲论（默认）</span>
+    <span class="n">useful_choice</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">UsefulChoice</span><span class="o">.</span><span class="n">CLASSICAL</span><span class="p">,</span>  <span class="c1"># 两现依古法取旺、动、不破、不空、不伤者（默认）</span>
+    <span class="n">absent_useful</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">AbsentUseful</span><span class="o">.</span><span class="n">DAY_MONTH_THEN_HIDDEN</span><span class="p">,</span>  <span class="c1"># 用神不上卦先取日月，后取伏神（默认）</span>
+    <span class="n">chaotic_moving_lines</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>  <span class="c1"># 内外卦俱动且至少四爻动为乱动（默认；2 则内外竞发即乱动）</span>
+<span class="p">)</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">SixLinesDivinationEngine</span><span class="p">(</span><span class="n">rules</span><span class="p">)</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">hexagram</span><span class="p">,</span> <span class="n">day_pillar</span><span class="o">=</span><span class="n">pillars</span><span class="o">.</span><span class="n">day</span><span class="p">,</span> <span class="n">month_pillar</span><span class="o">=</span><span class="n">pillars</span><span class="o">.</span><span class="n">month</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li><code>strong</code>: the strengths that count as strong for 暗动, 冲散 and hidden void lines (旺相为强的范围)</li>
+<li><code>month_break_is_weak</code>: only matters for earth lines, since 辰戌 and 丑未 clash but have the same phase. With <code>False</code>, a 辰 line in a 戌 month is strong by phase, so a 戌 day moves it (只影响土爻：辰戌、丑未相冲而五行相同)</li>
+<li><code>void_day_clash</code>: <code>FILLED</code> gives 冲实. <code>BY_STRENGTH</code> treats a void line like any other static line (暗动 or 日破), and <code>IGNORED</code> gives it no <code>day_clash</code>. The day can clash a void branch only on days with stem 戊 or 己 (<code>BY_STRENGTH</code> 旬空之爻照常论暗动日破，<code>IGNORED</code> 不论日冲；只有戊、己日的日支会冲到空亡之支)</li>
+<li><code>scatter</code>: <code>WEAK</code> scatters a weak changing line, decided as for 日破, and a changed line only without strength (化散, see <code>has_qi</code>). 增删卜易 says even these are rarely scattered (休囚者，间有冲散，亦千百中之一二耳), so <code>NEVER</code> follows it strictly. <code>EXCEPT_MONTH_BRANCH</code> scatters every changing line unless its branch is the month branch, after 《易冒》: "动爻遇日辰相冲，苟非月建，则谓之散。" (<code>WEAK</code> 休囚者散；<code>NEVER</code> 不散；<code>EXCEPT_MONTH_BRANCH</code> 依《易冒》，非月建者皆散)</li>
+<li><code>earth_growth</code>: <code>WITH_WATER</code> gives 土 the stages of 水 (长生在申), after 生旺墓绝章: "故知土长生于申". <code>WITH_FIRE</code> gives it those of 火 (长生在寅) (水土同宫或火土同宫)</li>
+<li><code>growth_stages</code>: the stages of growth that are reported; the others are <code>None</code> (报哪些长生阶段)</li>
+<li><code>trigram_reversal</code>: <code>BRANCH_CLASH</code> reverses a trigram (反吟) when its three branches clash those of the trigram it changes into, which fits every example of 《增删卜易》反伏章 (升变观, 观变坤, 巽变观, 比之井, 临之中孚). <code>DIRECTION</code> reverses it when the two trigrams are opposite in the later heaven order (乾巽, 坎离, 艮坤, 震兑), after 《卜筮正宗》. 伏吟 is the same either way: the trigram changes into one with the same branches, which only 乾 and 震 do (<code>BRANCH_CLASH</code> 爻支相冲为反吟；<code>DIRECTION</code> 依《卜筮正宗》以后天方位相冲为反吟)</li>
+<li><code>useful_choice</code>: of a useful god on more than one line (两现), <code>CLASSICAL</code> takes the strong, then the changing, then the unbroken, the not void and the unhurt line, after the old method that 两现章 quotes: "舍其休囚而用旺相，舍其静爻而用动爻，舍其月破而用不破，舍其旬空而用不空，舍其被伤而用不伤". <code>VOID_OR_BROKEN</code> first takes a void line, then a line broken by the month, which is 野鹤's own experience in the same chapter ("常舍其不空而用旬空，舍其不破而用月破"); all three examples of the chapter take that line to tell when. A line is hurt by the day, the month, another changing line, or its own changed line (回头克). A changed line (变出) is static, and only the day and the month hurt it (<code>CLASSICAL</code> 古法；<code>VOID_OR_BROKEN</code> 野鹤取空取破，多用于应期)</li>
+<li><code>absent_useful</code>: when no line has the useful god, <code>DAY_MONTH_THEN_HIDDEN</code> takes the day if its branch has the useful god's phase, then the month, then the hidden line, after 飞伏神章: "凡卦，用神不现者，即以日月为用神。倘日月非用神，须于本宫首卦寻之". <code>HIDDEN</code> always takes the hidden line (<code>HIDDEN</code> 一律取伏神)</li>
+<li><code>chaotic_moving_lines</code>: the fewest changing lines, with both trigrams moving, that make 乱动. The book gives no number. 4 is the fewest with which both trigrams always move; 2 counts every 内外竞发 as 乱动 (乱动的最少动爻数，原书未定)</li>
+<li><code>void_strong</code>: the strengths that make a static void line 假空. 增删卜易 names only 旺, and says a line that merely has some strength is still void (有气不动亦为空). Add 相 to read 旺 as 旺相 (旺不为空；若以旺相论，加入相)</li>
+</ul>
+<p><code>chart.transformed</code> is the chart of the transformed hexagram, or <code>None</code> if no line changes. Its relatives (六亲) use the palace of the original hexagram, and it has no roles (世应), spirits, hidden lines or day clash. Its lines do have <code>strength</code>, <code>is_month_broken</code> and, at changing positions, <code>void_kind</code>.</p>
+<p><code>chart.transformed</code> 是变卦的排盘，没有动爻时为 <code>None</code>。变卦的六亲按本卦的卦宫计算，不装世应、六神和伏神，也不论日冲，但有旺相休囚死、月破，以及动爻所化空爻的假空。</p>
+<h3 id="quotations">Quotations (引文)<a class="headerlink" href="#quotations" title="Permanent link">&para;</a></h3>
+<p>Quotations of 《增删卜易》 follow the online transcription of <a href="https://www.quanxue.cn/qt_mingxiang/zengshanpyindex.html">劝学网</a>, whose base text is the 1941 Shanghai 锦章书局 edition 《考证增删卜易》. Online copies differ from each other in places and may differ from print; some docstrings give the reading of another online copy where it differs. Quotations of 《卜筮正宗》 were checked against an online transcription of its 反吟卦定例. Quotations of 《易冒》 and of 增删黄金策千金赋 are not checked against a source text.</p>
+<p>《增删卜易》引文依<a href="https://www.quanxue.cn/qt_mingxiang/zengshanpyindex.html">劝学网</a>录本，其底本为民国三十年上海锦章书局《考证增删卜易》。各网上录本互有出入，也可能与印本不同；部分 docstring 注明了另一录本的不同读法。《卜筮正宗》引文核对过其反吟卦定例的网上录本。《易冒》与增删黄金策千金赋的引文未核对原文。</p>
 <h2 id="export">Export (导出)<a class="headerlink" href="#export" title="Permanent link">&para;</a></h2>
 <p>Both results have <code>to_dict()</code>. See <a href="../export/">Export to JSON</a>.</p>
 <p>两种结果都可以用 <code>to_dict()</code> 导出，见<a href="../export/">导出为 JSON</a>。</p>
+
+
 
 
 
@@ -1787,7 +3158,7 @@
         
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
   Back to top
 </button>
         
@@ -1803,7 +3174,7 @@
           <a href="../hexagram_generation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Hexagram generation (起卦)">
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
             </div>
             <div class="md-footer__title">
               <span class="md-footer__direction">
@@ -1828,7 +3199,7 @@
             </div>
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </div>
           </a>
         
@@ -1841,8 +3212,8 @@
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -1852,20 +3223,26 @@
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
     
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link", "content.code.annotate", "content.code.copy", "announce.dismiss", "navigation.tabs", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.preview", "navigation.instant.progress", "navigation.footer", "navigation.path", "navigation.top", "navigation.tracking", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.annotate","content.code.copy","content.tabs.link","navigation.footer","navigation.instant","navigation.instant.prefetch","navigation.instant.preview","navigation.instant.progress","navigation.path","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
     
   </body>

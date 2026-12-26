@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -15,11 +17,13 @@
       
       
       
+      
+      
         
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -27,10 +31,16 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -44,14 +54,14 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
-      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+      <link rel="stylesheet" href="../../stylesheets/ichingpy.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -67,19 +77,16 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="amber">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#ichingpy-roadmap" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -98,7 +105,8 @@
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -123,20 +131,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
       </label>
     
   
@@ -152,57 +160,29 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/JinyangWang27/ichingpy" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     JinyangWang27/ichingpy
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
 </header>
@@ -223,11 +203,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../.." class="md-tabs__link">
           
-  
   
   Get Started
 
@@ -243,11 +225,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../examples/hexagram_generation/" class="md-tabs__link">
           
-  
   
   Examples
 
@@ -263,6 +247,9 @@
   
   
     
+      
+    
+    
     
       
   
@@ -270,11 +257,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../api/enum/stem/" class="md-tabs__link">
           
-  
   
   API Documentation
 
@@ -322,7 +311,7 @@
       <a href="https://github.com/JinyangWang27/ichingpy" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     JinyangWang27/ichingpy
@@ -360,8 +349,7 @@
   <span class="md-ellipsis">
     
   
-    Get Started
-  
+  Get Started
 
     
   </span>
@@ -371,19 +359,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Get Started
-  
+  Get Started
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -396,8 +384,7 @@
   <span class="md-ellipsis">
     
   
-    Welcome to IChingPy
-  
+  Welcome to IChingPy
 
     
   </span>
@@ -408,10 +395,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -424,8 +411,7 @@
   <span class="md-ellipsis">
     
   
-    Installation
-  
+  Installation
 
     
   </span>
@@ -436,10 +422,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -473,8 +460,7 @@
   <span class="md-ellipsis">
     
   
-    Examples
-  
+  Examples
 
     
   </span>
@@ -484,19 +470,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Examples
-  
+  Examples
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -509,8 +495,7 @@
   <span class="md-ellipsis">
     
   
-    Hexagram generation (起卦)
-  
+  Hexagram generation (起卦)
 
     
   </span>
@@ -521,10 +506,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -537,8 +522,7 @@
   <span class="md-ellipsis">
     
   
-    Readings and charts (解卦与排盘)
-  
+  Readings and charts (解卦与排盘)
 
     
   </span>
@@ -549,10 +533,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -565,8 +549,7 @@
   <span class="md-ellipsis">
     
   
-    Six Line Divination (六爻占卜)
-  
+  Six Line Divination (六爻占卜)
 
     
   </span>
@@ -577,10 +560,37 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/plum_blossom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plum Blossom (梅花易数)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
   
   
   
@@ -593,8 +603,7 @@
   <span class="md-ellipsis">
     
   
-    Datetime to FourPillars (公历时间转八字)
-  
+  Datetime to FourPillars (公历时间转八字)
 
     
   </span>
@@ -605,10 +614,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -621,8 +630,7 @@
   <span class="md-ellipsis">
     
   
-    SexagenaryCycle (天干地支)
-  
+  SexagenaryCycle (天干地支)
 
     
   </span>
@@ -633,10 +641,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -649,8 +657,7 @@
   <span class="md-ellipsis">
     
   
-    Export to JSON (导出为 JSON)
-  
+  Export to JSON (导出为 JSON)
 
     
   </span>
@@ -661,10 +668,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -698,8 +706,7 @@
   <span class="md-ellipsis">
     
   
-    API Documentation
-  
+  API Documentation
 
     
   </span>
@@ -709,19 +716,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    API Documentation
-  
+  API Documentation
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -748,8 +755,7 @@
   <span class="md-ellipsis">
     
   
-    Enum
-  
+  Enum
 
     
   </span>
@@ -759,19 +765,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Enum
-  
+  Enum
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -784,8 +790,7 @@
   <span class="md-ellipsis">
     
   
-    HeavenlyStem
-  
+  HeavenlyStem
 
     
   </span>
@@ -796,10 +801,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -812,8 +817,7 @@
   <span class="md-ellipsis">
     
   
-    EarthlyBranch
-  
+  EarthlyBranch
 
     
   </span>
@@ -824,10 +828,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -840,8 +844,7 @@
   <span class="md-ellipsis">
     
   
-    FivePhase
-  
+  FivePhase
 
     
   </span>
@@ -852,10 +855,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -868,8 +871,7 @@
   <span class="md-ellipsis">
     
   
-    MixEnum
-  
+  MixEnum
 
     
   </span>
@@ -880,10 +882,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -896,8 +898,7 @@
   <span class="md-ellipsis">
     
   
-    LineStatus
-  
+  LineStatus
 
     
   </span>
@@ -908,10 +909,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -924,8 +925,7 @@
   <span class="md-ellipsis">
     
   
-    SeasonalStrength
-  
+  SeasonalStrength
 
     
   </span>
@@ -936,10 +936,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -952,8 +952,7 @@
   <span class="md-ellipsis">
     
   
-    SixSpirit
-  
+  SixSpirit
 
     
   </span>
@@ -964,18 +963,829 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/six_relative/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SixRelative
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/hexagram_role/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HexagramRole
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/day_clash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DayClash
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/void_kind/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VoidKind
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/growth_stage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GrowthStage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/phase_relation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PhaseRelation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/change_relation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ChangeRelation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/progression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Progression
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/recitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Recitation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/combination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Combination
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/hexagram_harmony/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HexagramHarmony
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/lone_line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LoneLine
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/clash_combination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ClashCombination
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/god_role/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GodRole
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/god_condition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GodCondition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/useful_source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  UsefulSource
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/rule_outcome/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RuleOutcome
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/flying_relation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FlyingRelation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/hidden_emergence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  HiddenEmergence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/cast_method/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CastMethod
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/trigram_position/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  TrigramPosition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/body_use_relation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  BodyUseRelation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/trigram_role/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  TrigramRole
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/seasonal_vigor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SeasonalVigor
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/party/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PartySide and PartyBalance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SupportSide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/image_category/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ImageCategory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/omen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  OmenKind, OmenBearing and OmenForce
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/posture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Posture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/enum/timing_stage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  TimingStage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1002,8 +1812,7 @@
   <span class="md-ellipsis">
     
   
-    Model
-  
+  Model
 
     
   </span>
@@ -1013,19 +1822,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Model
-  
+  Model
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1038,8 +1847,7 @@
   <span class="md-ellipsis">
     
   
-    FourPillars
-  
+  FourPillars
 
     
   </span>
@@ -1050,10 +1858,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1066,8 +1874,7 @@
   <span class="md-ellipsis">
     
   
-    Line
-  
+  Line
 
     
   </span>
@@ -1078,10 +1885,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1094,8 +1901,7 @@
   <span class="md-ellipsis">
     
   
-    Trigram
-  
+  Trigram
 
     
   </span>
@@ -1106,10 +1912,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1122,8 +1928,7 @@
   <span class="md-ellipsis">
     
   
-    Hexagram
-  
+  Hexagram
 
     
   </span>
@@ -1134,10 +1939,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1150,8 +1955,7 @@
   <span class="md-ellipsis">
     
   
-    SexagenaryCycle
-  
+  SexagenaryCycle
 
     
   </span>
@@ -1162,10 +1966,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1192,8 +1996,7 @@
   <span class="md-ellipsis">
     
   
-    Interpretations
-  
+  Interpretations
 
     
   </span>
@@ -1203,19 +2006,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_2_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Interpretations
-  
+  Interpretations
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1228,8 +2031,7 @@
   <span class="md-ellipsis">
     
   
-    BaseInterpretation
-  
+  BaseInterpretation
 
     
   </span>
@@ -1240,10 +2042,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1270,8 +2072,7 @@
   <span class="md-ellipsis">
     
   
-    Line
-  
+  Line
 
     
   </span>
@@ -1281,19 +2082,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_2_6_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_2_6_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_3_2_6_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2_6_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Line
-  
+  Line
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1306,8 +2107,7 @@
   <span class="md-ellipsis">
     
   
-    SixLineLineInterpretation
-  
+  SixLineLineInterpretation
 
     
   </span>
@@ -1318,34 +2118,37 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1372,8 +2175,7 @@
   <span class="md-ellipsis">
     
   
-    Divination
-  
+  Divination
 
     
   </span>
@@ -1383,19 +2185,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Divination
-  
+  Divination
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1408,8 +2210,7 @@
   <span class="md-ellipsis">
     
   
-    base
-  
+  base
 
     
   </span>
@@ -1420,10 +2221,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1436,8 +2237,7 @@
   <span class="md-ellipsis">
     
   
-    IChing
-  
+  IChing
 
     
   </span>
@@ -1448,10 +2248,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1464,8 +2264,7 @@
   <span class="md-ellipsis">
     
   
-    IChingReading
-  
+  IChingReading
 
     
   </span>
@@ -1476,10 +2275,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1492,8 +2291,7 @@
   <span class="md-ellipsis">
     
   
-    SixLines
-  
+  SixLines
 
     
   </span>
@@ -1504,10 +2302,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1520,8 +2318,7 @@
   <span class="md-ellipsis">
     
   
-    SixLinesChart
-  
+  SixLinesChart
 
     
   </span>
@@ -1532,18 +2329,236 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/six_lines_rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SixLinesRules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom_cast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PlumBlossomCast
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom_rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PlumBlossomRules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PlumBlossom
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom_chart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PlumBlossomChart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom_images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  TrigramImage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom_omens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PlumBlossomOmen
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/divination/plum_blossom_timing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PlumBlossomTiming
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1559,8 +2574,22 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
+
 
   
 
@@ -1580,9 +2609,9 @@
         <li class="md-nav__item">
   <a href="#purpose" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Purpose
-      
+      </span>
     </span>
   </a>
   
@@ -1591,9 +2620,9 @@
         <li class="md-nav__item">
   <a href="#current-state" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Current state
-      
+      </span>
     </span>
   </a>
   
@@ -1603,9 +2632,9 @@
           <li class="md-nav__item">
   <a href="#strengths" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Strengths
-      
+      </span>
     </span>
   </a>
   
@@ -1614,9 +2643,9 @@
           <li class="md-nav__item">
   <a href="#main-gaps" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Main gaps
-      
+      </span>
     </span>
   </a>
   
@@ -1630,9 +2659,9 @@
         <li class="md-nav__item">
   <a href="#product-direction" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Product direction
-      
+      </span>
     </span>
   </a>
   
@@ -1642,9 +2671,9 @@
           <li class="md-nav__item">
   <a href="#north-star" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         North star
-      
+      </span>
     </span>
   </a>
   
@@ -1653,9 +2682,9 @@
           <li class="md-nav__item">
   <a href="#theme" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Theme
-      
+      </span>
     </span>
   </a>
   
@@ -1669,9 +2698,9 @@
         <li class="md-nav__item">
   <a href="#milestones" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Milestones
-      
+      </span>
     </span>
   </a>
   
@@ -1680,9 +2709,9 @@
         <li class="md-nav__item">
   <a href="#milestone-1-calendar-correctness-foundation-released-in-v020" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Milestone 1 — Calendar correctness foundation (released in v0.2.0)
-      
+      </span>
     </span>
   </a>
   
@@ -1692,9 +2721,9 @@
           <li class="md-nav__item">
   <a href="#goal" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Goal
-      
+      </span>
     </span>
   </a>
   
@@ -1703,9 +2732,9 @@
           <li class="md-nav__item">
   <a href="#why" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Why
-      
+      </span>
     </span>
   </a>
   
@@ -1714,9 +2743,9 @@
           <li class="md-nav__item">
   <a href="#scope" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Scope
-      
+      </span>
     </span>
   </a>
   
@@ -1725,9 +2754,9 @@
           <li class="md-nav__item">
   <a href="#pr-sized-tasks" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         PR-sized tasks
-      
+      </span>
     </span>
   </a>
   
@@ -1737,9 +2766,9 @@
           <li class="md-nav__item">
   <a href="#acceptance-criteria" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Acceptance criteria
-      
+      </span>
     </span>
   </a>
   
@@ -1758,9 +2787,9 @@
         <li class="md-nav__item">
   <a href="#milestone-2-structured-interpretation-api-v030" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Milestone 2 — Structured interpretation API (v0.3.0)
-      
+      </span>
     </span>
   </a>
   
@@ -1770,9 +2799,9 @@
           <li class="md-nav__item">
   <a href="#goal_1" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Goal
-      
+      </span>
     </span>
   </a>
   
@@ -1781,9 +2810,9 @@
           <li class="md-nav__item">
   <a href="#why_1" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Why
-      
+      </span>
     </span>
   </a>
   
@@ -1792,9 +2821,9 @@
           <li class="md-nav__item">
   <a href="#scope_1" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Scope
-      
+      </span>
     </span>
   </a>
   
@@ -1803,9 +2832,9 @@
           <li class="md-nav__item">
   <a href="#pr-sized-tasks_1" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         PR-sized tasks
-      
+      </span>
     </span>
   </a>
   
@@ -1814,9 +2843,9 @@
           <li class="md-nav__item">
   <a href="#specs" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Specs
-      
+      </span>
     </span>
   </a>
   
@@ -1826,9 +2855,9 @@
           <li class="md-nav__item">
   <a href="#minimal-structured-outputs" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Minimal structured outputs
-      
+      </span>
     </span>
   </a>
   
@@ -1837,9 +2866,9 @@
           <li class="md-nav__item">
   <a href="#implementation-notes" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Implementation notes
-      
+      </span>
     </span>
   </a>
   
@@ -1848,9 +2877,9 @@
           <li class="md-nav__item">
   <a href="#acceptance-criteria_1" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Acceptance criteria
-      
+      </span>
     </span>
   </a>
   
@@ -1869,9 +2898,9 @@
         <li class="md-nav__item">
   <a href="#milestone-3-six-lines-analysis-layer" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Milestone 3 — Six Lines analysis layer
-      
+      </span>
     </span>
   </a>
   
@@ -1881,9 +2910,9 @@
           <li class="md-nav__item">
   <a href="#goal_2" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Goal
-      
+      </span>
     </span>
   </a>
   
@@ -1892,9 +2921,9 @@
           <li class="md-nav__item">
   <a href="#why_2" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Why
-      
+      </span>
     </span>
   </a>
   
@@ -1903,9 +2932,9 @@
           <li class="md-nav__item">
   <a href="#scope_2" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Scope
-      
+      </span>
     </span>
   </a>
   
@@ -1914,9 +2943,9 @@
           <li class="md-nav__item">
   <a href="#pr-sized-tasks_2" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         PR-sized tasks
-      
+      </span>
     </span>
   </a>
   
@@ -1925,9 +2954,9 @@
           <li class="md-nav__item">
   <a href="#specs_1" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Specs
-      
+      </span>
     </span>
   </a>
   
@@ -1937,9 +2966,9 @@
           <li class="md-nav__item">
   <a href="#suggested-new-modules" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Suggested new modules
-      
+      </span>
     </span>
   </a>
   
@@ -1948,9 +2977,9 @@
           <li class="md-nav__item">
   <a href="#core-models" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Core models
-      
+      </span>
     </span>
   </a>
   
@@ -1959,9 +2988,9 @@
           <li class="md-nav__item">
   <a href="#implementation-requirements" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Implementation requirements
-      
+      </span>
     </span>
   </a>
   
@@ -1970,9 +2999,9 @@
           <li class="md-nav__item">
   <a href="#acceptance-criteria_2" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Acceptance criteria
-      
+      </span>
     </span>
   </a>
   
@@ -1991,9 +3020,9 @@
         <li class="md-nav__item">
   <a href="#milestone-4-architecture-cleanup-construction-vs-engines-vs-rendering" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Milestone 4 — Architecture cleanup: construction vs engines vs rendering
-      
+      </span>
     </span>
   </a>
   
@@ -2003,9 +3032,9 @@
           <li class="md-nav__item">
   <a href="#goal_3" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Goal
-      
+      </span>
     </span>
   </a>
   
@@ -2014,9 +3043,9 @@
           <li class="md-nav__item">
   <a href="#why_3" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Why
-      
+      </span>
     </span>
   </a>
   
@@ -2025,9 +3054,9 @@
           <li class="md-nav__item">
   <a href="#scope_3" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Scope
-      
+      </span>
     </span>
   </a>
   
@@ -2036,9 +3065,9 @@
           <li class="md-nav__item">
   <a href="#pr-sized-tasks_3" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         PR-sized tasks
-      
+      </span>
     </span>
   </a>
   
@@ -2047,9 +3076,9 @@
           <li class="md-nav__item">
   <a href="#specs_2" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Specs
-      
+      </span>
     </span>
   </a>
   
@@ -2059,9 +3088,9 @@
           <li class="md-nav__item">
   <a href="#recommended-transition" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Recommended transition
-      
+      </span>
     </span>
   </a>
   
@@ -2070,9 +3099,9 @@
           <li class="md-nav__item">
   <a href="#acceptance-criteria_3" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Acceptance criteria
-      
+      </span>
     </span>
   </a>
   
@@ -2091,9 +3120,9 @@
         <li class="md-nav__item">
   <a href="#milestone-5-deterministic-generation-and-developer-ergonomics-v030" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Milestone 5 — Deterministic generation and developer ergonomics (v0.3.0)
-      
+      </span>
     </span>
   </a>
   
@@ -2103,9 +3132,9 @@
           <li class="md-nav__item">
   <a href="#goal_4" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Goal
-      
+      </span>
     </span>
   </a>
   
@@ -2114,9 +3143,9 @@
           <li class="md-nav__item">
   <a href="#why_4" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Why
-      
+      </span>
     </span>
   </a>
   
@@ -2125,9 +3154,9 @@
           <li class="md-nav__item">
   <a href="#scope_4" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Scope
-      
+      </span>
     </span>
   </a>
   
@@ -2136,9 +3165,9 @@
           <li class="md-nav__item">
   <a href="#pr-sized-tasks_4" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         PR-sized tasks
-      
+      </span>
     </span>
   </a>
   
@@ -2147,9 +3176,9 @@
           <li class="md-nav__item">
   <a href="#specs_3" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Specs
-      
+      </span>
     </span>
   </a>
   
@@ -2159,9 +3188,9 @@
           <li class="md-nav__item">
   <a href="#rng-api" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         RNG API
-      
+      </span>
     </span>
   </a>
   
@@ -2170,9 +3199,9 @@
           <li class="md-nav__item">
   <a href="#acceptance-criteria_4" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Acceptance criteria
-      
+      </span>
     </span>
   </a>
   
@@ -2191,9 +3220,9 @@
         <li class="md-nav__item">
   <a href="#suggested-implementation-order" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Suggested implementation order
-      
+      </span>
     </span>
   </a>
   
@@ -2202,9 +3231,9 @@
         <li class="md-nav__item">
   <a href="#release-scope" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Release scope
-      
+      </span>
     </span>
   </a>
   
@@ -2213,9 +3242,9 @@
         <li class="md-nav__item">
   <a href="#notes-for-implementation-agents" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Notes for implementation agents
-      
+      </span>
     </span>
   </a>
   
@@ -2239,15 +3268,20 @@
 
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
   
 
 
 <h1 id="ichingpy-roadmap">IChingPy Roadmap<a class="headerlink" href="#ichingpy-roadmap" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Historical document.</strong> This is the roadmap written for v0.2. It is kept as a record of that plan and is not
+updated, so its "Current state" and later sections describe the code as it was then. For what the library does
+now, see the <a href="https://github.com/JinyangWang27/ichingpy#readme">README</a> and the <a href="https://jinyangwang27.github.io/ichingpy/">documentation</a>.</p>
+</blockquote>
 <h2 id="purpose">Purpose<a class="headerlink" href="#purpose" title="Permanent link">&para;</a></h2>
 <p>This roadmap turns the current <code>ichingpy</code> codebase into a more reliable, extensible library for:</p>
 <ul>
@@ -2394,9 +3428,10 @@
 <li>[ ] Add <code>SixLineAnalysis</code> result model</li>
 <li>[ ] Add <code>SixLineAnalyzer</code> skeleton</li>
 <li>[x] Attach the day pillar to a chart</li>
-<li>[ ] Attach the month pillar to a chart</li>
+<li>[x] Attach the month pillar to a chart</li>
 <li>[x] Show void branches (空亡) per line</li>
-<li>[ ] Implement seasonal strength analysis per line</li>
+<li>[x] Show hidden lines (伏神)</li>
+<li>[x] Implement seasonal strength analysis per line (旺相休囚死, 月破, 暗动, 日破)</li>
 <li>[ ] Implement moving-line extraction</li>
 <li>[ ] Implement subject/object line extraction</li>
 <li>[ ] Add rule model with provenance metadata</li>
@@ -2577,6 +3612,8 @@
 
 
 
+
+
                 
               </article>
             </div>
@@ -2589,7 +3626,7 @@
         
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
   Back to top
 </button>
         
@@ -2605,8 +3642,8 @@
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -2616,20 +3653,26 @@
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
     
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link", "content.code.annotate", "content.code.copy", "announce.dismiss", "navigation.tabs", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.preview", "navigation.instant.progress", "navigation.footer", "navigation.path", "navigation.top", "navigation.tracking", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.annotate","content.code.copy","content.tabs.link","navigation.footer","navigation.instant","navigation.instant.prefetch","navigation.instant.preview","navigation.instant.progress","navigation.path","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
     
   </body>
