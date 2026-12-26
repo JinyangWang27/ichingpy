@@ -158,7 +158,7 @@ show_root_heading = true
 show_root_full_path = false
 
 # Zensical splits Chinese into words only when the site language is Chinese,
-# so split Han text into single characters: the default separator plus the two
-# lookarounds.
+# so start a new word at each Han character: the default separator plus one
+# lookahead. (A lookbehind would break all search in Safari before 16.4.)
 [project.plugins.search]
-separator = '[\s\-_,:!=\[\]()\\"`/]+|\.(?!\d)|(?<=\p{Script=Han})|(?=\p{Script=Han})'
+separator = '[\s\-_,:!=\[\]()\\"`/]+|\.(?!\d)|(?=\p{Script=Han})'
