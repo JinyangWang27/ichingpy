@@ -11,7 +11,7 @@
 
 [project]
 site_name = "IChingPy"
-site_description = "一个面向对象、带类型注解的周易 Python 库"
+site_description = "一个面向对象、带类型标注的周易 Python 库"
 site_url = "https://jinyangwang27.github.io/ichingpy/"
 repo_name = "JinyangWang27/ichingpy"
 repo_url = "https://github.com/JinyangWang27/ichingpy"

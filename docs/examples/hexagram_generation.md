@@ -42,7 +42,7 @@ hexagram = icp.Hexagram.from_three_coins(rng=Random(42))
 hexagram = icp.Hexagram.from_yarrow_stalks(rng=Random(42))
 ```
 
-## 时间起卦
+## 按时间（八字）起卦
 这是八字起卦。《梅花易数》的年月日时起卦见[梅花易数起卦](plum_blossom.md)。
 
 IChingPy 先把 datetime 对象转换成 [FourPillars](../api/model/four_pillars.md)（八字/四柱），再用四柱起卦。
