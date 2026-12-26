@@ -58,8 +58,8 @@ dev = [
   "pytest-xdist",
   "ipykernel",
   "rich",
+  "zensical>=0.1.8",
   "mkdocstrings",
-  "mkdocs-material",
   "mkdocstrings-python",
 ]
 

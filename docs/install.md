@@ -20,5 +20,5 @@ Ichingpy has the following optional dependencies for developers:
 - [pytest-xdist](https://pytest-xdist.readthedocs.io/en/stable/)
 - [ipykernel](https://ipython.org/)
 - [rich](https://github.com/Textualize/rich)
+- [Zensical](https://zensical.org/)
 - [mkdocstrings](https://mkdocstrings.github.io/) and [mkdocstrings-python](https://mkdocstrings.github.io/python/)
-- [mkdocs-material](https://squidfunk.github.io/mkdocs-material/)

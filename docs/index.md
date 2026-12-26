@@ -1,11 +1,58 @@
+---
+hide: [navigation, toc]
+---
+
+<div class="hero" markdown>
+
 # IChingPy
 
+An object-oriented Python library for working with the **I-Ching** (周易) with type annotations:<br>
+hexagrams, the Four Pillars, and I-Ching, Six Lines and Plum Blossom charts.
+
+[Get started](install.md){ .md-button .md-button--primary }
+[GitHub](https://github.com/JinyangWang27/ichingpy){ .md-button }
+
+<p class="badges" markdown>
 [![pypi](https://img.shields.io/pypi/v/ichingpy)](https://pypi.org/project/ichingpy/)
 [![downloads](https://img.shields.io/pypi/dm/ichingpy)](https://pypi.org/project/ichingpy/)
 [![codecov](https://codecov.io/gh/JinyangWang27/ichingpy/branch/main/graph/badge.svg?token=T27TSAL7BC)](https://codecov.io/gh/JinyangWang27/ichingpy)
 [![license](https://img.shields.io/badge/license-MIT-g)](https://github.com/JinyangWang27/ichingpy/blob/main/LICENSE)
+</p>
 
-An object-oriented Python library for working with the **I-Ching** ☯️ with type annotations.
+</div>
+
+<div class="grid cards" markdown>
+
+-   :lucide-layers: **[Hexagrams and Four Pillars](examples/hexagram_generation.md)**
+
+    ---
+
+    Cast a hexagram from yarrow stalks, three coins or a datetime, and get the
+    Four Pillars (八字) of a moment with exact solar terms:
+    [Datetime to FourPillars](examples/four_pillars.md).
+
+-   :lucide-book-open: **[I-Ching readings (解卦)](examples/readings.md)**
+
+    ---
+
+    The texts of the hexagram and its changing lines, in Chinese or in James
+    Legge's public-domain English translation (1882).
+
+-   :lucide-scroll-text: **[Six Lines charts (六爻)](examples/six_line_engine.md)**
+
+    ---
+
+    Stems and branches, the six relatives and spirits, void, clashes and
+    combinations and the useful god, following 《增删卜易》.
+
+-   :lucide-flower-2: **[Plum Blossom charts (梅花易数)](examples/plum_blossom.md)**
+
+    ---
+
+    Body and use, the strength by season, images, outside omens and timing,
+    with the worked examples of 《梅花易数》 as tests.
+
+</div>
 
 ## Installation
 
