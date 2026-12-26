@@ -16,7 +16,7 @@ uv run pytest --no-cov tests/unit/test_calendar.py -k <name>  # one test
 uv run ruff check
 uv run ruff format --check
 uv run mypy                                  # strict, checks src/ only
-uv run zensical build --strict              # the docs site, into site/
+uv run zensical build --strict               # the docs site, into site/
 ```
 
 Pass `--no-cov` for partial runs: pytest is configured with `--cov-fail-under 80`, so a subset otherwise exits with an error even when its tests pass. CI runs the lint, format, type and docs commands above from the lock file, and the full test suite serially, with `pip install -e .` and current (not locked) dependencies. It also checks that the built wheel and sdist include `data/iching_zh.json` and `py.typed`.

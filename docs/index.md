@@ -7,7 +7,7 @@ hide: [navigation, toc]
 # IChingPy
 
 An object-oriented Python library for working with the **I-Ching** (周易) with type annotations:<br>
-hexagrams, the Four Pillars, and I-Ching, Six Lines and Plum Blossom charts.
+hexagrams, the Four Pillars, I-Ching readings, and Six Lines and Plum Blossom charts.
 
 [Get started](install.md){ .md-button .md-button--primary }
 [GitHub](https://github.com/JinyangWang27/ichingpy){ .md-button }
