@@ -34,7 +34,10 @@ jobs:
           uv sync --locked --extra dev
 
       - name: Build the docs
-        run: uv run --no-sync zensical build --strict
+        # Chinese first: each build replaces its site_dir, and English is in site/en/.
+        run: |
+          uv run --no-sync zensical build --strict
+          uv run --no-sync zensical build --strict -f zensical.en.toml
 
       # Zensical has no deploy command. ghp-import is what `mkdocs gh-deploy`
       # used: it adds a commit with site/ and a .nojekyll file to the existing

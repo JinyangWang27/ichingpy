@@ -1,32 +1,41 @@
-# The documentation site, built with Zensical (https://zensical.org/):
-#   uv run zensical build --strict   # into site/
-#   uv run zensical serve            # preview at http://localhost:8000/ichingpy/
+# The documentation site, built with Zensical (https://zensical.org/), in two
+# languages: Chinese, the default, from this file and docs/ at /ichingpy/, and
+# English from zensical.en.toml and docs/en/ at /ichingpy/en/. The two keep the
+# same page paths, so the language selector stays on the same page. The API
+# pages and the styles are the same in both: docs/en/api/ and
+# docs/en/stylesheets/ are copies of docs/api/ and docs/stylesheets/ (Zensical
+# reads only a site's own docs_dir), and tests/unit/test_docs.py checks that
+# they match. Build Chinese first, because each build replaces its site_dir:
+#   uv run zensical build --strict && uv run zensical build --strict -f zensical.en.toml
+#   uv run zensical serve            # preview the Chinese site at http://localhost:8000/ichingpy/
 
 [project]
 site_name = "IChingPy"
-site_description = "An object-oriented Python library for working with the I-Ching with type annotations"
+site_description = "一个面向对象、带类型标注的周易 Python 库"
 site_url = "https://jinyangwang27.github.io/ichingpy/"
 repo_name = "JinyangWang27/ichingpy"
 repo_url = "https://github.com/JinyangWang27/ichingpy"
 docs_dir = "docs"
 site_dir = "site"
+# The English pages are a site of their own.
+exclude_docs = "/en/"
 extra_css = ["stylesheets/ichingpy.css"]
 nav = [
-  { "Get Started" = [
-    { "Welcome to IChingPy" = "index.md" },
-    { "Installation" = "install.md" },
+  { "开始" = [
+    { "欢迎使用 IChingPy" = "index.md" },
+    { "安装" = "install.md" },
   ] },
-  { "Examples" = [
-    { "Hexagram generation (起卦)" = "examples/hexagram_generation.md" },
-    { "Readings and charts (解卦与排盘)" = "examples/readings.md" },
-    { "Six Line Divination (六爻占卜)" = "examples/six_line_engine.md" },
-    { "Plum Blossom (梅花易数)" = "examples/plum_blossom.md" },
-    { "Datetime to FourPillars (公历时间转八字)" = "examples/four_pillars.md" },
-    { "SexagenaryCycle (天干地支)" = "examples/sexagenary_cycle.md" },
-    { "Export to JSON (导出为 JSON)" = "examples/export.md" },
+  { "示例" = [
+    { "起卦" = "examples/hexagram_generation.md" },
+    { "解卦与排盘" = "examples/readings.md" },
+    { "六爻占卜" = "examples/six_line_engine.md" },
+    { "梅花易数" = "examples/plum_blossom.md" },
+    { "公历时间转八字" = "examples/four_pillars.md" },
+    { "天干地支" = "examples/sexagenary_cycle.md" },
+    { "导出为 JSON" = "examples/export.md" },
   ] },
-  { "API Documentation" = [
-    { "Enum" = [
+  { "API 文档" = [
+    { "枚举" = [
       { "HeavenlyStem" = "api/enum/stem.md" },
       { "EarthlyBranch" = "api/enum/branch.md" },
       { "FivePhase" = "api/enum/five_phase.md" },
@@ -65,20 +74,20 @@ nav = [
       { "Posture" = "api/enum/posture.md" },
       { "TimingStage" = "api/enum/timing_stage.md" },
     ] },
-    { "Model" = [
+    { "模型" = [
       { "FourPillars" = "api/model/four_pillars.md" },
       { "Line" = "api/model/line.md" },
       { "Trigram" = "api/model/trigram.md" },
       { "Hexagram" = "api/model/hexagram.md" },
       { "SexagenaryCycle" = "api/model/sexagenary_cycle.md" },
-      { "Interpretations" = [
+      { "解释" = [
         { "BaseInterpretation" = "api/model/interpretation/base.md" },
-        { "Line" = [
+        { "爻" = [
           { "SixLineLineInterpretation" = "api/model/interpretation/line/six_line_line.md" },
         ] },
       ] },
     ] },
-    { "Divination" = [
+    { "占卜" = [
       { "base" = "api/divination/base.md" },
       { "IChing" = "api/divination/iching.md" },
       { "IChingReading" = "api/divination/iching_reading.md" },
@@ -97,7 +106,7 @@ nav = [
 ]
 
 [project.theme]
-language = "en"
+language = "zh"
 features = [
   "content.code.annotate",
   "content.code.copy",
@@ -125,7 +134,7 @@ scheme = "default"
 primary = "custom"
 accent = "custom"
 toggle.icon = "lucide/sun"
-toggle.name = "Switch to dark mode"
+toggle.name = "切换到深色模式"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
@@ -133,7 +142,17 @@ scheme = "slate"
 primary = "custom"
 accent = "custom"
 toggle.icon = "lucide/moon"
-toggle.name = "Switch to light mode"
+toggle.name = "切换到浅色模式"
+
+[[project.extra.alternate]]
+name = "中文"
+link = "https://jinyangwang27.github.io/ichingpy/"
+lang = "zh"
+
+[[project.extra.alternate]]
+name = "English"
+link = "https://jinyangwang27.github.io/ichingpy/en/"
+lang = "en"
 
 [project.markdown_extensions]
 admonition = {}
@@ -141,7 +160,7 @@ attr_list = {}
 md_in_html = {}
 tables = {}
 toc.permalink = true
-toc.title = "Page contents"
+toc.title = "本页目录"
 pymdownx.details = {}
 pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
 pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
@@ -156,9 +175,3 @@ paths = ["src"]
 docstring_style = "google"
 show_root_heading = true
 show_root_full_path = false
-
-# Zensical splits Chinese into words only when the site language is Chinese,
-# so start a new word at each Han character: the default separator plus one
-# lookahead. (A lookbehind would break all search in Safari before 16.4.)
-[project.plugins.search]
-separator = '[\s\-_,:!=\[\]()\\"`/]+|\.(?!\d)|(?=\p{Script=Han})'
