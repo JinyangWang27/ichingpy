@@ -64,7 +64,10 @@ jobs:
 
       - name: Build the docs
         if: ${{ !cancelled() }}
-        run: uv run --no-sync zensical build --strict
+        # Chinese first: each build replaces its site_dir, and English is in site/en/.
+        run: |
+          uv run --no-sync zensical build --strict
+          uv run --no-sync zensical build --strict -f zensical.en.toml
 
   packaging:
     name: Verify built distributions ship package data

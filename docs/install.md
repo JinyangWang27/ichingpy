@@ -1,17 +1,17 @@
-Installation is as simple as:
+安装只需一行：
 
 ```bash
 pip install ichingpy
 ```
 
-Ichingpy needs Python 3.12 or later and has two dependencies:
-- [lunar-lite](https://pypi.org/project/lunar-lite/): for exact solar terms
-- [pydantic](https://docs.pydantic.dev/latest/): for data validation
+Ichingpy 需要 Python 3.12 或更高版本，有两个依赖：
+- [lunar-lite](https://pypi.org/project/lunar-lite/)：计算准确的节气时刻
+- [pydantic](https://docs.pydantic.dev/latest/)：数据校验
 
 
-## Optional dependencies
+## 可选依赖
 
-Ichingpy has the following optional dependencies for developers:
+Ichingpy 为开发者提供以下可选依赖：
 
 - [ruff](https://docs.astral.sh/ruff/)
 - [mypy](https://mypy.readthedocs.io/)
@@ -21,4 +21,4 @@ Ichingpy has the following optional dependencies for developers:
 - [ipykernel](https://ipython.org/)
 - [rich](https://github.com/Textualize/rich)
 - [Zensical](https://zensical.org/)
-- [mkdocstrings](https://mkdocstrings.github.io/) and [mkdocstrings-python](https://mkdocstrings.github.io/python/)
+- [mkdocstrings](https://mkdocstrings.github.io/) 和 [mkdocstrings-python](https://mkdocstrings.github.io/python/)
