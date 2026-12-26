@@ -138,6 +138,7 @@ The chart also has:
 - for each changing line, its relation to its changed line (回头生克, 进神退神, 化墓, 化绝, 反吟, 伏吟)
 - for each line, its stage of growth against the day (十二长生) and its combinations with the day and month (合起, 合绊)
 - for the whole hexagram, 六冲, 六合, the 反吟 or 伏吟 of each trigram, 三合局, and 独发 or 独静
+- for each hidden line, its relation to the line it hides under (飞伏生克)
 - with both pillars, whether each hidden line can come out (伏神得出)
 
 Pass `useful_god=icp.SixRelative.WEALTH` (or another relative, or 世 or 应) to mark the useful god (用神), 元神, 忌神
