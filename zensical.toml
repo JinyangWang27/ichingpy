@@ -156,3 +156,9 @@ paths = ["src"]
 docstring_style = "google"
 show_root_heading = true
 show_root_full_path = false
+
+# Zensical splits Chinese into words only when the site language is Chinese,
+# so split Han text into single characters: the default separator plus the two
+# lookarounds.
+[project.plugins.search]
+separator = '[\s\-_,:!=\[\]()\\"`/]+|\.(?!\d)|(?<=\p{Script=Han})|(?=\p{Script=Han})'
