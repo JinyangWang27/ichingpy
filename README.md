@@ -7,7 +7,7 @@
 [汉语文档由此](https://github.com/JinyangWang27/ichingpy/blob/main/README_CN.md)
 
 ## Description
-A typed Python library for the I-Ching (周易): hexagrams, the Four Pillars (八字), and three methods of divination,
+A typed Python library for the I-Ching (周易): hexagrams, the Four Pillars (八字), and three methods of divination:
 I-Ching readings, Six Lines charts (六爻) and Plum Blossom charts (梅花易数).
 
 The concepts are typed enums and pydantic models, and the stems and branches do modular arithmetic. Where schools
@@ -16,7 +16,8 @@ the tests include the books' worked examples. The library makes no judgment of g
 
 ### Features
 
-1. Hexagrams from yarrow stalks, three coins or a datetime, with optional seeds for repeatable results
+1. Hexagrams from yarrow stalks, three coins or a datetime, with an optional `rng` (such as `Random(42)`) for
+   repeatable results
 2. Four Pillars (八字) from a datetime, with exact solar terms
 3. Arithmetic on the Heavenly Stems and Earthly Branches (干支)
 4. I-Ching readings (解卦), with the judgement chosen by the number of changing lines
@@ -138,8 +139,8 @@ The chart also has:
 - for the whole hexagram, 六冲, 六合, the 反吟 or 伏吟 of each trigram, 三合局, and 独发 or 独静
 
 Pass `useful_god=icp.SixRelative.WEALTH` (or another relative, or 世 or 应) to mark the useful god (用神), 元神, 忌神
-and 仇神, choose a line when it appears twice (两现), and judge whether the 元神 and 忌神 can act and whether a hidden
-line can come out. Each judgment is 有效, 无效, 规则冲突 or 依据不足; a conflict is settled only where the book or one
+and 仇神, and choose a line when it appears twice (两现). With both pillars, the chart also judges whether the 元神
+and 忌神 can act and whether a hidden line can come out. Each judgment is 有效, 无效, 规则冲突 or 依据不足; a conflict is settled only where the book or one
 of its examples settles it. See [Readings and charts](https://jinyangwang27.github.io/ichingpy/examples/readings/).
 
 ### Plum Blossom chart (梅花易数)
@@ -199,6 +200,13 @@ json.dumps(chart.to_dict(), ensure_ascii=False)
 ```python
 gou = icp.Hexagram.from_binary([2, 1, 1, 1, 1, 1])  # 天风姤, no changing line
 icp.SixLinesDivinationEngine().execute(gou)
+gou
+#> PARENTS  Ren  (9) Xu   (11) EARTH -----
+#> SIBLINGS Ren  (9) Shen (9 ) METAL -----
+#> OFFICIALSRen  (9) Wu   (7 ) FIRE  ----- OBJECT
+#> SIBLINGS Xin  (8) You  (10) METAL -----
+#> CHILDREN Xin  (8) Hai  (12) WATER -----
+#> PARENTS  Xin  (8) Chou (2 ) EARTH -- -- SUBJECT
 ```
 
 ### Arithmetic on the Heavenly Stems and Earthly Branches (干支)
