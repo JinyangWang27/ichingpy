@@ -16,16 +16,16 @@ the tests include the books' worked examples. The library makes no judgment of g
 
 ### Features
 
-1. Hexagrams from yarrow stalks, three coins or a datetime, with an optional `rng` (such as `Random(42)`) for
-   repeatable results
+1. Hexagrams from yarrow stalks, three coins or a datetime; the random casts take an optional `rng` (such as
+   `Random(42)`) for repeatable results
 2. Four Pillars (八字) from a datetime, with exact solar terms
 3. Arithmetic on the Heavenly Stems and Earthly Branches (干支)
 4. I-Ching readings (解卦), with the judgement chosen by the number of changing lines
 5. Six Lines charts (六爻排盘), following 《增删卜易》 by default:
    - relatives, subject and object (世应), spirits, void lines and hidden lines (伏神)
    - with the month and day: strengths in the month, month breaks (月破), the day clash (暗动, 日破, 冲实, 冲散) and
-     真空 or 假空
-   - the useful god (用神) with its 元神, 忌神 and 仇神, 两现, and whether a hidden line can come out (飞伏)
+     真空 or 假空, and whether a hidden line can come out (飞伏)
+   - the useful god (用神) with its 元神, 忌神 and 仇神, and 两现
    - changes (回头生克, 进神退神, 反吟伏吟), 六冲 and 六合, clashes and combinations (合起, 合绊, 冲中逢合, 合处逢冲),
      三合局, the stages of growth (十二长生), and 独发, 独静 and 乱动
    - the conventions where schools differ in `SixLinesRules`
@@ -110,7 +110,7 @@ Six Four The fourth SIX, divided, (shows its subject as if) bound in chains of i
 
 `reading.judgement` has the texts that decide the judgement.
 
-### Six Lines chart (装卦、纳甲)
+### Six Lines chart (六爻排盘)
 
 The day pillar is needed for the spirits (六神) and void lines (空亡). The month pillar is needed for the strengths
 (旺相休囚死) and month breaks (月破). The day clash (暗动, 日破, 冲实, 冲散) and 真空 or 假空 need both.
@@ -137,11 +137,13 @@ The chart also has:
 - for each changing line, its relation to its changed line (回头生克, 进神退神, 化墓, 化绝, 反吟, 伏吟)
 - for each line, its stage of growth against the day (十二长生) and its combinations with the day and month (合起, 合绊)
 - for the whole hexagram, 六冲, 六合, the 反吟 or 伏吟 of each trigram, 三合局, and 独发 or 独静
+- with both pillars, whether each hidden line can come out (飞伏)
 
 Pass `useful_god=icp.SixRelative.WEALTH` (or another relative, or 世 or 应) to mark the useful god (用神), 元神, 忌神
 and 仇神, and choose a line when it appears twice (两现). With both pillars, the chart also judges whether the 元神
-and 忌神 can act and whether a hidden line can come out. Each judgment is 有效, 无效, 规则冲突 or 依据不足; a conflict is settled only where the book or one
-of its examples settles it. See [Readings and charts](https://jinyangwang27.github.io/ichingpy/examples/readings/).
+and 忌神 can act. Each judgment, here and for the hidden lines, is 有效, 无效, 规则冲突 or 依据不足; a conflict is
+settled only where the book or one of its examples settles it. See
+[Readings and charts](https://jinyangwang27.github.io/ichingpy/examples/readings/).
 
 ### Plum Blossom chart (梅花易数)
 
