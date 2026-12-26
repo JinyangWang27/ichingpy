@@ -1,18 +1,53 @@
 [build-system]
-requires = ["wheel", "setuptools"]
+requires = ["wheel", "setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "ichingpy"
 version = "0.3.1"
 requires-python = ">=3.12"
-description = "I-Ching objects construction using Python type hints."
+description = "A typed Python library for the I-Ching: hexagrams, the Four Pillars, I-Ching readings, Six Lines (六爻) and Plum Blossom (梅花易数) charts."
 readme = "README.md"
 authors = [{name = "Jinyang Wang", email = "jinyang.wang27@outlook.com"}]
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = [
+  "i-ching",
+  "yijing",
+  "zhouyi",
+  "divination",
+  "chinese-metaphysics",
+  "bazi",
+  "four-pillars",
+  "liuyao",
+  "meihua-yishu",
+  "plum-blossom-numerology",
+  "heavenly-stems",
+  "earthly-branches",
+  "chinese-calendar",
+  "python",
+  "pydantic",
+  "typed",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Natural Language :: Chinese (Simplified)",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Religion",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
 dependencies = ["lunar-lite~=0.1", "pydantic"]
 [project.urls]
 Homepage = "https://github.com/JinyangWang27/ichingpy"
+Documentation = "https://jinyangwang27.github.io/ichingpy/"
+Changelog = "https://github.com/JinyangWang27/ichingpy/blob/main/CHANGELOG.md"
+Issues = "https://github.com/JinyangWang27/ichingpy/issues"
 
 [project.optional-dependencies]
 dev = [
