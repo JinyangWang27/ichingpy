@@ -64,7 +64,7 @@ jobs:
 
       - name: Build the docs
         if: ${{ !cancelled() }}
-        run: uv run --no-sync mkdocs build --strict
+        run: uv run --no-sync zensical build --strict
 
   packaging:
     name: Verify built distributions ship package data

@@ -16,7 +16,7 @@ uv run pytest --no-cov tests/unit/test_calendar.py -k <name>  # one test
 uv run ruff check
 uv run ruff format --check
 uv run mypy                                  # strict, checks src/ only
-uv run mkdocs build --strict
+uv run zensical build --strict               # the docs site, into site/
 ```
 
 Pass `--no-cov` for partial runs: pytest is configured with `--cov-fail-under 80`, so a subset otherwise exits with an error even when its tests pass. CI runs the lint, format, type and docs commands above from the lock file, and the full test suite serially, with `pip install -e .` and current (not locked) dependencies. It also checks that the built wheel and sdist include `data/iching_zh.json` and `py.typed`.
@@ -49,7 +49,7 @@ Layers in `src/ichingpy`, from the bottom:
 ## Sources and documentation
 
 - Rules and their docstrings quote the classical books (《增删卜易》, 《梅花易数》 and others) with the chapter. Quotations are checked against specific online transcriptions, named in the `SixLinesRules` docstring (《增删卜易》), in `data/plum_blossom_images_zh.json`, returned by `TrigramImage.source()` (《梅花易数》), and in `data/iching_en.json` (Legge's English 周易); mark one that has not been checked with "not checked against a source text", as the existing ones do. Tests include the books' worked examples.
-- A new public class or enum needs exporting from its subpackage's `__init__.py` and from `ichingpy/__init__.py` (import and `__all__`), a `:::` directive on its module's page in `docs/api/<subpackage>/` (one page per module, holding all its documented classes); a new module also needs a new page and a `nav` entry in `mkdocs.yml`.
+- A new public class or enum needs exporting from its subpackage's `__init__.py` and from `ichingpy/__init__.py` (import and `__all__`), a `:::` directive on its module's page in `docs/api/<subpackage>/` (one page per module, holding all its documented classes); a new module also needs a new page and a `nav` entry in `zensical.toml`.
 - `README_CN.md` is the Chinese counterpart of `README.md`; update both.
 - `docs/roadmap/v0.2-roadmap.md` is a historical record, not the current plan.
 
