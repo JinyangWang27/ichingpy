@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ichingpy"
-version = "0.3.1"
+version = "0.4.0"
 requires-python = ">=3.12"
 description = "A typed Python library for the I-Ching: hexagrams, the Four Pillars, I-Ching readings, Six Lines (六爻) and Plum Blossom (梅花易数) charts."
 readme = "README.md"
