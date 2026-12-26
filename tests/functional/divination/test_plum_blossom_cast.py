@@ -142,6 +142,13 @@ def test_follows_the_historical_calendar() -> None:
     assert cast.numbers == (9, 1, 1, 7)  # 申年正月初一午时
 
 
+def test_casts_during_xin() -> None:
+    # lunar_lite 0.1 gave days 31 to 36 on 88 dates in 10 to 21 CE, when 新朝's calendar started the year a month
+    # early, so these casts raised ValueError. 2.3 and later give real lunar days.
+    cast = PlumBlossomCaster().from_datetime(datetime(10, 7, 29, 12))
+    assert cast.numbers == (7, 7, 2, 7)
+
+
 @pytest.mark.parametrize("month, day", [(0, 1), (13, 1), (1, 0), (1, 31)])
 def test_from_lunar_rejects_impossible_dates(month: int, day: int) -> None:
     with pytest.raises(ValueError):
