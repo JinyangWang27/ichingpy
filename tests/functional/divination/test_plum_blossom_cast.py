@@ -135,6 +135,20 @@ def test_before_the_gregorian_calendar() -> None:
     assert cast.numbers[1:3] == (1, 1)
 
 
+def test_follows_the_historical_calendar() -> None:
+    # lunar_lite 2.3 and later follow the historical calendar before 1912: 光绪二十二年正月初一 (丙申) was
+    # 13 February 1896. lunar_lite 0.1 put it on the 14th, making the 13th 乙未年十二月三十.
+    cast = PlumBlossomCaster().from_datetime(datetime(1896, 2, 13, 12))
+    assert cast.numbers == (9, 1, 1, 7)  # 申年正月初一午时
+
+
+def test_casts_during_xin() -> None:
+    # lunar_lite 0.1 gave days 31 to 36 on 88 dates in 10 to 21 CE, when 新朝's calendar started the year a month
+    # early, so these casts raised ValueError. 2.3 and later give real lunar days.
+    cast = PlumBlossomCaster().from_datetime(datetime(10, 7, 29, 12))
+    assert cast.numbers == (7, 7, 2, 7)
+
+
 @pytest.mark.parametrize("month, day", [(0, 1), (13, 1), (1, 0), (1, 31)])
 def test_from_lunar_rejects_impossible_dates(month: int, day: int) -> None:
     with pytest.raises(ValueError):
