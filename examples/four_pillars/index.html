@@ -2,13 +2,13 @@
 
 
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="zh" class="no-js">
   <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="An object-oriented Python library for working with the I-Ching with type annotations">
+        <meta name="description" content="一个面向对象、带类型标注的周易 Python 库">
       
       
       
@@ -24,6 +24,10 @@
       
       
         
+          <link rel="alternate" href="https://jinyangwang27.github.io/ichingpy/" hreflang="zh">
+        
+          <link rel="alternate" href="https://jinyangwang27.github.io/ichingpy/en/" hreflang="en">
+        
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
@@ -31,7 +35,7 @@
     
     
       
-        <title>Datetime to FourPillars (公历时间转八字) - IChingPy</title>
+        <title>公历时间转八字 - IChingPy</title>
       
     
     
@@ -89,7 +93,7 @@
     <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
       <a href="#__skip" class="md-skip">
-        Skip to content
+        跳转至
       </a>
     </div>
     <div data-md-component="announce">
@@ -100,7 +104,7 @@
       
 
 <header class="md-header" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../.." title="IChingPy" class="md-header__button md-logo" aria-label="IChingPy" data-md-component="logo">
       
   
@@ -110,7 +114,7 @@
     <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
-      <span class="md-visually-hidden">Navigation</span>
+      <span class="md-visually-hidden">导航栏</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -122,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Datetime to FourPillars (公历时间转八字)
+              公历时间转八字
             
           </span>
         </div>
@@ -135,9 +139,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </label>
     
@@ -145,9 +149,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
       </label>
     
@@ -159,24 +163,50 @@
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
     
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="https://jinyangwang27.github.io/ichingpy/" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://jinyangwang27.github.io/ichingpy/en/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
     
       
       
         <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
-          <span class="md-visually-hidden">Search</span>
+          <span class="md-visually-hidden">查找</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="查找">
   <button type="button" class="md-search__button">
-    Search
+    查找
   </button>
 </div>
       
     
     <div class="md-header__source">
       
-        <a href="https://github.com/JinyangWang27/ichingpy" title="Go to repository" class="md-source" data-md-component="source">
+        <a href="https://github.com/JinyangWang27/ichingpy" title="前往仓库" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
@@ -197,7 +227,7 @@
         
           
             
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
       
@@ -215,7 +245,7 @@
         <a href="../.." class="md-tabs__link">
           
   
-  Get Started
+  开始
 
         </a>
       </li>
@@ -239,7 +269,7 @@
         <a href="../hexagram_generation/" class="md-tabs__link">
           
   
-  Examples
+  示例
 
         </a>
       </li>
@@ -271,7 +301,7 @@
         <a href="../../api/enum/stem/" class="md-tabs__link">
           
   
-  API Documentation
+  API 文档
 
         </a>
       </li>
@@ -302,7 +332,7 @@
   
 
 
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="IChingPy" class="md-nav__button md-logo" aria-label="IChingPy" data-md-component="logo">
       
@@ -314,7 +344,7 @@
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/JinyangWang27/ichingpy" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/JinyangWang27/ichingpy" title="前往仓库" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
@@ -355,7 +385,7 @@
   <span class="md-ellipsis">
     
   
-  Get Started
+  开始
 
     
   </span>
@@ -371,7 +401,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Get Started
+  开始
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -390,7 +420,7 @@
   <span class="md-ellipsis">
     
   
-  Welcome to IChingPy
+  欢迎使用 IChingPy
 
     
   </span>
@@ -417,7 +447,7 @@
   <span class="md-ellipsis">
     
   
-  Installation
+  安装
 
     
   </span>
@@ -471,7 +501,7 @@
   <span class="md-ellipsis">
     
   
-  Examples
+  示例
 
     
   </span>
@@ -487,7 +517,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Examples
+  示例
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -506,7 +536,7 @@
   <span class="md-ellipsis">
     
   
-  Hexagram generation (起卦)
+  起卦
 
     
   </span>
@@ -533,7 +563,7 @@
   <span class="md-ellipsis">
     
   
-  Readings and charts (解卦与排盘)
+  解卦与排盘
 
     
   </span>
@@ -560,7 +590,7 @@
   <span class="md-ellipsis">
     
   
-  Six Line Divination (六爻占卜)
+  六爻占卜
 
     
   </span>
@@ -587,7 +617,7 @@
   <span class="md-ellipsis">
     
   
-  Plum Blossom (梅花易数)
+  梅花易数
 
     
   </span>
@@ -623,7 +653,7 @@
   <span class="md-ellipsis">
     
   
-  Datetime to FourPillars (公历时间转八字)
+  公历时间转八字
 
     
   </span>
@@ -640,7 +670,7 @@
   <span class="md-ellipsis">
     
   
-  Datetime to FourPillars (公历时间转八字)
+  公历时间转八字
 
     
   </span>
@@ -654,7 +684,7 @@
 
   
 
-<nav class="md-nav md-nav--secondary" aria-label="Page contents">
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
   
   
   
@@ -663,15 +693,15 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Page contents
+      本页目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#day-boundary" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Day boundary (换日)
+        换日
       </span>
     </span>
   </a>
@@ -679,10 +709,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#time-zones" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Time zones (时区)
+        时区
       </span>
     </span>
   </a>
@@ -690,10 +720,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dates-before-15-october-1582-15821015" class="md-nav__link">
+  <a href="#15821015" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Dates before 15 October 1582 (1582年10月15日以前)
+        1582年10月15日以前
       </span>
     </span>
   </a>
@@ -734,7 +764,7 @@
   <span class="md-ellipsis">
     
   
-  SexagenaryCycle (天干地支)
+  天干地支
 
     
   </span>
@@ -761,7 +791,7 @@
   <span class="md-ellipsis">
     
   
-  Export to JSON (导出为 JSON)
+  导出为 JSON
 
     
   </span>
@@ -810,7 +840,7 @@
   <span class="md-ellipsis">
     
   
-  API Documentation
+  API 文档
 
     
   </span>
@@ -826,7 +856,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  API Documentation
+  API 文档
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -859,7 +889,7 @@
   <span class="md-ellipsis">
     
   
-  Enum
+  枚举
 
     
   </span>
@@ -875,7 +905,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Enum
+  枚举
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -1916,7 +1946,7 @@
   <span class="md-ellipsis">
     
   
-  Model
+  模型
 
     
   </span>
@@ -1932,7 +1962,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Model
+  模型
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -2100,7 +2130,7 @@
   <span class="md-ellipsis">
     
   
-  Interpretations
+  解释
 
     
   </span>
@@ -2116,7 +2146,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Interpretations
+  解释
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -2176,7 +2206,7 @@
   <span class="md-ellipsis">
     
   
-  Line
+  爻
 
     
   </span>
@@ -2192,7 +2222,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Line
+  爻
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -2279,7 +2309,7 @@
   <span class="md-ellipsis">
     
   
-  Divination
+  占卜
 
     
   </span>
@@ -2295,7 +2325,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Divination
+  占卜
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -2697,7 +2727,7 @@
 
   
 
-<nav class="md-nav md-nav--secondary" aria-label="Page contents">
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
   
   
   
@@ -2706,15 +2736,15 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Page contents
+      本页目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#day-boundary" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Day boundary (换日)
+        换日
       </span>
     </span>
   </a>
@@ -2722,10 +2752,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#time-zones" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Time zones (时区)
+        时区
       </span>
     </span>
   </a>
@@ -2733,10 +2763,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dates-before-15-october-1582-15821015" class="md-nav__link">
+  <a href="#15821015" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Dates before 15 October 1582 (1582年10月15日以前)
+        1582年10月15日以前
       </span>
     </span>
   </a>
@@ -2780,8 +2810,8 @@
   
 
 
-<h1 id="datetime-to-fourpillars">Datetime to FourPillars (公历时间转八字)<a class="headerlink" href="#datetime-to-fourpillars" title="Permanent link">&para;</a></h1>
-<p>IChingPy enables the conversion from a datetime object (Gregorian calendar) into a FourPillars object (格里历年月日时转换成八字/四柱). </p>
+<h1 id="_1">公历时间转八字<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>IChingPy 可以把 datetime 对象（格里历）转换成 FourPillars 对象，即把年月日时转换成八字（四柱）。</p>
 <div class="language-python highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">ichingpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">icp</span>
@@ -2789,36 +2819,30 @@
 <span class="n">ba_zi</span><span class="o">.</span><span class="n">get_pillars</span><span class="p">()</span>
 <span class="c1">#&gt; 庚辰年 癸未月 甲戌日 庚午时</span>
 </code></pre></div>
-<p>A FourPillars object has its string representation
+<p>FourPillars 对象有自己的字符串表示形式
 <div class="language-python highlight"><pre><span></span><code><span class="n">ba_zi</span>
 <span class="c1">#&gt; 庚辰 癸未 甲戌 庚午</span>
 </code></pre></div></p>
-<p>The year pillar changes at the exact moment of the Beginning of Spring (Lichun), and the month pillar at the exact moment of each month's first solar term. The times come from <a href="https://pypi.org/project/lunar-lite/">lunar-lite</a>.</p>
 <p>年柱在立春的准确时刻更换，月柱在每个节的准确时刻更换。节气时刻由 <a href="https://pypi.org/project/lunar-lite/">lunar-lite</a> 计算。</p>
-<p>For example, in 2025 the Beginning of Spring is on February 3rd at 22:10, not on the usual February 4th.</p>
 <p>例如，2025年立春在2月3日22:10，而不是平时的2月4日：
 <div class="language-python highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">icp</span><span class="o">.</span><span class="n">FourPillars</span><span class="o">.</span><span class="n">from_datetime</span><span class="p">(</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
 <span class="n">甲辰</span> <span class="n">丁丑</span> <span class="n">癸卯</span> <span class="n">癸亥</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">icp</span><span class="o">.</span><span class="n">FourPillars</span><span class="o">.</span><span class="n">from_datetime</span><span class="p">(</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
 <span class="n">乙巳</span> <span class="n">戊寅</span> <span class="n">癸卯</span> <span class="n">癸亥</span>
 </code></pre></div></p>
-<h2 id="day-boundary">Day boundary (换日)<a class="headerlink" href="#day-boundary" title="Permanent link">&para;</a></h2>
-<p>The day pillar changes at 23:00, the start of the Zi hour.</p>
+<h2 id="_2">换日<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>日柱在23:00（子时开始）更换：
 <div class="language-python highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">icp</span><span class="o">.</span><span class="n">FourPillars</span><span class="o">.</span><span class="n">from_datetime</span><span class="p">(</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
 <span class="n">丙午</span> <span class="n">庚子</span> <span class="n">甲子</span> <span class="n">乙亥</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">icp</span><span class="o">.</span><span class="n">FourPillars</span><span class="o">.</span><span class="n">from_datetime</span><span class="p">(</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
 <span class="n">丙午</span> <span class="n">庚子</span> <span class="n">乙丑</span> <span class="n">丙子</span>
 </code></pre></div></p>
-<h2 id="time-zones">Time zones (时区)<a class="headerlink" href="#time-zones" title="Permanent link">&para;</a></h2>
-<p>A datetime without a time zone is Beijing time (UTC+8). A datetime with a time zone is converted to Beijing time first. To use local clock time or true solar time instead, pass that time without a time zone.</p>
+<h2 id="_3">时区<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>没有时区的时间按北京时间（UTC+8）处理，带时区的时间会先换算成北京时间。如需使用当地时间或真太阳时，请传入不带时区的相应时间。</p>
-<h2 id="dates-before-15-october-1582-15821015">Dates before 15 October 1582 (1582年10月15日以前)<a class="headerlink" href="#dates-before-15-october-1582-15821015" title="Permanent link">&para;</a></h2>
-<p>Python's datetime uses the Gregorian calendar for all years, so convert Julian calendar dates to Gregorian before calling. Solar terms are calculated from the position of the sun; calendars published at the time may have used other dates.</p>
+<h2 id="15821015">1582年10月15日以前<a class="headerlink" href="#15821015" title="Permanent link">&para;</a></h2>
 <p>Python 的 datetime 在所有年份都使用格里历，因此儒略历日期需要先换算成格里历。节气按太阳的位置计算，可能与当时颁行的历书不同。</p>
 <h2 id="month_adjust">month_adjust<a class="headerlink" href="#month_adjust" title="Permanent link">&para;</a></h2>
-<p><em>month_adjust</em> moves the month pillar by a number of months, and in February also the year pillar. It was needed when the solar terms were approximate, and normally is not needed now. Remove it from existing code unless you want to override the calculated month.</p>
-<p><em>month_adjust</em> 用来调整月柱（2月时年柱也会一起调整）。以前节气日期是近似值，所以需要它，现在一般不再需要。除非想改变计算出的月柱，否则请从现有代码中删除。</p>
+<p><em>month_adjust</em> 将月柱移动若干个月（2月时年柱也会一起调整）。以前节气日期是近似值，所以需要它，现在一般不再需要。除非想改变计算出的月柱，否则请从现有代码中删除。</p>
 
 
 
@@ -2846,7 +2870,7 @@
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
-  Back to top
+  回到页面顶部
 </button>
         
       </main>
@@ -2855,33 +2879,33 @@
   
     
       
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
         
           
-          <a href="../plum_blossom/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Plum Blossom (梅花易数)">
+          <a href="../plum_blossom/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 梅花易数">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
             </div>
             <div class="md-footer__title">
               <span class="md-footer__direction">
-                Previous
+                上一页
               </span>
               <div class="md-ellipsis">
-                Plum Blossom (梅花易数)
+                梅花易数
               </div>
             </div>
           </a>
         
         
           
-          <a href="../sexagenary_cycle/" class="md-footer__link md-footer__link--next" aria-label="Next: SexagenaryCycle (天干地支)">
+          <a href="../sexagenary_cycle/" class="md-footer__link md-footer__link--next" aria-label="下一页: 天干地支">
             <div class="md-footer__title">
               <span class="md-footer__direction">
-                Next
+                下一页
               </span>
               <div class="md-ellipsis">
-                SexagenaryCycle (天干地支)
+                天干地支
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -2925,7 +2949,7 @@
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.annotate","content.code.copy","content.tabs.link","navigation.footer","navigation.instant","navigation.instant.prefetch","navigation.instant.preview","navigation.instant.progress","navigation.path","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.annotate","content.code.copy","content.tabs.link","navigation.footer","navigation.instant","navigation.instant.prefetch","navigation.instant.preview","navigation.instant.progress","navigation.path","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"已复制","clipboard.copy":"复制","clipboard.error":"Could not copy to clipboard","search.result.more.one":"在该页上还有 1 个符合条件的结果","search.result.more.other":"在该页上还有 # 个符合条件的结果","search.result.none":"没有找到符合条件的结果","search.result.one":"找到 1 个符合条件的结果","search.result.other":"# 个符合条件的结果","search.result.placeholder":"键入以开始搜索","search.result.term.missing":"缺少","select.version":"选择当前版本"},"version":null}</script>
     
     
       <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>

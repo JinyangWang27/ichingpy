@@ -2,13 +2,13 @@
 
 
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="zh" class="no-js">
   <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="An object-oriented Python library for working with the I-Ching with type annotations">
+        <meta name="description" content="一个面向对象、带类型标注的周易 Python 库">
       
       
       
@@ -24,6 +24,10 @@
       
       
         
+          <link rel="alternate" href="https://jinyangwang27.github.io/ichingpy/" hreflang="zh">
+        
+          <link rel="alternate" href="https://jinyangwang27.github.io/ichingpy/en/" hreflang="en">
+        
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
@@ -31,7 +35,7 @@
     
     
       
-        <title>Plum Blossom (梅花易数) - IChingPy</title>
+        <title>梅花易数 - IChingPy</title>
       
     
     
@@ -89,7 +93,7 @@
     <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
       <a href="#__skip" class="md-skip">
-        Skip to content
+        跳转至
       </a>
     </div>
     <div data-md-component="announce">
@@ -100,7 +104,7 @@
       
 
 <header class="md-header" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../.." title="IChingPy" class="md-header__button md-logo" aria-label="IChingPy" data-md-component="logo">
       
   
@@ -110,7 +114,7 @@
     <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
-      <span class="md-visually-hidden">Navigation</span>
+      <span class="md-visually-hidden">导航栏</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -122,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Plum Blossom (梅花易数)
+              梅花易数
             
           </span>
         </div>
@@ -135,9 +139,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </label>
     
@@ -145,9 +149,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
       </label>
     
@@ -159,24 +163,50 @@
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
     
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="https://jinyangwang27.github.io/ichingpy/" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://jinyangwang27.github.io/ichingpy/en/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
     
       
       
         <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
-          <span class="md-visually-hidden">Search</span>
+          <span class="md-visually-hidden">查找</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="查找">
   <button type="button" class="md-search__button">
-    Search
+    查找
   </button>
 </div>
       
     
     <div class="md-header__source">
       
-        <a href="https://github.com/JinyangWang27/ichingpy" title="Go to repository" class="md-source" data-md-component="source">
+        <a href="https://github.com/JinyangWang27/ichingpy" title="前往仓库" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
@@ -197,7 +227,7 @@
         
           
             
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
       
@@ -215,7 +245,7 @@
         <a href="../.." class="md-tabs__link">
           
   
-  Get Started
+  开始
 
         </a>
       </li>
@@ -239,7 +269,7 @@
         <a href="../hexagram_generation/" class="md-tabs__link">
           
   
-  Examples
+  示例
 
         </a>
       </li>
@@ -271,7 +301,7 @@
         <a href="../../api/enum/stem/" class="md-tabs__link">
           
   
-  API Documentation
+  API 文档
 
         </a>
       </li>
@@ -302,7 +332,7 @@
   
 
 
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="IChingPy" class="md-nav__button md-logo" aria-label="IChingPy" data-md-component="logo">
       
@@ -314,7 +344,7 @@
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/JinyangWang27/ichingpy" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/JinyangWang27/ichingpy" title="前往仓库" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
@@ -355,7 +385,7 @@
   <span class="md-ellipsis">
     
   
-  Get Started
+  开始
 
     
   </span>
@@ -371,7 +401,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Get Started
+  开始
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -390,7 +420,7 @@
   <span class="md-ellipsis">
     
   
-  Welcome to IChingPy
+  欢迎使用 IChingPy
 
     
   </span>
@@ -417,7 +447,7 @@
   <span class="md-ellipsis">
     
   
-  Installation
+  安装
 
     
   </span>
@@ -471,7 +501,7 @@
   <span class="md-ellipsis">
     
   
-  Examples
+  示例
 
     
   </span>
@@ -487,7 +517,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Examples
+  示例
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -506,7 +536,7 @@
   <span class="md-ellipsis">
     
   
-  Hexagram generation (起卦)
+  起卦
 
     
   </span>
@@ -533,7 +563,7 @@
   <span class="md-ellipsis">
     
   
-  Readings and charts (解卦与排盘)
+  解卦与排盘
 
     
   </span>
@@ -560,7 +590,7 @@
   <span class="md-ellipsis">
     
   
-  Six Line Divination (六爻占卜)
+  六爻占卜
 
     
   </span>
@@ -596,7 +626,7 @@
   <span class="md-ellipsis">
     
   
-  Plum Blossom (梅花易数)
+  梅花易数
 
     
   </span>
@@ -613,7 +643,7 @@
   <span class="md-ellipsis">
     
   
-  Plum Blossom (梅花易数)
+  梅花易数
 
     
   </span>
@@ -627,7 +657,7 @@
 
   
 
-<nav class="md-nav md-nav--secondary" aria-label="Page contents">
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
   
   
   
@@ -636,15 +666,15 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Page contents
+      本页目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#from-the-time" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        From the time (年月日时起卦)
+        年月日时起卦
       </span>
     </span>
   </a>
@@ -652,10 +682,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#from-numbers" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        From numbers (报数起卦)
+        报数起卦
       </span>
     </span>
   </a>
@@ -663,10 +693,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#from-a-thing-and-its-direction" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        From a thing and its direction (后天端法)
+        后天端法
       </span>
     </span>
   </a>
@@ -674,10 +704,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#body-and-use" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Body and use (体用与生克)
+        体用与生克
       </span>
     </span>
   </a>
@@ -685,10 +715,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#strength-by-season-the-parties-and-support" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Strength by season, the parties and support (卦气旺衰、体党用党与生体生用)
+        卦气旺衰、体党用党与生体生用
       </span>
     </span>
   </a>
@@ -696,10 +726,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#images" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Images (八卦类象)
+        八卦类象
       </span>
     </span>
   </a>
@@ -707,10 +737,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#outside-omens" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Outside omens (外应)
+        外应
       </span>
     </span>
   </a>
@@ -718,10 +748,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#timing-of-the-outcome" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Timing of the outcome (应期)
+        应期
       </span>
     </span>
   </a>
@@ -729,10 +759,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#rules" class="md-nav__link">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Rules (规则)
+        规则
       </span>
     </span>
   </a>
@@ -762,7 +792,7 @@
   <span class="md-ellipsis">
     
   
-  Datetime to FourPillars (公历时间转八字)
+  公历时间转八字
 
     
   </span>
@@ -789,7 +819,7 @@
   <span class="md-ellipsis">
     
   
-  SexagenaryCycle (天干地支)
+  天干地支
 
     
   </span>
@@ -816,7 +846,7 @@
   <span class="md-ellipsis">
     
   
-  Export to JSON (导出为 JSON)
+  导出为 JSON
 
     
   </span>
@@ -865,7 +895,7 @@
   <span class="md-ellipsis">
     
   
-  API Documentation
+  API 文档
 
     
   </span>
@@ -881,7 +911,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  API Documentation
+  API 文档
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -914,7 +944,7 @@
   <span class="md-ellipsis">
     
   
-  Enum
+  枚举
 
     
   </span>
@@ -930,7 +960,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Enum
+  枚举
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -1971,7 +2001,7 @@
   <span class="md-ellipsis">
     
   
-  Model
+  模型
 
     
   </span>
@@ -1987,7 +2017,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Model
+  模型
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -2155,7 +2185,7 @@
   <span class="md-ellipsis">
     
   
-  Interpretations
+  解释
 
     
   </span>
@@ -2171,7 +2201,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Interpretations
+  解释
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -2231,7 +2261,7 @@
   <span class="md-ellipsis">
     
   
-  Line
+  爻
 
     
   </span>
@@ -2247,7 +2277,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Line
+  爻
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -2334,7 +2364,7 @@
   <span class="md-ellipsis">
     
   
-  Divination
+  占卜
 
     
   </span>
@@ -2350,7 +2380,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Divination
+  占卜
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -2752,7 +2782,7 @@
 
   
 
-<nav class="md-nav md-nav--secondary" aria-label="Page contents">
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
   
   
   
@@ -2761,15 +2791,15 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Page contents
+      本页目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#from-the-time" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        From the time (年月日时起卦)
+        年月日时起卦
       </span>
     </span>
   </a>
@@ -2777,10 +2807,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#from-numbers" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        From numbers (报数起卦)
+        报数起卦
       </span>
     </span>
   </a>
@@ -2788,10 +2818,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#from-a-thing-and-its-direction" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        From a thing and its direction (后天端法)
+        后天端法
       </span>
     </span>
   </a>
@@ -2799,10 +2829,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#body-and-use" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Body and use (体用与生克)
+        体用与生克
       </span>
     </span>
   </a>
@@ -2810,10 +2840,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#strength-by-season-the-parties-and-support" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Strength by season, the parties and support (卦气旺衰、体党用党与生体生用)
+        卦气旺衰、体党用党与生体生用
       </span>
     </span>
   </a>
@@ -2821,10 +2851,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#images" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Images (八卦类象)
+        八卦类象
       </span>
     </span>
   </a>
@@ -2832,10 +2862,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#outside-omens" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Outside omens (外应)
+        外应
       </span>
     </span>
   </a>
@@ -2843,10 +2873,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#timing-of-the-outcome" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Timing of the outcome (应期)
+        应期
       </span>
     </span>
   </a>
@@ -2854,10 +2884,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#rules" class="md-nav__link">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Rules (规则)
+        规则
       </span>
     </span>
   </a>
@@ -2890,22 +2920,17 @@
   
 
 
-<h1 id="plum-blossom">Plum Blossom (梅花易数)<a class="headerlink" href="#plum-blossom" title="Permanent link">&para;</a></h1>
-<p><code>PlumBlossomCaster</code> casts a hexagram as in 《梅花易数》. It supports the time cast (年月日时起卦), casts from two
-or three numbers, and the cast from a thing and its direction (后天端法). The other casts of the book, such as from
-characters (字占), sounds (声音占) or the number of things seen (物数占), are not supported yet.</p>
-<p><code>PlumBlossomCaster</code> 按《梅花易数》起卦，目前支持年月日时起卦、两数三数起卦和后天端法（物卦方卦）起卦，字占、声音占、
-物数占等尚未支持。</p>
-<p>Every cast has exactly one moving line. The cast records how it was made, and <code>hexagram</code> gives the original
-hexagram (本卦).</p>
-<h2 id="from-the-time">From the time (年月日时起卦)<a class="headerlink" href="#from-the-time" title="Permanent link">&para;</a></h2>
-<p>The year branch number (子 is 1), the lunar month and day and the hour branch number give the hexagram:</p>
+<h1 id="_1">梅花易数<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p><code>PlumBlossomCaster</code> 按《梅花易数》起卦，目前支持年月日时起卦、两数三数起卦和后天端法（物卦方卦）起卦。书中的其他起卦法，如字占、声音占、物数占，尚未支持。</p>
+<p>每次起卦恰有一个动爻。起卦结果记录了起卦的方式，<code>hexagram</code> 给出本卦。</p>
+<h2 id="_2">年月日时起卦<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>由年支数（子为 1）、农历月、农历日和时支数得卦：</p>
 <ul>
-<li>upper trigram (上卦): (year + month + day) mod 8</li>
-<li>lower trigram (下卦): (year + month + day + hour) mod 8</li>
-<li>moving line (动爻): (year + month + day + hour) mod 6</li>
+<li>上卦：(年 + 月 + 日) 除以 8 的余数</li>
+<li>下卦：(年 + 月 + 日 + 时) 除以 8 的余数</li>
+<li>动爻：(年 + 月 + 日 + 时) 除以 6 的余数</li>
 </ul>
-<p>A remainder of 0 counts as 8 or 6. The example 观梅占 of the book, 辰年十二月十七日申时, is 16 January 2025 at 16:00:</p>
+<p>余数为 0 时取 8 或 6。书中观梅占为辰年十二月十七日申时，即 2025 年 1 月 16 日 16:00：</p>
 <div class="language-python highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">ichingpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">icp</span>
@@ -2916,35 +2941,24 @@ hexagram (本卦).</p>
 <span class="n">hexagram</span> <span class="o">=</span> <span class="n">cast</span><span class="o">.</span><span class="n">hexagram</span>  <span class="c1"># 革 -&gt; 咸</span>
 <span class="n">hexagram</span><span class="o">.</span><span class="n">get_nuclear</span><span class="p">()</span>  <span class="c1"># 姤</span>
 </code></pre></div>
-<p>The same cast from a lunar date:
+<p>用农历日期起同一卦：
 <div class="language-python highlight"><pre><span></span><code><span class="n">cast</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomCaster</span><span class="p">()</span><span class="o">.</span><span class="n">from_lunar</span><span class="p">(</span><span class="n">icp</span><span class="o">.</span><span class="n">EarthlyBranch</span><span class="o">.</span><span class="n">Chen</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="n">icp</span><span class="o">.</span><span class="n">EarthlyBranch</span><span class="o">.</span><span class="n">Shen</span><span class="p">)</span>
 </code></pre></div></p>
-<h2 id="from-numbers">From numbers (报数起卦)<a class="headerlink" href="#from-numbers" title="Permanent link">&para;</a></h2>
-<p>The first number gives the upper trigram and the second the lower trigram. Two numbers take the moving line from
-their sum. Three numbers take it from the sum of all three by default, or from the third alone.</p>
+<h2 id="_3">报数起卦<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>第一个数定上卦，第二个数定下卦。两数起卦以两数之和定动爻。三数起卦默认以三数之和定动爻，也可只用第三个数。</p>
 <div class="language-python highlight"><pre><span></span><code><span class="n">cast</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomCaster</span><span class="p">()</span><span class="o">.</span><span class="n">from_numbers</span><span class="p">(</span><span class="mi">28</span><span class="p">,</span> <span class="mi">36</span><span class="p">)</span>  <span class="c1"># 震 over 震, moving line 4</span>
 <span class="n">rules</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomRules</span><span class="p">(</span><span class="n">three_number_line</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">ThreeNumberLine</span><span class="o">.</span><span class="n">THIRD</span><span class="p">)</span>
 <span class="n">cast</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomCaster</span><span class="p">(</span><span class="n">rules</span><span class="p">)</span><span class="o">.</span><span class="n">from_numbers</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>  <span class="c1"># 艮 over 巽, moving line 3</span>
 </code></pre></div>
-<h2 id="from-a-thing-and-its-direction">From a thing and its direction (后天端法)<a class="headerlink" href="#from-a-thing-and-its-direction" title="Permanent link">&para;</a></h2>
-<p>The trigram of a thing seen is the upper trigram and the trigram of its direction the lower trigram, and the moving
-line is their 先天 numbers and the hour: "以物为上卦，方位为下卦，合物卦之数与方卦之数加时数以取动爻" (物卦起例). Which
-trigram a thing or a direction belongs to is the caller's choice. In 老人有忧色占 an old man (乾) goes toward 巽:</p>
+<h2 id="_4">后天端法<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>所见之物的卦为上卦，其方位之卦为下卦，动爻由两卦的先天数加时数而定："以物为上卦，方位为下卦，合物卦之数与方卦之数加时数以取动爻"（物卦起例）。某物、某方位属何卦由调用者决定。老人有忧色占中，老人（乾）往巽方行：</p>
 <div class="language-python highlight"><pre><span></span><code><span class="n">cast</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomCaster</span><span class="p">()</span><span class="o">.</span><span class="n">from_thing</span><span class="p">(</span><span class="s2">&quot;乾&quot;</span><span class="p">,</span> <span class="s2">&quot;巽&quot;</span><span class="p">,</span> <span class="n">icp</span><span class="o">.</span><span class="n">EarthlyBranch</span><span class="o">.</span><span class="n">Mao</span><span class="p">)</span>  <span class="c1"># 姤, moving line 4</span>
 <span class="n">cast</span><span class="o">.</span><span class="n">total</span><span class="p">,</span> <span class="n">cast</span><span class="o">.</span><span class="n">is_posterior</span>  <span class="c1"># (10, True)</span>
 </code></pre></div>
-<p>The trigrams come before the numbers, so this is a 后天 cast; the others start from numbers (先天). The book times
-the two differently (see the timing of the outcome below). The hour is required ("后天起卦定爻必加时而后可"), and the
-trigrams count by their 先天 numbers, which 先天后天论 chooses over the 洛书 numbers ("今人多以坎一、坤二……之数为用");
-the 洛书 numbering is not supported.</p>
-<h2 id="body-and-use">Body and use (体用与生克)<a class="headerlink" href="#body-and-use" title="Permanent link">&para;</a></h2>
-<p><code>PlumBlossomDivinationEngine</code> makes the chart of a cast: the original, nuclear and transformed hexagrams (本互变),
-the body and use trigrams (体用), and how each of the other trigrams relates to the body (比和, 生体, 体生, 克体,
-体克). The trigram with the moving line is the use (用卦) and the other is the body (体卦). The nuclear trigram on the
-body's side is the body nuclear (体互), the one on the use's side the use nuclear (用互), and the trigram of the
-transformed hexagram on the use's side the transformed use (变卦).</p>
-<p><code>PlumBlossomDivinationEngine</code> 排出本卦、互卦、变卦，定体用，并给出用卦、体互、用互、变卦与体卦的五行生克。</p>
-<p>For 观梅占:
+<p>先有卦而后有数，所以这是后天起卦；其他起卦法都从数开始（先天）。书中两者的应期算法不同（见下文应期）。后天起卦必须有时辰（"后天起卦定爻必加时而后可"），各卦按先天数计，先天后天论取先天数而不取洛书数（"今人多以坎一、坤二……之数为用"）；不支持洛书数。</p>
+<h2 id="_5">体用与生克<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p><code>PlumBlossomDivinationEngine</code> 排出一次起卦的结果：本卦、互卦、变卦（本互变），体卦与用卦（体用），以及其余各卦与体卦的关系（比和、生体、体生、克体、体克）。有动爻的经卦为用卦，另一经卦为体卦。体卦一侧的互卦经卦为体互，用卦一侧的为用互，变卦在用卦一侧的经卦称为变卦。</p>
+<p>观梅占：
 <div class="language-python highlight"><pre><span></span><code><span class="n">cast</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomCaster</span><span class="p">()</span><span class="o">.</span><span class="n">from_lunar</span><span class="p">(</span><span class="n">icp</span><span class="o">.</span><span class="n">EarthlyBranch</span><span class="o">.</span><span class="n">Chen</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="n">icp</span><span class="o">.</span><span class="n">EarthlyBranch</span><span class="o">.</span><span class="n">Shen</span><span class="p">)</span>
 <span class="n">chart</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomDivinationEngine</span><span class="p">()</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">cast</span><span class="p">)</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">chart</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">phase</span><span class="o">.</span><span class="n">label</span>  <span class="c1"># (&#39;兑&#39;, &#39;金&#39;)</span>
@@ -2957,58 +2971,44 @@ transformed hexagram on the use's side the transformed use (变卦).</p>
 <table>
 <thead>
 <tr>
-<th>Trigram</th>
+<th>经卦</th>
 <th>观梅占</th>
-<th>Relation to the body</th>
+<th>与体卦的关系</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>body</code> (体卦)</td>
+<td><code>body</code>（体卦）</td>
 <td>兑金</td>
 <td></td>
 </tr>
 <tr>
-<td><code>use</code> (用卦)</td>
+<td><code>use</code>（用卦）</td>
 <td>离火</td>
 <td>克体</td>
 </tr>
 <tr>
-<td><code>body_nuclear</code> (体互)</td>
+<td><code>body_nuclear</code>（体互）</td>
 <td>乾金</td>
 <td>比和</td>
 </tr>
 <tr>
-<td><code>use_nuclear</code> (用互)</td>
+<td><code>use_nuclear</code>（用互）</td>
 <td>巽木</td>
 <td>体克</td>
 </tr>
 <tr>
-<td><code>transformed_use</code> (变卦)</td>
+<td><code>transformed_use</code>（变卦）</td>
 <td>艮土</td>
 <td>生体</td>
 </tr>
 </tbody>
 </table>
-<p>A hexagram cast another way can also be charted, if it has exactly one moving line: body and use are not defined
-for more or fewer. The hexagrams and trigrams are made anew on each access, so changing one does not change the
-chart. The strength by season, the parties, the images (类象), the outside omens (外应) and the timing (应期) are
-below.</p>
-<h2 id="strength-by-season-the-parties-and-support">Strength by season, the parties and support (卦气旺衰、体党用党与生体生用)<a class="headerlink" href="#strength-by-season-the-parties-and-support" title="Permanent link">&para;</a></h2>
-<p><code>chart.seasonal_qi</code> gives the strength of the body, the use, the body nuclear, the use nuclear and the transformed use
-in the month of the cast: the strength of its phase (旺相休囚死) and whether 《梅花易数》 calls it flourishing (盛) or
-declining (衰). 体用总诀 says "体之卦气宜盛不宜衰" (the Wikisource transcription punctuates "刻应变卦为事之终。应体之卦气"; the 应 is
-read here as ending the clause before, 变卦为事之终应), with "盛者如春震、巽、秋乾、兑，夏离，冬坎，四季之月坤、艮是也". The
-month is the lunar month of a time cast by default (正月 is 寅, 十二月 is 丑); give <code>month</code> to <code>interpret()</code> for another
-month or for a number cast. Without a month, <code>seasonal_qi</code> is None.</p>
-<p><code>chart.parties</code> gives the body's and the use's parties (体党, 用党) among the body nuclear, the use nuclear and the
-transformed use: "体党多而体势盛，用党多则体势衰。如卦体是金，而互变皆金，则是体之党多". Each member records how its
-phase relates to the body's and the use's, and <code>balance</code> says which party is larger. When both are the same size, the
-book gives no rule, so the balance is <code>PartyBalance.EVEN</code> and no side is chosen. The library makes no judgment of good
-or bad fortune.</p>
-<p><code>chart.seasonal_qi</code> 给出体、用、体互、用互、变卦在月令中的旺相休囚死及书中所说的盛衰；<code>chart.parties</code> 给出体党、用党
-及每一卦与体用的生克依据，党数相当时不作判断。</p>
-<p>For 观梅占, in 十二月 (丑, an earth month):
+<p>用其他方法起的卦，只要恰有一个动爻，也可以排盘：动爻多于或少于一个时，体用没有定义。卦和经卦在每次访问时重新生成，因此修改它们不会改变排盘。卦气旺衰、体党用党、八卦类象、外应和应期见下文。</p>
+<h2 id="_6">卦气旺衰、体党用党与生体生用<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p><code>chart.seasonal_qi</code> 给出体卦、用卦、体互、用互和变卦在起卦之月的旺衰：其五行的旺相休囚死，以及《梅花易数》所说的盛或衰。体用总诀说"体之卦气宜盛不宜衰"（维基文库录本断作"刻应变卦为事之终。应体之卦气"，此处将"应"读入上句，作"变卦为事之终应"），又说"盛者如春震、巽、秋乾、兑，夏离，冬坎，四季之月坤、艮是也"。年月日时起卦默认取起卦的农历月（正月为寅，十二月为丑）；如需其他月份，或报数起卦，可向 <code>interpret()</code> 传入 <code>month</code>。没有月份时，<code>seasonal_qi</code> 为 None。</p>
+<p><code>chart.parties</code> 给出体互、用互、变卦中的体党和用党："体党多而体势盛，用党多则体势衰。如卦体是金，而互变皆金，则是体之党多"。每个成员记录其五行与体卦、用卦五行的关系，<code>balance</code> 说明哪一党多。两党相当时，书中没有规则，所以 <code>balance</code> 为 <code>PartyBalance.EVEN</code>，不偏向任何一方。本库不断吉凶。</p>
+<p>观梅占，十二月（丑，土月）：
 <div class="language-python highlight"><pre><span></span><code><span class="n">chart</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomDivinationEngine</span><span class="p">()</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">cast</span><span class="p">)</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">month</span><span class="o">.</span><span class="n">label</span>  <span class="c1"># &#39;丑&#39;</span>
 <span class="p">[(</span><span class="n">q</span><span class="o">.</span><span class="n">trigram</span><span class="p">,</span> <span class="n">q</span><span class="o">.</span><span class="n">strength</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">q</span><span class="o">.</span><span class="n">vigor</span><span class="o">.</span><span class="n">label</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">seasonal_qi</span><span class="p">]</span>
@@ -3016,63 +3016,34 @@ or bad fortune.</p>
 <span class="p">[(</span><span class="n">m</span><span class="o">.</span><span class="n">trigram</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">side</span><span class="o">.</span><span class="n">label</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">parties</span><span class="o">.</span><span class="n">members</span><span class="p">]</span>  <span class="c1"># [(&#39;乾&#39;, &#39;体党&#39;), (&#39;巽&#39;, &#39;非党&#39;), (&#39;艮&#39;, &#39;非党&#39;)]</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">parties</span><span class="o">.</span><span class="n">balance</span><span class="o">.</span><span class="n">label</span>  <span class="c1"># &#39;体党多&#39;</span>
 </code></pre></div></p>
-<p><code>chart.support</code> gives the trigrams among the same three whose phase generates the body (生体) or the use (生用).
-The book keeps this apart from the parties: a party has the same phase ("如卦体是金，而互变皆金，则是体之党多"), while
-its examples speak of generating trigrams on their own. In 观梅占 the use nuclear 巽木 strengthens the use 离火, which
-overcomes the body ("互中巽木，复三起离火，则克体之卦气盛"; other online copies read 复生离火 for 复三起离火), and
-the transformed use 艮土 helps the body ("变为艮土，兑金得生").
-In 西林寺牌额占 the use nuclear 坤 is in the use's party and still generates the body ("用互俱生体"). There is no
-balance of support: 体用论 counts the trigrams that generate the body ("生体多者则愈吉"), so <code>body_support</code> can be
-counted, together with <code>use_relation</code> for the use itself, but the book gives no rule for weighing the support of the body against that of the use.</p>
-<p><code>chart.support</code> 给出生体、生用的互卦和变卦。党只算比和，生体生用另列，两者可以同时成立。
+<p><code>chart.support</code> 给出同样这三卦中五行生体卦或生用卦者（生体、生用）。书中将此与党分开：党是五行相同（"如卦体是金，而互变皆金，则是体之党多"），而其卦例单独论及相生之卦。观梅占中，用互巽木生助用卦离火，离火克体（"互中巽木，复三起离火，则克体之卦气盛"；其他网上录本"复三起离火"作"复生离火"），变卦艮土生体（"变为艮土，兑金得生"）。西林寺牌额占中，用互坤属用党，却仍生体（"用互俱生体"）。生扶没有多寡的比较：体用论只数生体之卦（"生体多者则愈吉"），所以 <code>body_support</code> 可以计数，并结合用卦本身的 <code>use_relation</code>，但书中没有给出体卦所得生扶与用卦所得生扶如何权衡的规则。</p>
 <div class="language-python highlight"><pre><span></span><code><span class="p">[(</span><span class="n">m</span><span class="o">.</span><span class="n">trigram</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">side</span><span class="o">.</span><span class="n">label</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">support</span><span class="o">.</span><span class="n">members</span><span class="p">]</span>  <span class="c1"># [(&#39;乾&#39;, &#39;不生体用&#39;), (&#39;巽&#39;, &#39;生用&#39;), (&#39;艮&#39;, &#39;生体&#39;)]</span>
 <span class="p">[</span><span class="n">role</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">support</span><span class="o">.</span><span class="n">body_support</span><span class="p">]</span>  <span class="c1"># [&#39;变卦&#39;]</span>
 <span class="p">[</span><span class="n">role</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">support</span><span class="o">.</span><span class="n">use_support</span><span class="p">]</span>  <span class="c1"># [&#39;用互&#39;]</span>
-</code></pre></div></p>
-<h2 id="images">Images (八卦类象)<a class="headerlink" href="#images" title="Permanent link">&para;</a></h2>
-<p><code>TrigramImage</code> gives what each trigram stands for, as 《梅花易数》卷一 lists it, and <code>chart.images</code> gives the images of
-the five trigrams of a chart. The book has three lists:</p>
+</code></pre></div>
+<h2 id="_7">八卦类象<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p><code>TrigramImage</code> 给出《梅花易数》卷一所列各卦所象之物，<code>chart.images</code> 给出排盘中五卦的类象。书中有三份列表：</p>
 <ul>
-<li><code>cast_things</code>: 八卦万物属类 in 物卦起例, the things that give the upper trigram when a cast starts from what is
-  seen ("以物为上卦"), as 老人 gives 乾 and 牛 gives 坤.</li>
-<li><code>things</code>: 八卦类象.</li>
-<li><code>categories</code>: the later 八卦万物属类, by <code>ImageCategory</code> (天时, 地理, 人物, 人事, 身体, 时序, 动物, 静物 and so on).
-  Some categories, such as 婚姻 or 求名, are the book's readings for a matter of inquiry, often by season. They are
-  the book's text, and the library does not apply them.</li>
+<li><code>cast_things</code>：物卦起例中的八卦万物属类，即从所见之物起卦时定上卦之物（"以物为上卦"），如老人为乾、牛为坤。</li>
+<li><code>things</code>：八卦类象。</li>
+<li><code>categories</code>：其后的八卦万物属类，按 <code>ImageCategory</code> 分门（天时、地理、人物、人事、身体、时序、动物、静物等）。有些门类，如婚姻、求名，是书中对所占之事的断语，常分四季而论。它们是书中原文，本库不加应用。</li>
 </ul>
-<p><code>TrigramImage</code> 按《梅花易数》卷一列出八卦类象：物卦起例的八卦万物属类、八卦类象，以及分门类的八卦万物属类。库只给出
-书中所列，不取象，不断卦。</p>
-<p>The library does not choose which image fits a question, and it reads nothing from the images. In 观梅占 the book
-takes 兑为少女 from the body and 巽为股 from the use nuclear:</p>
+<p>本库不选择哪一象切合所问，也不从类象中作任何解读。观梅占中，书中从体卦取兑为少女，从用互取巽为股：</p>
 <div class="language-python highlight"><pre><span></span><code><span class="n">chart</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomDivinationEngine</span><span class="p">()</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">cast</span><span class="p">)</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="n">icp</span><span class="o">.</span><span class="n">TrigramRole</span><span class="o">.</span><span class="n">BODY</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">icp</span><span class="o">.</span><span class="n">ImageCategory</span><span class="o">.</span><span class="n">PERSON</span><span class="p">)</span>  <span class="c1"># (&#39;少女&#39;, &#39;妾&#39;, &#39;歌妓&#39;, &#39;伶人&#39;, &#39;译人&#39;, &#39;巫师&#39;)</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="n">icp</span><span class="o">.</span><span class="n">TrigramRole</span><span class="o">.</span><span class="n">USE_NUCLEAR</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">icp</span><span class="o">.</span><span class="n">ImageCategory</span><span class="o">.</span><span class="n">BODY</span><span class="p">)</span>  <span class="c1"># (&#39;肱&#39;, &#39;股&#39;, &#39;气&#39;, &#39;风疾&#39;)</span>
 <span class="n">icp</span><span class="o">.</span><span class="n">TrigramImage</span><span class="o">.</span><span class="n">of</span><span class="p">(</span><span class="s2">&quot;乾&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">cast_things</span><span class="p">[:</span><span class="mi">7</span><span class="p">]</span>  <span class="c1"># (&#39;天&#39;, &#39;父&#39;, &#39;老人&#39;, &#39;官贵&#39;, &#39;头&#39;, &#39;骨&#39;, &#39;马&#39;)</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(</span><span class="n">images</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="s2">&quot;images&quot;</span><span class="p">]</span>  <span class="c1"># the images by role; left out of to_dict() by default</span>
 </code></pre></div>
-<p>The text is from the Wikisource transcription of the book, an online copy, taken from a copy of its raw text on
-GitHub and converted to simplified characters. <code>TrigramImage.source()</code> names it and lists what was changed: items are
-split at 、 and 。 outside parentheses, empty items are dropped, and doubtful readings are kept as transcribed. The
-book lists no 动物 for 坎 and no 姓字 for 艮, so <code>get()</code> returns an empty tuple for them. The text is Chinese only,
-whatever the display language. The book ends the list with "右万物之象，庶事之多不止于此。占者宜各以其类而推之耳".</p>
-<h2 id="outside-omens">Outside omens (外应)<a class="headerlink" href="#outside-omens" title="Permanent link">&para;</a></h2>
-<p>An outside omen is something met during the cast, read by its trigram or its phase and related to the body like a
-further use trigram. 《梅花易数》卷三 占卜十应诀: "外应者，外卦之应也。占卜之际，偶见外物之来者，即看其物属何卦。如火
-得离、水得坎之类……并看其卦与体卦生克比和之理，以决吉凶". Which trigram a thing belongs to is the reader's call;
-<code>TrigramImage</code> lists the book's images. A colour has a phase only ("五色不论卦象").</p>
-<p><code>PlumBlossomOmen</code> records an omen as observed: its kind (<code>OmenKind</code>: 外应, 天时, 地理, 人事, 方卦, 动物, 静物, 声音,
-五色, 日应), what it was, its trigram or phase, whether it came toward the one who casts or went away (向背), whether
-it moved (动静) and whether it was the real thing or only its form (真生真克). <code>chart.omen_readings</code> gives how each
-omen relates to the body. The book reads the rest so, and the library makes no judgment from it:</p>
+<p>文本来自维基文库的录本（一个网上版本），取自 GitHub 上该录本原始文本的副本，并转换为简体字。<code>TrigramImage.source()</code> 注明出处并列出所作的改动：在括号之外以"、"和"。"拆分条目，删去空条目，存疑的读法保留录文原样。书中坎没有列动物，艮没有列姓字，所以 <code>get()</code> 对它们返回空元组。无论显示语言为何，文本都只有汉语。书中在列表末尾说："右万物之象，庶事之多不止于此。占者宜各以其类而推之耳"。</p>
+<h2 id="_8">外应<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p>外应是起卦时遇到的事物，按其所属之卦或五行来读，与体卦的关系如同另一个用卦。《梅花易数》卷三占卜十应诀："外应者，外卦之应也。占卜之际，偶见外物之来者，即看其物属何卦。如火得离、水得坎之类……并看其卦与体卦生克比和之理，以决吉凶"。某物属何卦由读者判断；<code>TrigramImage</code> 列出书中的类象。颜色只论五行（"五色不论卦象"）。</p>
+<p><code>PlumBlossomOmen</code> 记录所观察到的外应：种类（<code>OmenKind</code>：外应、天时、地理、人事、方卦、动物、静物、声音、五色、日应）、所见之物、所属之卦或五行、是向起卦者而来还是离去（向背）、是否在动（动静），以及是真物还是只有其形色（真生真克）。<code>chart.omen_readings</code> 给出每个外应与体卦的关系。其余各项书中如下论之，本库不据此作判断：</p>
 <ul>
-<li>向背: "其克体之卦，器物方来，其祸将至，去则祸散。其生体之卦，器物方来则吉，去则吉已过矣。其他应兆皆然".</li>
-<li>动静: "动而吉者，应吉之速；动而凶者，应凶之速；不动而应者，吉凶之末见也" (末 in the Wikisource transcription,
-  likely 未).</li>
-<li>真生真克: "真火能克金，形色则不能克", where what cannot overcome acts only lightly ("不能克则不顺而已"), and a lamp
-  is real fire but slight: "微细而轻，小不利耳".</li>
+<li>向背："其克体之卦，器物方来，其祸将至，去则祸散。其生体之卦，器物方来则吉，去则吉已过矣。其他应兆皆然"。</li>
+<li>动静："动而吉者，应吉之速；动而凶者，应凶之速；不动而应者，吉凶之末见也"（维基文库录本作"末"，疑为"未"）。</li>
+<li>真生真克："真火能克金，形色则不能克"，不能克者作用轻微（"不能克则不顺而已"）；灯是真火，但微弱："微细而轻，小不利耳"。</li>
 </ul>
-<p><code>PlumBlossomOmen</code> 记录外应：种类、所见之物、所属之卦或五行、向背、动静、真形。<code>chart.omen_readings</code> 给出每个外应与体卦的
-生克比和，不作吉凶判断。</p>
 <div class="language-python highlight"><pre><span></span><code><span class="n">cast</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomCaster</span><span class="p">()</span><span class="o">.</span><span class="n">from_thing</span><span class="p">(</span><span class="s2">&quot;乾&quot;</span><span class="p">,</span> <span class="s2">&quot;巽&quot;</span><span class="p">,</span> <span class="n">icp</span><span class="o">.</span><span class="n">EarthlyBranch</span><span class="o">.</span><span class="n">Mao</span><span class="p">)</span>  <span class="c1"># 老人有忧色占, 姤之巽</span>
 <span class="n">omens</span> <span class="o">=</span> <span class="p">[</span>
     <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomOmen</span><span class="o">.</span><span class="n">of</span><span class="p">(</span><span class="s2">&quot;乾&quot;</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">OmenKind</span><span class="o">.</span><span class="n">PERSON</span><span class="p">,</span> <span class="n">thing</span><span class="o">=</span><span class="s2">&quot;老人&quot;</span><span class="p">,</span> <span class="n">bearing</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">OmenBearing</span><span class="o">.</span><span class="n">APPROACHING</span><span class="p">,</span> <span class="n">moving</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
@@ -3081,41 +3052,15 @@ omen relates to the body. The book reads the rest so, and the library makes no j
 <span class="n">chart</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomDivinationEngine</span><span class="p">()</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">cast</span><span class="p">,</span> <span class="n">omens</span><span class="o">=</span><span class="n">omens</span><span class="p">)</span>  <span class="c1"># 巽 is the body</span>
 <span class="p">[(</span><span class="n">r</span><span class="o">.</span><span class="n">omen</span><span class="o">.</span><span class="n">thing</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">relation</span><span class="o">.</span><span class="n">label</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">omen_readings</span><span class="p">]</span>  <span class="c1"># [(&#39;老人&#39;, &#39;克体&#39;), (&#39;黑衣&#39;, &#39;生体&#39;)]</span>
 </code></pre></div>
-<p>Not covered: omens read by what they say rather than by a trigram (言语, 写字, and signs such as "鸦报灾，鹊报喜"); and
-from 复明方卦之应, the reading of the direction against the use trigram ("而以用卦参详"), the strength of a trigram by
-the direction it comes from ("水从坤、艮来，则坎之卦气衰"), and the rule that a direction which overcomes a trigram is
-not counted for it ("震、巽之方，不论坤、艮").
-With no omen the chart is read from the hexagrams alone, as 静占 says: "凡占在静室，无所闻见，则无外卦，即不论外卦".</p>
-<h2 id="timing-of-the-outcome">Timing of the outcome (应期)<a class="headerlink" href="#timing-of-the-outcome" title="Permanent link">&para;</a></h2>
-<p><code>chart.timing</code> gives four of the ways the book reads the timing. They are candidates, each with its rule, not one
-answer. The counts have no unit: the book counts days for what passes soon and months or years for what lasts
-("远者，以全卦之数为年期；近者，以全卦之数为月期。又近者，以全卦为日期也").</p>
+<p>未涵盖：按其内容而非所属之卦来读的外应（言语、写字，以及"鸦报灾，鹊报喜"之类的征兆）；以及复明方卦之应中，以方位参照用卦（"而以用卦参详"）、按来向论卦气盛衰（"水从坤、艮来，则坎之卦气衰"），和方位克某卦则不以该卦论的规则（"震、巽之方，不论坤、艮"）。没有外应时只看卦，如静占所说："凡占在静室，无所闻见，则无外卦，即不论外卦"。</p>
+<h2 id="_9">应期<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p><code>chart.timing</code> 给出书中推断应期的四种方法。它们是候选，各附其规则，而不是单一答案。各数没有单位：书中速应之事以日计，长久之事以月或年计（"远者，以全卦之数为年期；近者，以全卦之数为月期。又近者，以全卦为日期也"）。</p>
 <ul>
-<li><code>cast_total</code>: the cast total (成卦之数), and <code>cast_count</code> for the posture of the one who casts (端法):
-  "行则应速，以逐成卦之数，中分而取其半也。坐则事应迟，当倍其成卦之数而定之也。立则半迟半速，止以成卦之数定之可也".
-  <code>Posture</code> gives 1/2 for 行, 1 for 立 and 2 for 坐; the book gives no number for 走 and 卧 ("走则愈速，卧则愈迟").
-  卷二 先天后天论 keeps the rule to a cast from a thing and its direction (后天,
-  "后天则以卦数加时数，总之而分行卧坐立之迟速"), and reads a cast from numbers or the time (先天) by the qi of the
-  trigrams ("先天之卦，定事应之期，则取之卦气"). So <code>cast_count</code> is given only for a cast made by <code>from_thing()</code>, not
-  for a 先天 cast that adds the hour such as 邻夜扣门借物占. In 老人有忧色占 the total is 10 and the old man was met on
-  the road, so five days. The other examples count the total itself (少年 17, 牛 21, 鸡 10, 枯枝 10), although
-  枯枝坠地占 was cast while walking ("偶行至中途").</li>
-<li><code>whole_chart_total</code>: the whole chart total (全卦之数), for lasting things such as a house. 占卜克应之诀 says only
-  "于体用互变之中，视全卦之数", but its three houses fit the sum of the 先天 numbers of the six trigrams of the
-  original, nuclear and transformed hexagrams, which counts the body twice: 井之升 29 years, 丰之震 22, 益之中孚 31.
-  The five trigrams of 体用互变 alone give 24, 18 and 26, and the cast totals are 29, 27 and 44. 万物赋 may read 全卦
-  by the two trigrams of the original hexagram ("应远，则全卦相同……假如天地否卦，上天一而下地八"), which does not fit
-  the houses. For 乾为天 and 坤为地 it follows <code>PlumBlossomRules.pure_nuclear</code>.</li>
-<li><code>qi</code>: the branches and stems of the days, months and years of each trigram's qi (卦气之日) with its relation to
-  the body: "看卦中有生体之卦，则事应于生体卦气之日；有克体之卦，则事败于克体卦气之日". <code>number</code> is its 先天 number,
-  for the days a trigram that overcomes the body holds a good matter back ("若乾克体，阻一日，兑克体，阻二日之类推之")
-  and for the days of an outcome in 万物赋 ("巽五日而坤八日，离三朝而坎六朝"). The stems of each phase are those of
-  十天干, as 先天后天论 uses them: "乾、兑则应如庚、辛及申金之日".</li>
-<li><code>stage</code>: the use at once, the nuclear trigrams in the middle, the transformed use at the end
-  ("用为占之即应，互为中间之应，变为事占之终应").</li>
+<li><code>cast_total</code>：成卦之数；<code>cast_count</code> 再按起卦者的姿态（端法）计算："行则应速，以逐成卦之数，中分而取其半也。坐则事应迟，当倍其成卦之数而定之也。立则半迟半速，止以成卦之数定之可也"。<code>Posture</code> 中行为 1/2，立为 1，坐为 2；书中没有给出走和卧的数（"走则愈速，卧则愈迟"）。卷二先天后天论只把此法用于物卦方卦起卦（后天，"后天则以卦数加时数，总之而分行卧坐立之迟速"），而报数或年月日时起卦（先天）则看卦气（"先天之卦，定事应之期，则取之卦气"）。所以只有用 <code>from_thing()</code> 起的卦才给出 <code>cast_count</code>，加时数的先天卦（如邻夜扣门借物占）不给。老人有忧色占中，成卦之数为 10，老人是在路上遇见的，所以为五日。其他卦例都直接用成卦之数（少年 17、牛 21、鸡 10、枯枝 10），尽管枯枝坠地占是在行走中起卦的（"偶行至中途"）。</li>
+<li><code>whole_chart_total</code>：全卦之数，用于房屋等长久之事。占卜克应之诀只说"于体用互变之中，视全卦之数"，但书中三所房屋的卦例都与本卦、互卦、变卦六个经卦的先天数之和相合，其中体卦计了两次：井之升 29 年，丰之震 22 年，益之中孚 31 年。只取体用互变五卦则得 24、18、26，成卦之数则为 29、27、44。万物赋或以本卦的两经卦论全卦（"应远，则全卦相同……假如天地否卦，上天一而下地八"），这与房屋的卦例不合。乾为天、坤为地依 <code>PlumBlossomRules.pure_nuclear</code>。</li>
+<li><code>qi</code>：各卦卦气所值的日、月、年的地支和天干（卦气之日），及其与体卦的关系："看卦中有生体之卦，则事应于生体卦气之日；有克体之卦，则事败于克体卦气之日"。<code>number</code> 是其先天数，用于克体之卦阻滞好事的日数（"若乾克体，阻一日，兑克体，阻二日之类推之"），以及万物赋中应事的日数（"巽五日而坤八日，离三朝而坎六朝"）。各五行的天干即十天干所配，与先天后天论所用相同："乾、兑则应如庚、辛及申金之日"。</li>
+<li><code>stage</code>：用卦为即时之应，互卦为中间之应，变卦为最终之应（"用为占之即应，互为中间之应，变为事占之终应"）。</li>
 </ul>
-<p><code>chart.timing</code> 给出成卦之数（行立坐只用于后天物卦方卦起卦）、全卦之数、各卦卦气所值地支和天干及其与体卦的生克、
-用互变的先后。只列候选和依据，不定单一应期，年月日由读者按事之久暂选取。</p>
 <div class="language-python highlight"><pre><span></span><code><span class="n">cast</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomCaster</span><span class="p">()</span><span class="o">.</span><span class="n">from_thing</span><span class="p">(</span><span class="s2">&quot;乾&quot;</span><span class="p">,</span> <span class="s2">&quot;巽&quot;</span><span class="p">,</span> <span class="n">icp</span><span class="o">.</span><span class="n">EarthlyBranch</span><span class="o">.</span><span class="n">Mao</span><span class="p">)</span>  <span class="c1"># 老人有忧色占</span>
 <span class="n">chart</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomDivinationEngine</span><span class="p">()</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">cast</span><span class="p">,</span> <span class="n">posture</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">Posture</span><span class="o">.</span><span class="n">WALKING</span><span class="p">)</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">timing</span><span class="o">.</span><span class="n">cast_total</span><span class="p">,</span> <span class="n">chart</span><span class="o">.</span><span class="n">timing</span><span class="o">.</span><span class="n">cast_count</span>  <span class="c1"># (10, Fraction(5, 1))</span>
@@ -3123,8 +3068,7 @@ answer. The counts have no unit: the book counts days for what passes soon and m
 <span class="p">[(</span><span class="n">q</span><span class="o">.</span><span class="n">trigram</span><span class="p">,</span> <span class="n">q</span><span class="o">.</span><span class="n">relation</span> <span class="ow">and</span> <span class="n">q</span><span class="o">.</span><span class="n">relation</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">q</span><span class="o">.</span><span class="n">branches</span><span class="p">))</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">timing</span><span class="o">.</span><span class="n">qi</span><span class="p">]</span>
 <span class="c1"># [(&#39;巽&#39;, None, &#39;寅卯&#39;), (&#39;乾&#39;, &#39;克体&#39;, &#39;申酉&#39;), (&#39;乾&#39;, &#39;克体&#39;, &#39;申酉&#39;), (&#39;乾&#39;, &#39;克体&#39;, &#39;申酉&#39;), (&#39;巽&#39;, &#39;比和&#39;, &#39;寅卯&#39;)]</span>
 </code></pre></div>
-<p>For 井之升, the house of the 田 family (屋宅之占诀), the whole chart total is 29, and the branches include the book's
-"亥子水年月日，当有进益" for the use 坎, "寅卯年当大快意，比和之气也" for the body 巽, and its warning for 兑:</p>
+<p>井之升，田家屋宅（屋宅之占诀），全卦之数为 29，所列地支中有书中对用卦坎所说的"亥子水年月日，当有进益"，对体卦巽所说的"寅卯年当大快意，比和之气也"，以及书中对兑的警示：</p>
 <div class="language-python highlight"><pre><span></span><code><span class="n">third</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomRules</span><span class="p">(</span><span class="n">three_number_line</span><span class="o">=</span><span class="n">icp</span><span class="o">.</span><span class="n">ThreeNumberLine</span><span class="o">.</span><span class="n">THIRD</span><span class="p">)</span>
 <span class="n">hexagram</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomCaster</span><span class="p">(</span><span class="n">third</span><span class="p">)</span><span class="o">.</span><span class="n">from_numbers</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">hexagram</span>  <span class="c1"># 井, line 5 moving</span>
 <span class="n">chart</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">PlumBlossomDivinationEngine</span><span class="p">()</span><span class="o">.</span><span class="n">interpret</span><span class="p">(</span><span class="n">hexagram</span><span class="p">)</span>
@@ -3132,31 +3076,22 @@ answer. The counts have no unit: the book counts days for what passes soon and m
 <span class="p">[(</span><span class="n">q</span><span class="o">.</span><span class="n">trigram</span><span class="p">,</span> <span class="n">q</span><span class="o">.</span><span class="n">relation</span> <span class="ow">and</span> <span class="n">q</span><span class="o">.</span><span class="n">relation</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">q</span><span class="o">.</span><span class="n">branches</span><span class="p">))</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">chart</span><span class="o">.</span><span class="n">timing</span><span class="o">.</span><span class="n">qi</span><span class="p">]</span>
 <span class="c1"># [(&#39;巽&#39;, None, &#39;寅卯&#39;), (&#39;坎&#39;, &#39;生体&#39;, &#39;亥子&#39;), (&#39;兑&#39;, &#39;克体&#39;, &#39;申酉&#39;), (&#39;离&#39;, &#39;体生&#39;, &#39;巳午&#39;), (&#39;坤&#39;, &#39;体克&#39;, &#39;辰戌丑未&#39;)]</span>
 </code></pre></div>
-<p>The book names the branches of a trigram's qi in two ways. 克应之诀 reads them by phase
-("看卦中有坤、艮，则断其辰、戌、丑、未之土月日"), and 占卦诀 by the trigram ("于八卦时序类决其日时"); 屋宅之占诀 has
-"酉年月日" for 兑 but "亥子水年月日" for 坎. 生产占 defines the qi of a trigram by 时序 ("于八卦时序之类次之"), while
-most worked readings go by phase, and 时序 also has entries by phase for 艮 and 坤 ("土年月日时", "辰戌丑未月").
-先天后天论 gives both ("乾、兑则应如庚、辛及申金之日，或坤为戌、亥之日时，兑为酉日时……或震取卯，巽取辰之类"), with
-戌亥, the branches of 乾, for 坤, probably an error of the text for 乾. <code>PlumBlossomRules.timing_branches</code> chooses, by
-phase by default. For 观梅占 and 牡丹占 the book reads the time from the trigrams rather than a count
-("午时者，离明之象", from the transformed use 离 of 姤之鼎), so the library does not pick one count or one time: it lists them.</p>
-<p>Not covered: the numbers in 时序 ("一四九年月日时" for 乾); the years of a phase that no trigram of the chart has,
-which the book still reads, as in 丰之震: "虽不见坎，终是利水年"; and joining the 先天 and 后天 numbers for a far
-outcome ("卦数时类，应近而不能决诸远者，必合先后之卦数取诀可也").</p>
-<h2 id="rules">Rules (规则)<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h2>
-<p>Where schools differ, <code>PlumBlossomRules</code> chooses:</p>
+<p>书中以两种方式指明卦气的地支。克应之诀按五行（"看卦中有坤、艮，则断其辰、戌、丑、未之土月日"），占卦诀按卦（"于八卦时序类决其日时"）；屋宅之占诀对兑说"酉年月日"，对坎却说"亥子水年月日"。生产占以时序定卦气（"于八卦时序之类次之"），而多数卦例按五行论，时序中艮和坤也有按五行的条目（"土年月日时"、"辰戌丑未月"）。先天后天论两种都有（"乾、兑则应如庚、辛及申金之日，或坤为戌、亥之日时，兑为酉日时……或震取卯，巽取辰之类"），其中坤为戌亥，而戌亥是乾的地支，可能是原文"乾"字之误。<code>PlumBlossomRules.timing_branches</code> 可作选择，默认按五行。观梅占和牡丹占中，书中从卦象而非从数读出时间（"午时者，离明之象"，取自姤之鼎的变卦离），所以本库不选定单一的数或时间，而是全部列出。</p>
+<p>未涵盖：时序中的数（乾为"一四九年月日时"）；排盘中没有任何一卦属于的五行之年，书中仍会论及，如丰之震："虽不见坎，终是利水年"；以及远期应验时合先天、后天卦数（"卦数时类，应近而不能决诸远者，必合先后之卦数取诀可也"）。</p>
+<h2 id="_10">规则<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<p>流派不同之处由 <code>PlumBlossomRules</code> 选择：</p>
 <table>
 <thead>
 <tr>
-<th>Rule</th>
-<th>Default</th>
-<th>Other choice</th>
+<th>规则</th>
+<th>默认</th>
+<th>另一选择</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>year_boundary</code></td>
-<td>春节换年 (lunar year, as in the book)</td>
+<td>春节换年（农历年，同书中）</td>
 <td>立春换年</td>
 </tr>
 <tr>
@@ -3166,8 +3101,8 @@ outcome ("卦数时类，应近而不能决诸远者，必合先后之卦数取�
 </tr>
 <tr>
 <td><code>day_boundary</code></td>
-<td>子初换日 (23:00, as for <code>FourPillars</code>)</td>
-<td>子正换日 (midnight)</td>
+<td>子初换日（23:00，同 <code>FourPillars</code>）</td>
+<td>子正换日（午夜）</td>
 </tr>
 <tr>
 <td><code>three_number_line</code></td>
@@ -3177,38 +3112,32 @@ outcome ("卦数时类，应近而不能决诸远者，必合先后之卦数取�
 <tr>
 <td><code>numbers_add_hour</code></td>
 <td><code>False</code></td>
-<td><code>True</code> adds the hour branch number to the moving line</td>
+<td><code>True</code> 时动爻加上时支数</td>
 </tr>
 <tr>
 <td><code>pure_nuclear</code></td>
-<td>互其变卦 (乾为天 and 坤为地 take the nuclear hexagram of the transformed hexagram)</td>
+<td>互其变卦（乾为天、坤为地取变卦的互卦）</td>
 <td>乾坤自互</td>
 </tr>
 <tr>
 <td><code>month_basis</code></td>
-<td>农历月 (the lunar month of the cast)</td>
-<td>节气月 (the month branch of the four pillars)</td>
+<td>农历月（起卦的农历月）</td>
+<td>节气月（四柱的月支）</td>
 </tr>
 <tr>
 <td><code>declining_season</code></td>
-<td>受克为衰 (衰 is 死, as in 体用总诀)</td>
-<td>泄气为衰 (衰 is 休, as in the list 八卦旺衰 in other online copies)</td>
+<td>受克为衰（衰为死，同体用总诀）</td>
+<td>泄气为衰（衰为休，同其他网上录本中的八卦旺衰表）</td>
 </tr>
 <tr>
 <td><code>timing_branches</code></td>
-<td>五行取支 (the branches of the trigram's phase, as in 克应之诀)</td>
-<td>卦位取支 (the branches of the trigram's direction, as in 时序)</td>
+<td>五行取支（卦之五行的地支，同克应之诀）</td>
+<td>卦位取支（卦之方位的地支，同时序）</td>
 </tr>
 </tbody>
 </table>
-<p>In the Wikisource transcription 衰 is always the trigram that the month overcomes (死): 体用总诀 has
-"衰者，春坤、艮，秋震、巽，夏乾兑，冬离，四季之月坎是也", and 卷一 卦气衰 and 衰旺论 list the same trigrams. Other online copies
-have a list 八卦旺衰, "乾、兑旺于秋，衰于冬；震、巽旺于春，衰于夏；坤、艮旺于四季，衰于秋", where the trigram generates the
-month (休). It is not in the Wikisource transcription, and <code>GENERATES_SEASON</code> follows it.
-The book also does not say whether its seasons start with the lunar months or with the 节.
-Both month bases take the whole months 辰, 未, 戌 and 丑 as the earth months, not the last 18 days of each season.</p>
-<p><code>Hexagram.from_datetime()</code> is a different method (八字起卦): it uses the branches of the four pillars, with the month
-branch and the 立春 year. It is unchanged.</p>
+<p>维基文库录本中，衰总是指被月令所克之卦（死）：体用总诀有"衰者，春坤、艮，秋震、巽，夏乾兑，冬离，四季之月坎是也"，卷一卦气衰和衰旺论所列之卦相同。其他网上录本有一份八卦旺衰表，"乾、兑旺于秋，衰于冬；震、巽旺于春，衰于夏；坤、艮旺于四季，衰于秋"，其中衰为生月令之卦（休）。维基文库录本中没有这份表，<code>GENERATES_SEASON</code> 依此表。书中也没有说四季是从农历月开始还是从节开始。两种月份依据都把辰、未、戌、丑整月作为土月，而不是每季最后 18 天。</p>
+<p><code>Hexagram.from_datetime()</code> 是另一种方法（八字起卦）：它用四柱的地支，取月支，并以立春换年。此方法不变。</p>
 
 
 
@@ -3236,7 +3165,7 @@ branch and the 立春 year. It is unchanged.</p>
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
-  Back to top
+  回到页面顶部
 </button>
         
       </main>
@@ -3245,33 +3174,33 @@ branch and the 立春 year. It is unchanged.</p>
   
     
       
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
         
           
-          <a href="../six_line_engine/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Six Line Divination (六爻占卜)">
+          <a href="../six_line_engine/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 六爻占卜">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
             </div>
             <div class="md-footer__title">
               <span class="md-footer__direction">
-                Previous
+                上一页
               </span>
               <div class="md-ellipsis">
-                Six Line Divination (六爻占卜)
+                六爻占卜
               </div>
             </div>
           </a>
         
         
           
-          <a href="../four_pillars/" class="md-footer__link md-footer__link--next" aria-label="Next: Datetime to FourPillars (公历时间转八字)">
+          <a href="../four_pillars/" class="md-footer__link md-footer__link--next" aria-label="下一页: 公历时间转八字">
             <div class="md-footer__title">
               <span class="md-footer__direction">
-                Next
+                下一页
               </span>
               <div class="md-ellipsis">
-                Datetime to FourPillars (公历时间转八字)
+                公历时间转八字
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -3315,7 +3244,7 @@ branch and the 立春 year. It is unchanged.</p>
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.annotate","content.code.copy","content.tabs.link","navigation.footer","navigation.instant","navigation.instant.prefetch","navigation.instant.preview","navigation.instant.progress","navigation.path","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.annotate","content.code.copy","content.tabs.link","navigation.footer","navigation.instant","navigation.instant.prefetch","navigation.instant.preview","navigation.instant.progress","navigation.path","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"已复制","clipboard.copy":"复制","clipboard.error":"Could not copy to clipboard","search.result.more.one":"在该页上还有 1 个符合条件的结果","search.result.more.other":"在该页上还有 # 个符合条件的结果","search.result.none":"没有找到符合条件的结果","search.result.one":"找到 1 个符合条件的结果","search.result.other":"# 个符合条件的结果","search.result.placeholder":"键入以开始搜索","search.result.term.missing":"缺少","select.version":"选择当前版本"},"version":null}</script>
     
     
       <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>

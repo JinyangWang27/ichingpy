@@ -2,13 +2,13 @@
 
 
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="zh" class="no-js">
   <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="An object-oriented Python library for working with the I-Ching with type annotations">
+        <meta name="description" content="一个面向对象、带类型标注的周易 Python 库">
       
       
       
@@ -22,6 +22,10 @@
       
       
         
+          <link rel="alternate" href="https://jinyangwang27.github.io/ichingpy/" hreflang="zh">
+        
+          <link rel="alternate" href="https://jinyangwang27.github.io/ichingpy/en/" hreflang="en">
+        
       
       
       <link rel="icon" href="./assets/images/favicon.png">
@@ -29,7 +33,7 @@
     
     
       
-        <title>Welcome to IChingPy - IChingPy</title>
+        <title>欢迎使用 IChingPy - IChingPy</title>
       
     
     
@@ -87,7 +91,7 @@
     <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
       <a href="#__skip" class="md-skip">
-        Skip to content
+        跳转至
       </a>
     </div>
     <div data-md-component="announce">
@@ -98,7 +102,7 @@
       
 
 <header class="md-header" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="Header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="" title="IChingPy" class="md-header__button md-logo" aria-label="IChingPy" data-md-component="logo">
       
   
@@ -108,7 +112,7 @@
     <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
-      <span class="md-visually-hidden">Navigation</span>
+      <span class="md-visually-hidden">导航栏</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -120,7 +124,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Welcome to IChingPy
+              欢迎使用 IChingPy
             
           </span>
         </div>
@@ -133,9 +137,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </label>
     
@@ -143,9 +147,9 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
       </label>
     
@@ -157,24 +161,50 @@
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
     
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="https://jinyangwang27.github.io/ichingpy/" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="https://jinyangwang27.github.io/ichingpy/en/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
     
       
       
         <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
-          <span class="md-visually-hidden">Search</span>
+          <span class="md-visually-hidden">查找</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="查找">
   <button type="button" class="md-search__button">
-    Search
+    查找
   </button>
 </div>
       
     
     <div class="md-header__source">
       
-        <a href="https://github.com/JinyangWang27/ichingpy" title="Go to repository" class="md-source" data-md-component="source">
+        <a href="https://github.com/JinyangWang27/ichingpy" title="前往仓库" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
@@ -195,7 +225,7 @@
         
           
             
-<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
   <div class="md-grid">
     <ul class="md-tabs__list">
       
@@ -215,7 +245,7 @@
         <a href="" class="md-tabs__link">
           
   
-  Get Started
+  开始
 
         </a>
       </li>
@@ -237,7 +267,7 @@
         <a href="./examples/hexagram_generation/" class="md-tabs__link">
           
   
-  Examples
+  示例
 
         </a>
       </li>
@@ -269,7 +299,7 @@
         <a href="./api/enum/stem/" class="md-tabs__link">
           
   
-  API Documentation
+  API 文档
 
         </a>
       </li>
@@ -302,7 +332,7 @@
   
 
 
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href="" title="IChingPy" class="md-nav__button md-logo" aria-label="IChingPy" data-md-component="logo">
       
@@ -314,7 +344,7 @@
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/JinyangWang27/ichingpy" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/JinyangWang27/ichingpy" title="前往仓库" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
@@ -360,7 +390,7 @@
   <span class="md-ellipsis">
     
   
-  Get Started
+  开始
 
     
   </span>
@@ -376,7 +406,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Get Started
+  开始
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -404,7 +434,7 @@
   <span class="md-ellipsis">
     
   
-  Welcome to IChingPy
+  欢迎使用 IChingPy
 
     
   </span>
@@ -421,7 +451,7 @@
   <span class="md-ellipsis">
     
   
-  Welcome to IChingPy
+  欢迎使用 IChingPy
 
     
   </span>
@@ -435,7 +465,7 @@
 
   
 
-<nav class="md-nav md-nav--secondary" aria-label="Page contents">
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
   
   
   
@@ -444,15 +474,15 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Page contents
+      本页目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#installation" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Installation
+        安装
       </span>
     </span>
   </a>
@@ -460,10 +490,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#features" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Features
+        特点
       </span>
     </span>
   </a>
@@ -471,10 +501,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ichingpy-examples" class="md-nav__link">
+  <a href="#ichingpy_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        IChingPy examples
+        IChingPy 示例
       </span>
     </span>
   </a>
@@ -482,10 +512,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-i-ching-the-book-of-changes" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What is I-Ching (the Book of Changes)?
+        什么是周易？
       </span>
     </span>
   </a>
@@ -493,10 +523,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#motivation-and-goal" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Motivation and Goal
+        缘起与目标
       </span>
     </span>
   </a>
@@ -526,7 +556,7 @@
   <span class="md-ellipsis">
     
   
-  Installation
+  安装
 
     
   </span>
@@ -575,7 +605,7 @@
   <span class="md-ellipsis">
     
   
-  Examples
+  示例
 
     
   </span>
@@ -591,7 +621,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Examples
+  示例
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -610,7 +640,7 @@
   <span class="md-ellipsis">
     
   
-  Hexagram generation (起卦)
+  起卦
 
     
   </span>
@@ -637,7 +667,7 @@
   <span class="md-ellipsis">
     
   
-  Readings and charts (解卦与排盘)
+  解卦与排盘
 
     
   </span>
@@ -664,7 +694,7 @@
   <span class="md-ellipsis">
     
   
-  Six Line Divination (六爻占卜)
+  六爻占卜
 
     
   </span>
@@ -691,7 +721,7 @@
   <span class="md-ellipsis">
     
   
-  Plum Blossom (梅花易数)
+  梅花易数
 
     
   </span>
@@ -718,7 +748,7 @@
   <span class="md-ellipsis">
     
   
-  Datetime to FourPillars (公历时间转八字)
+  公历时间转八字
 
     
   </span>
@@ -745,7 +775,7 @@
   <span class="md-ellipsis">
     
   
-  SexagenaryCycle (天干地支)
+  天干地支
 
     
   </span>
@@ -772,7 +802,7 @@
   <span class="md-ellipsis">
     
   
-  Export to JSON (导出为 JSON)
+  导出为 JSON
 
     
   </span>
@@ -821,7 +851,7 @@
   <span class="md-ellipsis">
     
   
-  API Documentation
+  API 文档
 
     
   </span>
@@ -837,7 +867,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  API Documentation
+  API 文档
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -870,7 +900,7 @@
   <span class="md-ellipsis">
     
   
-  Enum
+  枚举
 
     
   </span>
@@ -886,7 +916,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Enum
+  枚举
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -1927,7 +1957,7 @@
   <span class="md-ellipsis">
     
   
-  Model
+  模型
 
     
   </span>
@@ -1943,7 +1973,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Model
+  模型
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -2111,7 +2141,7 @@
   <span class="md-ellipsis">
     
   
-  Interpretations
+  解释
 
     
   </span>
@@ -2127,7 +2157,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Interpretations
+  解释
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -2187,7 +2217,7 @@
   <span class="md-ellipsis">
     
   
-  Line
+  爻
 
     
   </span>
@@ -2203,7 +2233,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Line
+  爻
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -2290,7 +2320,7 @@
   <span class="md-ellipsis">
     
   
-  Divination
+  占卜
 
     
   </span>
@@ -2306,7 +2336,7 @@
               <span class="md-nav__icon md-icon"></span>
               
   
-  Divination
+  占卜
 
             </label>
             <ul class="md-nav__list" data-md-scrollfix>
@@ -2710,7 +2740,7 @@
 
   
 
-<nav class="md-nav md-nav--secondary" aria-label="Page contents">
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
   
   
   
@@ -2719,15 +2749,15 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Page contents
+      本页目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#installation" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Installation
+        安装
       </span>
     </span>
   </a>
@@ -2735,10 +2765,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#features" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Features
+        特点
       </span>
     </span>
   </a>
@@ -2746,10 +2776,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ichingpy-examples" class="md-nav__link">
+  <a href="#ichingpy_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        IChingPy examples
+        IChingPy 示例
       </span>
     </span>
   </a>
@@ -2757,10 +2787,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-i-ching-the-book-of-changes" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What is I-Ching (the Book of Changes)?
+        什么是周易？
       </span>
     </span>
   </a>
@@ -2768,10 +2798,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#motivation-and-goal" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Motivation and Goal
+        缘起与目标
       </span>
     </span>
   </a>
@@ -2808,9 +2838,9 @@
 
 <div class="hero">
 <h1 id="ichingpy">IChingPy<a class="headerlink" href="#ichingpy" title="Permanent link">&para;</a></h1>
-<p>An object-oriented Python library for working with the <strong>I-Ching</strong> (周易) with type annotations:<br>
-hexagrams, the Four Pillars, I-Ching readings, and Six Lines and Plum Blossom charts.</p>
-<p><a class="md-button md-button--primary" href="install/">Get started</a>
+<p>面向对象、带类型标注的<strong>周易</strong> Python 库：<br>
+卦象、四柱八字、周易解卦、六爻排盘和梅花易数排盘。</p>
+<p><a class="md-button md-button--primary" href="install/">快速开始</a>
 <a class="md-button" href="https://github.com/JinyangWang27/ichingpy">GitHub</a></p>
 <p class="badges">
 <a href="https://pypi.org/project/ichingpy/"><img alt="pypi" src="https://img.shields.io/pypi/v/ichingpy" /></a>
@@ -2822,47 +2852,42 @@ hexagrams, the Four Pillars, I-Ching readings, and Six Lines and Plum Blossom ch
 <div class="grid cards">
 <ul>
 <li>
-<p><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span> <strong><a href="examples/hexagram_generation/">Hexagrams and Four Pillars</a></strong></p>
+<p><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span> <strong><a href="examples/hexagram_generation/">卦象与四柱</a></strong></p>
 <hr />
-<p>Cast a hexagram from yarrow stalks, three coins or a datetime, and get the
-Four Pillars (八字) of a moment with exact solar terms:
-<a href="examples/four_pillars/">Datetime to FourPillars</a>.</p>
+<p>用蓍草、铜钱或时间起卦，并按准确的节气时刻求某一时刻的八字：<a href="examples/four_pillars/">公历时间转八字</a>。</p>
 </li>
 <li>
-<p><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></span> <strong><a href="examples/readings/">I-Ching readings (解卦)</a></strong></p>
+<p><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></span> <strong><a href="examples/readings/">周易解卦</a></strong></p>
 <hr />
-<p>The texts of the hexagram and its changing lines, in Chinese or in James
-Legge's public-domain English translation (1882).</p>
+<p>本卦及其动爻的经文，可用汉语，也可用理雅各（James Legge）1882 年的公有领域英译本。</p>
 </li>
 <li>
-<p><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg></span> <strong><a href="examples/six_line_engine/">Six Lines charts (六爻)</a></strong></p>
+<p><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg></span> <strong><a href="examples/six_line_engine/">六爻排盘</a></strong></p>
 <hr />
-<p>Stems and branches, the six relatives and spirits, void, clashes and
-combinations and the useful god, following 《增删卜易》.</p>
+<p>依《增删卜易》装干支，排六亲、六神，论旬空、冲合与用神。</p>
 </li>
 <li>
-<p><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-flower-2" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"/><circle cx="12" cy="8" r="2"/><path d="M12 10v12M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5"/></svg></span> <strong><a href="examples/plum_blossom/">Plum Blossom charts (梅花易数)</a></strong></p>
+<p><span aria-hidden="true" class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-flower-2" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"/><circle cx="12" cy="8" r="2"/><path d="M12 10v12M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5"/></svg></span> <strong><a href="examples/plum_blossom/">梅花易数排盘</a></strong></p>
 <hr />
-<p>Body and use, the strength by season, images, outside omens and timing,
-with the worked examples of 《梅花易数》 as tests.</p>
+<p>体用、卦气旺衰、八卦类象、外应与应期，以《梅花易数》书中的卦例作为测试。</p>
 </li>
 </ul>
 </div>
-<h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
+<h2 id="_1">安装<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <div class="language-bash highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>ichingpy
 </code></pre></div>
-<p>Python 3.12 or later is required. See <a href="install/">Installation</a> for the dependencies.</p>
-<h2 id="features">Features<a class="headerlink" href="#features" title="Permanent link">&para;</a></h2>
+<p>需要 Python 3.12 或更高版本。依赖见<a href="install/">安装</a>。</p>
+<h2 id="_2">特点<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Hexagram generation from yarrow stalks, three coins or a datetime: <a href="examples/hexagram_generation/">Hexagram generation</a></li>
-<li>Four Pillars with exact solar terms: <a href="examples/four_pillars/">Datetime to FourPillars</a></li>
-<li>I-Ching readings and Six Lines charts: <a href="examples/readings/">Readings and charts</a></li>
-<li>Plum Blossom charts (梅花易数) with body and use, the strength by season, images, outside omens and timing: <a href="examples/plum_blossom/">Plum Blossom</a></li>
-<li>Results as plain data: <a href="examples/export/">Export to JSON</a></li>
-<li>Chinese and English can be used as the display language. The English I-Ching texts are James Legge's public-domain translation (1882): <a href="examples/readings/">Readings and charts</a></li>
+<li>用蓍草、铜钱或时间起卦：<a href="examples/hexagram_generation/">起卦</a></li>
+<li>按准确的节气时刻排四柱：<a href="examples/four_pillars/">公历时间转八字</a></li>
+<li>周易解卦与六爻排盘：<a href="examples/readings/">解卦与排盘</a></li>
+<li>梅花易数排盘，包括体用、卦气旺衰、八卦类象、外应与应期：<a href="examples/plum_blossom/">梅花易数</a></li>
+<li>结果可导出为普通数据：<a href="examples/export/">导出为 JSON</a></li>
+<li>显示语言支持汉语和英语，周易英文经文用理雅各 1882 年的公有领域英译本：<a href="examples/readings/">解卦与排盘</a></li>
 </ul>
-<h2 id="ichingpy-examples">IChingPy examples<a class="headerlink" href="#ichingpy-examples" title="Permanent link">&para;</a></h2>
-<p>To see IChingPy at work, let's start with a simple example, creating a hexagram from a datetime.</p>
+<h2 id="ichingpy_1">IChingPy 示例<a class="headerlink" href="#ichingpy_1" title="Permanent link">&para;</a></h2>
+<p>先从一个简单的例子开始：用时间起卦。</p>
 <div class="language-python highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">ichingpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">icp</span>
@@ -2882,10 +2907,10 @@ with the worked examples of 《梅花易数》 as tests.</p>
 <span class="sd">六四 困蒙，吝。</span>
 <span class="sd">&quot;&quot;&quot;</span>
 </code></pre></div>
-<p>Create a Kou Hexagram (Coming to meet, 天风姤)
+<p>创建一个天风姤卦
 <div class="language-python highlight"><pre><span></span><code><span class="n">gou</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">Hexagram</span><span class="o">.</span><span class="n">from_binary</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span> 
 </code></pre></div></p>
-<p>Create an assigner (创建一个干支装卦器)
+<p>创建一个干支装卦器
 <div class="language-python highlight"><pre><span></span><code><span class="n">assigner</span> <span class="o">=</span> <span class="n">icp</span><span class="o">.</span><span class="n">SixLinesDivinationEngine</span><span class="p">()</span>
 <span class="n">assigner</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">gou</span><span class="p">)</span> 
 <span class="n">gou</span>
@@ -2899,7 +2924,7 @@ with the worked examples of 《梅花易数》 as tests.</p>
 <span class="sd">父母 辛 丑土 -- -- 世</span>
 <span class="sd">&quot;&quot;&quot;</span>
 </code></pre></div>
-Switch display language to English
+切换显示语言至英语
 <div class="language-python highlight"><pre><span></span><code><span class="n">icp</span><span class="o">.</span><span class="n">set_language</span><span class="p">(</span><span class="s2">&quot;en&quot;</span><span class="p">)</span>
 <span class="n">gou</span>
 <span class="sd">&quot;&quot;&quot;</span>
@@ -2911,14 +2936,12 @@ Switch display language to English
 <span class="sd">PARENTS  Xin  (8) Chou (2 ) EARTH -- -- SUBJECT</span>
 <span class="sd">&quot;&quot;&quot;</span>
 </code></pre></div></p>
-<h2 id="what-is-i-ching-the-book-of-changes">What is I-Ching (the Book of Changes)?<a class="headerlink" href="#what-is-i-ching-the-book-of-changes" title="Permanent link">&para;</a></h2>
-<p>The I-Ching is an ancient Chinese book of 64 hexagrams, each made of six lines that are solid (yang) or broken (yin).</p>
-<h2 id="motivation-and-goal">Motivation and Goal<a class="headerlink" href="#motivation-and-goal" title="Permanent link">&para;</a></h2>
-<p>Most applications (mostly divination methods) of the I-Ching are considered as superstitious. 
-In Chinese, "superstitious" is defined as: to believe blindly.
-This library demonstrates applications often regarded as superstitious, leaving it up to you to decide whether to believe in them or not.</p>
-<p>These applications involve complicated logic. This library implements it in such a way that a proficient Python developer can easily understand how to perform the divination by just reading the code.</p>
-<p>Background knowledge: How to pair <a href="https://en.wikipedia.org/wiki/Heavenly_Stems">Heavenly Stems</a> and <a href="https://en.wikipedia.org/wiki/Earthly_Branches">Earthly Branches</a> to <a href="https://en.wikipedia.org/wiki/Sexagenary_cycle">Sexagenary Cycle</a>?</p>
+<h2 id="_3">什么是周易？<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>《周易》是一部中国古书，共六十四卦，每卦由六爻组成，爻分阳爻（实线）和阴爻（断线）。</p>
+<h2 id="_4">缘起与目标<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>周易的大多数应用（主要是占卜）被视为迷信。汉语中，"迷信"的意思是盲目相信。本库展示这些常被视为迷信的应用，信与不信由你自己决定。</p>
+<p>这些应用的逻辑很复杂。本库的实现力求让熟练的 Python 开发者只读代码就能明白如何占卜。</p>
+<p>背景知识：<a href="https://zh.wikipedia.org/wiki/天干">天干</a>与<a href="https://zh.wikipedia.org/wiki/地支">地支</a>如何组合成<a href="https://zh.wikipedia.org/wiki/干支">六十甲子</a>？</p>
 
   
 
@@ -2953,7 +2976,7 @@ This library demonstrates applications often regarded as superstitious, leaving 
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
   <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
-  Back to top
+  回到页面顶部
 </button>
         
       </main>
@@ -2964,17 +2987,17 @@ This library demonstrates applications often regarded as superstitious, leaving 
       
         
       
-      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
         
         
           
-          <a href="./install/" class="md-footer__link md-footer__link--next" aria-label="Next: Installation">
+          <a href="./install/" class="md-footer__link md-footer__link--next" aria-label="下一页: 安装">
             <div class="md-footer__title">
               <span class="md-footer__direction">
-                Next
+                下一页
               </span>
               <div class="md-ellipsis">
-                Installation
+                安装
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -3018,7 +3041,7 @@ This library demonstrates applications often regarded as superstitious, leaving 
       
         
         
-      <script id="__config" type="application/json">{"annotate":null,"base":".","features":["content.code.annotate","content.code.copy","content.tabs.link","navigation.footer","navigation.instant","navigation.instant.prefetch","navigation.instant.preview","navigation.instant.progress","navigation.path","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+      <script id="__config" type="application/json">{"annotate":null,"base":".","features":["content.code.annotate","content.code.copy","content.tabs.link","navigation.footer","navigation.instant","navigation.instant.prefetch","navigation.instant.preview","navigation.instant.progress","navigation.path","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"./assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"已复制","clipboard.copy":"复制","clipboard.error":"Could not copy to clipboard","search.result.more.one":"在该页上还有 1 个符合条件的结果","search.result.more.other":"在该页上还有 # 个符合条件的结果","search.result.none":"没有找到符合条件的结果","search.result.one":"找到 1 个符合条件的结果","search.result.other":"# 个符合条件的结果","search.result.placeholder":"键入以开始搜索","search.result.term.missing":"缺少","select.version":"选择当前版本"},"version":null}</script>
     
     
       <script src="./assets/javascripts/bundle.3509a7a6.min.js"></script>
