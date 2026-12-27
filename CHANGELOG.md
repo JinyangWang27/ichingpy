@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.1](https://github.com/JinyangWang27/ichingpy/compare/0.4.0...0.4.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **deps:** require lunar-lite 2.x for the historical calendar ([#68](https://github.com/JinyangWang27/ichingpy/issues/68)) ([96c5cf3](https://github.com/JinyangWang27/ichingpy/commit/96c5cf3a5623fec82da26addefe920db98e18f82))
+
+
+### Documentation
+
+* add a Chinese docs site, the default at /ichingpy/ ([#69](https://github.com/JinyangWang27/ichingpy/issues/69)) ([745a81c](https://github.com/JinyangWang27/ichingpy/commit/745a81c0903322bf793892cffff6949ae14b988b))
+
 ## [0.4.0](https://github.com/JinyangWang27/ichingpy/compare/0.3.1...0.4.0) (2026-12-26)
 
 
