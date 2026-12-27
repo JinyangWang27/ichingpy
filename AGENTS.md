@@ -16,7 +16,8 @@ uv run pytest --no-cov tests/unit/test_calendar.py -k <name>  # one test
 uv run ruff check
 uv run ruff format --check
 uv run mypy                                  # strict, checks src/ only
-uv run zensical build --strict               # the docs site, into site/
+uv run zensical build --strict               # the Chinese docs site (default), into site/
+uv run zensical build --strict -f zensical.en.toml  # then the English site, into site/en/
 ```
 
 Pass `--no-cov` for partial runs: pytest is configured with `--cov-fail-under 80`, so a subset otherwise exits with an error even when its tests pass. CI runs the lint, format, type and docs commands above from the lock file, and the full test suite serially, with `pip install -e .` and current (not locked) dependencies. It also checks that the built wheel and sdist include `data/iching_zh.json` and `py.typed`.
@@ -49,9 +50,10 @@ Layers in `src/ichingpy`, from the bottom:
 ## Sources and documentation
 
 - Rules and their docstrings quote the classical books (《增删卜易》, 《梅花易数》 and others) with the chapter. Quotations are checked against specific online transcriptions, named in the `SixLinesRules` docstring (《增删卜易》), in `data/plum_blossom_images_zh.json`, returned by `TrigramImage.source()` (《梅花易数》), and in `data/iching_en.json` (Legge's English 周易); mark one that has not been checked with "not checked against a source text", as the existing ones do. Tests include the books' worked examples.
-- A new public class or enum needs exporting from its subpackage's `__init__.py` and from `ichingpy/__init__.py` (import and `__all__`), a `:::` directive on its module's page in `docs/api/<subpackage>/` (one page per module, holding all its documented classes); a new module also needs a new page and a `nav` entry in `zensical.toml`.
+- A new public class or enum needs exporting from its subpackage's `__init__.py` and from `ichingpy/__init__.py` (import and `__all__`), a `:::` directive on its module's page in `docs/api/<subpackage>/` (one page per module, holding all its documented classes); a new module also needs a new page and a `nav` entry in `zensical.toml`. Copy every change under `docs/api/` to `docs/en/api/` and add the same `nav` entry to `zensical.en.toml` (page labels are class names in both; only section names are translated); `tests/unit/test_docs.py` checks both.
 - `README_CN.md` is the Chinese counterpart of `README.md`; update both.
-- `docs/roadmap/v0.2-roadmap.md` is a historical record, not the current plan.
+- The docs site is in Chinese at `/ichingpy/` (`zensical.toml`, pages in `docs/`) and in English at `/ichingpy/en/` (`zensical.en.toml`, pages in `docs/en/`), with the same page paths. A change to a page in one language needs the same change in the other, and code and output blocks stay identical in both. API pages come from the English docstrings in both.
+- `docs/en/roadmap/v0.2-roadmap.md` is a historical record, not the current plan, and is in English only.
 
 ## Releases
 

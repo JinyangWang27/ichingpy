@@ -1,23 +1,17 @@
-# Plum Blossom (梅花易数)
+# 梅花易数
 
-`PlumBlossomCaster` casts a hexagram as in 《梅花易数》. It supports the time cast (年月日时起卦), casts from two
-or three numbers, and the cast from a thing and its direction (后天端法). The other casts of the book, such as from
-characters (字占), sounds (声音占) or the number of things seen (物数占), are not supported yet.
+`PlumBlossomCaster` 按《梅花易数》起卦，目前支持年月日时起卦、两数三数起卦和后天端法（物卦方卦）起卦。书中的其他起卦法，如字占、声音占、物数占，尚未支持。
 
-`PlumBlossomCaster` 按《梅花易数》起卦，目前支持年月日时起卦、两数三数起卦和后天端法（物卦方卦）起卦，字占、声音占、
-物数占等尚未支持。
+每次起卦恰有一个动爻。起卦结果记录了起卦的方式，`hexagram` 给出本卦。
 
-Every cast has exactly one moving line. The cast records how it was made, and `hexagram` gives the original
-hexagram (本卦).
+## 年月日时起卦
+由年支数（子为 1）、农历月、农历日和时支数得卦：
 
-## From the time (年月日时起卦)
-The year branch number (子 is 1), the lunar month and day and the hour branch number give the hexagram:
+- 上卦：(年 + 月 + 日) 除以 8 的余数
+- 下卦：(年 + 月 + 日 + 时) 除以 8 的余数
+- 动爻：(年 + 月 + 日 + 时) 除以 6 的余数
 
-- upper trigram (上卦): (year + month + day) mod 8
-- lower trigram (下卦): (year + month + day + hour) mod 8
-- moving line (动爻): (year + month + day + hour) mod 6
-
-A remainder of 0 counts as 8 or 6. The example 观梅占 of the book, 辰年十二月十七日申时, is 16 January 2025 at 16:00:
+余数为 0 时取 8 或 6。书中观梅占为辰年十二月十七日申时，即 2025 年 1 月 16 日 16:00：
 
 ```python
 from datetime import datetime
@@ -31,14 +25,13 @@ hexagram = cast.hexagram  # 革 -> 咸
 hexagram.get_nuclear()  # 姤
 ```
 
-The same cast from a lunar date:
+用农历日期起同一卦：
 ```python
 cast = icp.PlumBlossomCaster().from_lunar(icp.EarthlyBranch.Chen, 12, 17, icp.EarthlyBranch.Shen)
 ```
 
-## From numbers (报数起卦)
-The first number gives the upper trigram and the second the lower trigram. Two numbers take the moving line from
-their sum. Three numbers take it from the sum of all three by default, or from the third alone.
+## 报数起卦
+第一个数定上卦，第二个数定下卦。两数起卦以两数之和定动爻。三数起卦默认以三数之和定动爻，也可只用第三个数。
 
 ```python
 cast = icp.PlumBlossomCaster().from_numbers(28, 36)  # 震 over 震, moving line 4
@@ -46,31 +39,20 @@ rules = icp.PlumBlossomRules(three_number_line=icp.ThreeNumberLine.THIRD)
 cast = icp.PlumBlossomCaster(rules).from_numbers(7, 5, 3)  # 艮 over 巽, moving line 3
 ```
 
-## From a thing and its direction (后天端法)
-The trigram of a thing seen is the upper trigram and the trigram of its direction the lower trigram, and the moving
-line is their 先天 numbers and the hour: "以物为上卦，方位为下卦，合物卦之数与方卦之数加时数以取动爻" (物卦起例). Which
-trigram a thing or a direction belongs to is the caller's choice. In 老人有忧色占 an old man (乾) goes toward 巽:
+## 后天端法
+所见之物的卦为上卦，其方位之卦为下卦，动爻由两卦的先天数加时数而定："以物为上卦，方位为下卦，合物卦之数与方卦之数加时数以取动爻"（物卦起例）。某物、某方位属何卦由调用者决定。老人有忧色占中，老人（乾）往巽方行：
 
 ```python
 cast = icp.PlumBlossomCaster().from_thing("乾", "巽", icp.EarthlyBranch.Mao)  # 姤, moving line 4
 cast.total, cast.is_posterior  # (10, True)
 ```
 
-The trigrams come before the numbers, so this is a 后天 cast; the others start from numbers (先天). The book times
-the two differently (see the timing of the outcome below). The hour is required ("后天起卦定爻必加时而后可"), and the
-trigrams count by their 先天 numbers, which 先天后天论 chooses over the 洛书 numbers ("今人多以坎一、坤二……之数为用");
-the 洛书 numbering is not supported.
+先有卦而后有数，所以这是后天起卦；其他起卦法都从数开始（先天）。书中两者的应期算法不同（见下文应期）。后天起卦必须有时辰（"后天起卦定爻必加时而后可"），各卦按先天数计，先天后天论取先天数而不取洛书数（"今人多以坎一、坤二……之数为用"）；不支持洛书数。
 
-## Body and use (体用与生克)
-`PlumBlossomDivinationEngine` makes the chart of a cast: the original, nuclear and transformed hexagrams (本互变),
-the body and use trigrams (体用), and how each of the other trigrams relates to the body (比和, 生体, 体生, 克体,
-体克). The trigram with the moving line is the use (用卦) and the other is the body (体卦). The nuclear trigram on the
-body's side is the body nuclear (体互), the one on the use's side the use nuclear (用互), and the trigram of the
-transformed hexagram on the use's side the transformed use (变卦).
+## 体用与生克
+`PlumBlossomDivinationEngine` 排出一次起卦的结果：本卦、互卦、变卦（本互变），体卦与用卦（体用），以及其余各卦与体卦的关系（比和、生体、体生、克体、体克）。有动爻的经卦为用卦，另一经卦为体卦。体卦一侧的互卦经卦为体互，用卦一侧的为用互，变卦在用卦一侧的经卦称为变卦。
 
-`PlumBlossomDivinationEngine` 排出本卦、互卦、变卦，定体用，并给出用卦、体互、用互、变卦与体卦的五行生克。
-
-For 观梅占:
+观梅占：
 ```python
 cast = icp.PlumBlossomCaster().from_lunar(icp.EarthlyBranch.Chen, 12, 17, icp.EarthlyBranch.Shen)
 chart = icp.PlumBlossomDivinationEngine().interpret(cast)
@@ -82,37 +64,22 @@ chart.transformed_use.name, chart.transformed_use_relation.label  # ('艮', '生
 chart.to_dict()  # ready for JSON
 ```
 
-| Trigram | 观梅占 | Relation to the body |
+| 经卦 | 观梅占 | 与体卦的关系 |
 | --- | --- | --- |
-| `body` (体卦) | 兑金 | |
-| `use` (用卦) | 离火 | 克体 |
-| `body_nuclear` (体互) | 乾金 | 比和 |
-| `use_nuclear` (用互) | 巽木 | 体克 |
-| `transformed_use` (变卦) | 艮土 | 生体 |
+| `body`（体卦） | 兑金 | |
+| `use`（用卦） | 离火 | 克体 |
+| `body_nuclear`（体互） | 乾金 | 比和 |
+| `use_nuclear`（用互） | 巽木 | 体克 |
+| `transformed_use`（变卦） | 艮土 | 生体 |
 
-A hexagram cast another way can also be charted, if it has exactly one moving line: body and use are not defined
-for more or fewer. The hexagrams and trigrams are made anew on each access, so changing one does not change the
-chart. The strength by season, the parties, the images (类象), the outside omens (外应) and the timing (应期) are
-below.
+用其他方法起的卦，只要恰有一个动爻，也可以排盘：动爻多于或少于一个时，体用没有定义。卦和经卦在每次访问时重新生成，因此修改它们不会改变排盘。卦气旺衰、体党用党、八卦类象、外应和应期见下文。
 
-## Strength by season, the parties and support (卦气旺衰、体党用党与生体生用)
-`chart.seasonal_qi` gives the strength of the body, the use, the body nuclear, the use nuclear and the transformed use
-in the month of the cast: the strength of its phase (旺相休囚死) and whether 《梅花易数》 calls it flourishing (盛) or
-declining (衰). 体用总诀 says "体之卦气宜盛不宜衰" (the Wikisource transcription punctuates "刻应变卦为事之终。应体之卦气"; the 应 is
-read here as ending the clause before, 变卦为事之终应), with "盛者如春震、巽、秋乾、兑，夏离，冬坎，四季之月坤、艮是也". The
-month is the lunar month of a time cast by default (正月 is 寅, 十二月 is 丑); give `month` to `interpret()` for another
-month or for a number cast. Without a month, `seasonal_qi` is None.
+## 卦气旺衰、体党用党与生体生用
+`chart.seasonal_qi` 给出体卦、用卦、体互、用互和变卦在起卦之月的旺衰：其五行的旺相休囚死，以及《梅花易数》所说的盛或衰。体用总诀说"体之卦气宜盛不宜衰"（维基文库录本断作"刻应变卦为事之终。应体之卦气"，此处将"应"读入上句，作"变卦为事之终应"），又说"盛者如春震、巽、秋乾、兑，夏离，冬坎，四季之月坤、艮是也"。年月日时起卦默认取起卦的农历月（正月为寅，十二月为丑）；如需其他月份，或报数起卦，可向 `interpret()` 传入 `month`。没有月份时，`seasonal_qi` 为 None。
 
-`chart.parties` gives the body's and the use's parties (体党, 用党) among the body nuclear, the use nuclear and the
-transformed use: "体党多而体势盛，用党多则体势衰。如卦体是金，而互变皆金，则是体之党多". Each member records how its
-phase relates to the body's and the use's, and `balance` says which party is larger. When both are the same size, the
-book gives no rule, so the balance is `PartyBalance.EVEN` and no side is chosen. The library makes no judgment of good
-or bad fortune.
+`chart.parties` 给出体互、用互、变卦中的体党和用党："体党多而体势盛，用党多则体势衰。如卦体是金，而互变皆金，则是体之党多"。每个成员记录其五行与体卦、用卦五行的关系，`balance` 说明哪一党多。两党相当时，书中没有规则，所以 `balance` 为 `PartyBalance.EVEN`，不偏向任何一方。本库不断吉凶。
 
-`chart.seasonal_qi` 给出体、用、体互、用互、变卦在月令中的旺相休囚死及书中所说的盛衰；`chart.parties` 给出体党、用党
-及每一卦与体用的生克依据，党数相当时不作判断。
-
-For 观梅占, in 十二月 (丑, an earth month):
+观梅占，十二月（丑，土月）：
 ```python
 chart = icp.PlumBlossomDivinationEngine().interpret(cast)
 chart.month.label  # '丑'
@@ -122,38 +89,22 @@ chart.month.label  # '丑'
 chart.parties.balance.label  # '体党多'
 ```
 
-`chart.support` gives the trigrams among the same three whose phase generates the body (生体) or the use (生用).
-The book keeps this apart from the parties: a party has the same phase ("如卦体是金，而互变皆金，则是体之党多"), while
-its examples speak of generating trigrams on their own. In 观梅占 the use nuclear 巽木 strengthens the use 离火, which
-overcomes the body ("互中巽木，复三起离火，则克体之卦气盛"; other online copies read 复生离火 for 复三起离火), and
-the transformed use 艮土 helps the body ("变为艮土，兑金得生").
-In 西林寺牌额占 the use nuclear 坤 is in the use's party and still generates the body ("用互俱生体"). There is no
-balance of support: 体用论 counts the trigrams that generate the body ("生体多者则愈吉"), so `body_support` can be
-counted, together with `use_relation` for the use itself, but the book gives no rule for weighing the support of the body against that of the use.
+`chart.support` 给出同样这三卦中五行生体卦或生用卦者（生体、生用）。书中将此与党分开：党是五行相同（"如卦体是金，而互变皆金，则是体之党多"），而其卦例单独论及相生之卦。观梅占中，用互巽木生助用卦离火，离火克体（"互中巽木，复三起离火，则克体之卦气盛"；其他网上录本"复三起离火"作"复生离火"），变卦艮土生体（"变为艮土，兑金得生"）。西林寺牌额占中，用互坤属用党，却仍生体（"用互俱生体"）。生扶没有多寡的比较：体用论只数生体之卦（"生体多者则愈吉"），所以 `body_support` 可以计数，并结合用卦本身的 `use_relation`，但书中没有给出体卦所得生扶与用卦所得生扶如何权衡的规则。
 
-`chart.support` 给出生体、生用的互卦和变卦。党只算比和，生体生用另列，两者可以同时成立。
 ```python
 [(m.trigram, m.side.label) for m in chart.support.members]  # [('乾', '不生体用'), ('巽', '生用'), ('艮', '生体')]
 [role.label for role in chart.support.body_support]  # ['变卦']
 [role.label for role in chart.support.use_support]  # ['用互']
 ```
 
-## Images (八卦类象)
-`TrigramImage` gives what each trigram stands for, as 《梅花易数》卷一 lists it, and `chart.images` gives the images of
-the five trigrams of a chart. The book has three lists:
+## 八卦类象
+`TrigramImage` 给出《梅花易数》卷一所列各卦所象之物，`chart.images` 给出排盘中五卦的类象。书中有三份列表：
 
-- `cast_things`: 八卦万物属类 in 物卦起例, the things that give the upper trigram when a cast starts from what is
-  seen ("以物为上卦"), as 老人 gives 乾 and 牛 gives 坤.
-- `things`: 八卦类象.
-- `categories`: the later 八卦万物属类, by `ImageCategory` (天时, 地理, 人物, 人事, 身体, 时序, 动物, 静物 and so on).
-  Some categories, such as 婚姻 or 求名, are the book's readings for a matter of inquiry, often by season. They are
-  the book's text, and the library does not apply them.
+- `cast_things`：物卦起例中的八卦万物属类，即从所见之物起卦时定上卦之物（"以物为上卦"），如老人为乾、牛为坤。
+- `things`：八卦类象。
+- `categories`：其后的八卦万物属类，按 `ImageCategory` 分门（天时、地理、人物、人事、身体、时序、动物、静物等）。有些门类，如婚姻、求名，是书中对所占之事的断语，常分四季而论。它们是书中原文，本库不加应用。
 
-`TrigramImage` 按《梅花易数》卷一列出八卦类象：物卦起例的八卦万物属类、八卦类象，以及分门类的八卦万物属类。库只给出
-书中所列，不取象，不断卦。
-
-The library does not choose which image fits a question, and it reads nothing from the images. In 观梅占 the book
-takes 兑为少女 from the body and 巽为股 from the use nuclear:
+本库不选择哪一象切合所问，也不从类象中作任何解读。观梅占中，书中从体卦取兑为少女，从用互取巽为股：
 
 ```python
 chart = icp.PlumBlossomDivinationEngine().interpret(cast)
@@ -163,31 +114,16 @@ icp.TrigramImage.of("乾").cast_things[:7]  # ('天', '父', '老人', '官贵',
 chart.to_dict(images=True)["images"]  # the images by role; left out of to_dict() by default
 ```
 
-The text is from the Wikisource transcription of the book, an online copy, taken from a copy of its raw text on
-GitHub and converted to simplified characters. `TrigramImage.source()` names it and lists what was changed: items are
-split at 、 and 。 outside parentheses, empty items are dropped, and doubtful readings are kept as transcribed. The
-book lists no 动物 for 坎 and no 姓字 for 艮, so `get()` returns an empty tuple for them. The text is Chinese only,
-whatever the display language. The book ends the list with "右万物之象，庶事之多不止于此。占者宜各以其类而推之耳".
+文本来自维基文库的录本（一个网上版本），取自 GitHub 上该录本原始文本的副本，并转换为简体字。`TrigramImage.source()` 注明出处并列出所作的改动：在括号之外以"、"和"。"拆分条目，删去空条目，存疑的读法保留录文原样。书中坎没有列动物，艮没有列姓字，所以 `get()` 对它们返回空元组。无论显示语言为何，文本都只有汉语。书中在列表末尾说："右万物之象，庶事之多不止于此。占者宜各以其类而推之耳"。
 
-## Outside omens (外应)
-An outside omen is something met during the cast, read by its trigram or its phase and related to the body like a
-further use trigram. 《梅花易数》卷三 占卜十应诀: "外应者，外卦之应也。占卜之际，偶见外物之来者，即看其物属何卦。如火
-得离、水得坎之类……并看其卦与体卦生克比和之理，以决吉凶". Which trigram a thing belongs to is the reader's call;
-`TrigramImage` lists the book's images. A colour has a phase only ("五色不论卦象").
+## 外应
+外应是起卦时遇到的事物，按其所属之卦或五行来读，与体卦的关系如同另一个用卦。《梅花易数》卷三占卜十应诀："外应者，外卦之应也。占卜之际，偶见外物之来者，即看其物属何卦。如火得离、水得坎之类……并看其卦与体卦生克比和之理，以决吉凶"。某物属何卦由读者判断；`TrigramImage` 列出书中的类象。颜色只论五行（"五色不论卦象"）。
 
-`PlumBlossomOmen` records an omen as observed: its kind (`OmenKind`: 外应, 天时, 地理, 人事, 方卦, 动物, 静物, 声音,
-五色, 日应), what it was, its trigram or phase, whether it came toward the one who casts or went away (向背), whether
-it moved (动静) and whether it was the real thing or only its form (真生真克). `chart.omen_readings` gives how each
-omen relates to the body. The book reads the rest so, and the library makes no judgment from it:
+`PlumBlossomOmen` 记录所观察到的外应：种类（`OmenKind`：外应、天时、地理、人事、方卦、动物、静物、声音、五色、日应）、所见之物、所属之卦或五行、是向起卦者而来还是离去（向背）、是否在动（动静），以及是真物还是只有其形色（真生真克）。`chart.omen_readings` 给出每个外应与体卦的关系。其余各项书中如下论之，本库不据此作判断：
 
-- 向背: "其克体之卦，器物方来，其祸将至，去则祸散。其生体之卦，器物方来则吉，去则吉已过矣。其他应兆皆然".
-- 动静: "动而吉者，应吉之速；动而凶者，应凶之速；不动而应者，吉凶之末见也" (末 in the Wikisource transcription,
-  likely 未).
-- 真生真克: "真火能克金，形色则不能克", where what cannot overcome acts only lightly ("不能克则不顺而已"), and a lamp
-  is real fire but slight: "微细而轻，小不利耳".
-
-`PlumBlossomOmen` 记录外应：种类、所见之物、所属之卦或五行、向背、动静、真形。`chart.omen_readings` 给出每个外应与体卦的
-生克比和，不作吉凶判断。
+- 向背："其克体之卦，器物方来，其祸将至，去则祸散。其生体之卦，器物方来则吉，去则吉已过矣。其他应兆皆然"。
+- 动静："动而吉者，应吉之速；动而凶者，应凶之速；不动而应者，吉凶之末见也"（维基文库录本作"末"，疑为"未"）。
+- 真生真克："真火能克金，形色则不能克"，不能克者作用轻微（"不能克则不顺而已"）；灯是真火，但微弱："微细而轻，小不利耳"。
 
 ```python
 cast = icp.PlumBlossomCaster().from_thing("乾", "巽", icp.EarthlyBranch.Mao)  # 老人有忧色占, 姤之巽
@@ -199,42 +135,15 @@ chart = icp.PlumBlossomDivinationEngine().interpret(cast, omens=omens)  # 巽 is
 [(r.omen.thing, r.relation.label) for r in chart.omen_readings]  # [('老人', '克体'), ('黑衣', '生体')]
 ```
 
-Not covered: omens read by what they say rather than by a trigram (言语, 写字, and signs such as "鸦报灾，鹊报喜"); and
-from 复明方卦之应, the reading of the direction against the use trigram ("而以用卦参详"), the strength of a trigram by
-the direction it comes from ("水从坤、艮来，则坎之卦气衰"), and the rule that a direction which overcomes a trigram is
-not counted for it ("震、巽之方，不论坤、艮").
-With no omen the chart is read from the hexagrams alone, as 静占 says: "凡占在静室，无所闻见，则无外卦，即不论外卦".
+未涵盖：按其内容而非所属之卦来读的外应（言语、写字，以及"鸦报灾，鹊报喜"之类的征兆）；以及复明方卦之应中，以方位参照用卦（"而以用卦参详"）、按来向论卦气盛衰（"水从坤、艮来，则坎之卦气衰"），和方位克某卦则不以该卦论的规则（"震、巽之方，不论坤、艮"）。没有外应时只看卦，如静占所说："凡占在静室，无所闻见，则无外卦，即不论外卦"。
 
-## Timing of the outcome (应期)
-`chart.timing` gives four of the ways the book reads the timing. They are candidates, each with its rule, not one
-answer. The counts have no unit: the book counts days for what passes soon and months or years for what lasts
-("远者，以全卦之数为年期；近者，以全卦之数为月期。又近者，以全卦为日期也").
+## 应期
+`chart.timing` 给出书中推断应期的四种方法。它们是候选，各附其规则，而不是单一答案。各数没有单位：书中速应之事以日计，长久之事以月或年计（"远者，以全卦之数为年期；近者，以全卦之数为月期。又近者，以全卦为日期也"）。
 
-- `cast_total`: the cast total (成卦之数), and `cast_count` for the posture of the one who casts (端法):
-  "行则应速，以逐成卦之数，中分而取其半也。坐则事应迟，当倍其成卦之数而定之也。立则半迟半速，止以成卦之数定之可也".
-  `Posture` gives 1/2 for 行, 1 for 立 and 2 for 坐; the book gives no number for 走 and 卧 ("走则愈速，卧则愈迟").
-  卷二 先天后天论 keeps the rule to a cast from a thing and its direction (后天,
-  "后天则以卦数加时数，总之而分行卧坐立之迟速"), and reads a cast from numbers or the time (先天) by the qi of the
-  trigrams ("先天之卦，定事应之期，则取之卦气"). So `cast_count` is given only for a cast made by `from_thing()`, not
-  for a 先天 cast that adds the hour such as 邻夜扣门借物占. In 老人有忧色占 the total is 10 and the old man was met on
-  the road, so five days. The other examples count the total itself (少年 17, 牛 21, 鸡 10, 枯枝 10), although
-  枯枝坠地占 was cast while walking ("偶行至中途").
-- `whole_chart_total`: the whole chart total (全卦之数), for lasting things such as a house. 占卜克应之诀 says only
-  "于体用互变之中，视全卦之数", but its three houses fit the sum of the 先天 numbers of the six trigrams of the
-  original, nuclear and transformed hexagrams, which counts the body twice: 井之升 29 years, 丰之震 22, 益之中孚 31.
-  The five trigrams of 体用互变 alone give 24, 18 and 26, and the cast totals are 29, 27 and 44. 万物赋 may read 全卦
-  by the two trigrams of the original hexagram ("应远，则全卦相同……假如天地否卦，上天一而下地八"), which does not fit
-  the houses. For 乾为天 and 坤为地 it follows `PlumBlossomRules.pure_nuclear`.
-- `qi`: the branches and stems of the days, months and years of each trigram's qi (卦气之日) with its relation to
-  the body: "看卦中有生体之卦，则事应于生体卦气之日；有克体之卦，则事败于克体卦气之日". `number` is its 先天 number,
-  for the days a trigram that overcomes the body holds a good matter back ("若乾克体，阻一日，兑克体，阻二日之类推之")
-  and for the days of an outcome in 万物赋 ("巽五日而坤八日，离三朝而坎六朝"). The stems of each phase are those of
-  十天干, as 先天后天论 uses them: "乾、兑则应如庚、辛及申金之日".
-- `stage`: the use at once, the nuclear trigrams in the middle, the transformed use at the end
-  ("用为占之即应，互为中间之应，变为事占之终应").
-
-`chart.timing` 给出成卦之数（行立坐只用于后天物卦方卦起卦）、全卦之数、各卦卦气所值地支和天干及其与体卦的生克、
-用互变的先后。只列候选和依据，不定单一应期，年月日由读者按事之久暂选取。
+- `cast_total`：成卦之数；`cast_count` 再按起卦者的姿态（端法）计算："行则应速，以逐成卦之数，中分而取其半也。坐则事应迟，当倍其成卦之数而定之也。立则半迟半速，止以成卦之数定之可也"。`Posture` 中行为 1/2，立为 1，坐为 2；书中没有给出走和卧的数（"走则愈速，卧则愈迟"）。卷二先天后天论只把此法用于物卦方卦起卦（后天，"后天则以卦数加时数，总之而分行卧坐立之迟速"），而报数或年月日时起卦（先天）则看卦气（"先天之卦，定事应之期，则取之卦气"）。所以只有用 `from_thing()` 起的卦才给出 `cast_count`，加时数的先天卦（如邻夜扣门借物占）不给。老人有忧色占中，成卦之数为 10，老人是在路上遇见的，所以为五日。其他卦例都直接用成卦之数（少年 17、牛 21、鸡 10、枯枝 10），尽管枯枝坠地占是在行走中起卦的（"偶行至中途"）。
+- `whole_chart_total`：全卦之数，用于房屋等长久之事。占卜克应之诀只说"于体用互变之中，视全卦之数"，但书中三所房屋的卦例都与本卦、互卦、变卦六个经卦的先天数之和相合，其中体卦计了两次：井之升 29 年，丰之震 22 年，益之中孚 31 年。只取体用互变五卦则得 24、18、26，成卦之数则为 29、27、44。万物赋或以本卦的两经卦论全卦（"应远，则全卦相同……假如天地否卦，上天一而下地八"），这与房屋的卦例不合。乾为天、坤为地依 `PlumBlossomRules.pure_nuclear`。
+- `qi`：各卦卦气所值的日、月、年的地支和天干（卦气之日），及其与体卦的关系："看卦中有生体之卦，则事应于生体卦气之日；有克体之卦，则事败于克体卦气之日"。`number` 是其先天数，用于克体之卦阻滞好事的日数（"若乾克体，阻一日，兑克体，阻二日之类推之"），以及万物赋中应事的日数（"巽五日而坤八日，离三朝而坎六朝"）。各五行的天干即十天干所配，与先天后天论所用相同："乾、兑则应如庚、辛及申金之日"。
+- `stage`：用卦为即时之应，互卦为中间之应，变卦为最终之应（"用为占之即应，互为中间之应，变为事占之终应"）。
 
 ```python
 cast = icp.PlumBlossomCaster().from_thing("乾", "巽", icp.EarthlyBranch.Mao)  # 老人有忧色占
@@ -245,8 +154,7 @@ chart.timing.to_dict()["cast_count"]  # '5'; an odd total halved gives a fractio
 # [('巽', None, '寅卯'), ('乾', '克体', '申酉'), ('乾', '克体', '申酉'), ('乾', '克体', '申酉'), ('巽', '比和', '寅卯')]
 ```
 
-For 井之升, the house of the 田 family (屋宅之占诀), the whole chart total is 29, and the branches include the book's
-"亥子水年月日，当有进益" for the use 坎, "寅卯年当大快意，比和之气也" for the body 巽, and its warning for 兑:
+井之升，田家屋宅（屋宅之占诀），全卦之数为 29，所列地支中有书中对用卦坎所说的"亥子水年月日，当有进益"，对体卦巽所说的"寅卯年当大快意，比和之气也"，以及书中对兑的警示：
 
 ```python
 third = icp.PlumBlossomRules(three_number_line=icp.ThreeNumberLine.THIRD)
@@ -257,40 +165,25 @@ chart.whole_chart_total  # 29
 # [('巽', None, '寅卯'), ('坎', '生体', '亥子'), ('兑', '克体', '申酉'), ('离', '体生', '巳午'), ('坤', '体克', '辰戌丑未')]
 ```
 
-The book names the branches of a trigram's qi in two ways. 克应之诀 reads them by phase
-("看卦中有坤、艮，则断其辰、戌、丑、未之土月日"), and 占卦诀 by the trigram ("于八卦时序类决其日时"); 屋宅之占诀 has
-"酉年月日" for 兑 but "亥子水年月日" for 坎. 生产占 defines the qi of a trigram by 时序 ("于八卦时序之类次之"), while
-most worked readings go by phase, and 时序 also has entries by phase for 艮 and 坤 ("土年月日时", "辰戌丑未月").
-先天后天论 gives both ("乾、兑则应如庚、辛及申金之日，或坤为戌、亥之日时，兑为酉日时……或震取卯，巽取辰之类"), with
-戌亥, the branches of 乾, for 坤, probably an error of the text for 乾. `PlumBlossomRules.timing_branches` chooses, by
-phase by default. For 观梅占 and 牡丹占 the book reads the time from the trigrams rather than a count
-("午时者，离明之象", from the transformed use 离 of 姤之鼎), so the library does not pick one count or one time: it lists them.
+书中以两种方式指明卦气的地支。克应之诀按五行（"看卦中有坤、艮，则断其辰、戌、丑、未之土月日"），占卦诀按卦（"于八卦时序类决其日时"）；屋宅之占诀对兑说"酉年月日"，对坎却说"亥子水年月日"。生产占以时序定卦气（"于八卦时序之类次之"），而多数卦例按五行论，时序中艮和坤也有按五行的条目（"土年月日时"、"辰戌丑未月"）。先天后天论两种都有（"乾、兑则应如庚、辛及申金之日，或坤为戌、亥之日时，兑为酉日时……或震取卯，巽取辰之类"），其中坤为戌亥，而戌亥是乾的地支，可能是原文"乾"字之误。`PlumBlossomRules.timing_branches` 可作选择，默认按五行。观梅占和牡丹占中，书中从卦象而非从数读出时间（"午时者，离明之象"，取自姤之鼎的变卦离），所以本库不选定单一的数或时间，而是全部列出。
 
-Not covered: the numbers in 时序 ("一四九年月日时" for 乾); the years of a phase that no trigram of the chart has,
-which the book still reads, as in 丰之震: "虽不见坎，终是利水年"; and joining the 先天 and 后天 numbers for a far
-outcome ("卦数时类，应近而不能决诸远者，必合先后之卦数取诀可也").
+未涵盖：时序中的数（乾为"一四九年月日时"）；排盘中没有任何一卦属于的五行之年，书中仍会论及，如丰之震："虽不见坎，终是利水年"；以及远期应验时合先天、后天卦数（"卦数时类，应近而不能决诸远者，必合先后之卦数取诀可也"）。
 
-## Rules (规则)
-Where schools differ, `PlumBlossomRules` chooses:
+## 规则
+流派不同之处由 `PlumBlossomRules` 选择：
 
-| Rule | Default | Other choice |
+| 规则 | 默认 | 另一选择 |
 | --- | --- | --- |
-| `year_boundary` | 春节换年 (lunar year, as in the book) | 立春换年 |
+| `year_boundary` | 春节换年（农历年，同书中） | 立春换年 |
 | `leap_month` | 闰月按本月 | 闰月按下月 |
-| `day_boundary` | 子初换日 (23:00, as for `FourPillars`) | 子正换日 (midnight) |
+| `day_boundary` | 子初换日（23:00，同 `FourPillars`） | 子正换日（午夜） |
 | `three_number_line` | 总数取爻 | 第三数取爻 |
-| `numbers_add_hour` | `False` | `True` adds the hour branch number to the moving line |
-| `pure_nuclear` | 互其变卦 (乾为天 and 坤为地 take the nuclear hexagram of the transformed hexagram) | 乾坤自互 |
-| `month_basis` | 农历月 (the lunar month of the cast) | 节气月 (the month branch of the four pillars) |
-| `declining_season` | 受克为衰 (衰 is 死, as in 体用总诀) | 泄气为衰 (衰 is 休, as in the list 八卦旺衰 in other online copies) |
-| `timing_branches` | 五行取支 (the branches of the trigram's phase, as in 克应之诀) | 卦位取支 (the branches of the trigram's direction, as in 时序) |
+| `numbers_add_hour` | `False` | `True` 时动爻加上时支数 |
+| `pure_nuclear` | 互其变卦（乾为天、坤为地取变卦的互卦） | 乾坤自互 |
+| `month_basis` | 农历月（起卦的农历月） | 节气月（四柱的月支） |
+| `declining_season` | 受克为衰（衰为死，同体用总诀） | 泄气为衰（衰为休，同其他网上录本中的八卦旺衰表） |
+| `timing_branches` | 五行取支（卦之五行的地支，同克应之诀） | 卦位取支（卦之方位的地支，同时序） |
 
-In the Wikisource transcription 衰 is always the trigram that the month overcomes (死): 体用总诀 has
-"衰者，春坤、艮，秋震、巽，夏乾兑，冬离，四季之月坎是也", and 卷一 卦气衰 and 衰旺论 list the same trigrams. Other online copies
-have a list 八卦旺衰, "乾、兑旺于秋，衰于冬；震、巽旺于春，衰于夏；坤、艮旺于四季，衰于秋", where the trigram generates the
-month (休). It is not in the Wikisource transcription, and `GENERATES_SEASON` follows it.
-The book also does not say whether its seasons start with the lunar months or with the 节.
-Both month bases take the whole months 辰, 未, 戌 and 丑 as the earth months, not the last 18 days of each season.
+维基文库录本中，衰总是指被月令所克之卦（死）：体用总诀有"衰者，春坤、艮，秋震、巽，夏乾兑，冬离，四季之月坎是也"，卷一卦气衰和衰旺论所列之卦相同。其他网上录本有一份八卦旺衰表，"乾、兑旺于秋，衰于冬；震、巽旺于春，衰于夏；坤、艮旺于四季，衰于秋"，其中衰为生月令之卦（休）。维基文库录本中没有这份表，`GENERATES_SEASON` 依此表。书中也没有说四季是从农历月开始还是从节开始。两种月份依据都把辰、未、戌、丑整月作为土月，而不是每季最后 18 天。
 
-`Hexagram.from_datetime()` is a different method (八字起卦): it uses the branches of the four pillars, with the month
-branch and the 立春 year. It is unchanged.
+`Hexagram.from_datetime()` 是另一种方法（八字起卦）：它用四柱的地支，取月支，并以立春换年。此方法不变。

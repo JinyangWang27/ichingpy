@@ -1,4 +1,4 @@
-# Sexagenary Cycle (天干地支)
+# 天干地支
 
 ```python
 import ichingpy as icp

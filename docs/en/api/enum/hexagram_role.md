@@ -1,0 +1,1 @@
+::: ichingpy.enum.role.HexagramRole

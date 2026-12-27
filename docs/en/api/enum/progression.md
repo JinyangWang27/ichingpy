@@ -1,0 +1,1 @@
+::: ichingpy.enum.progression.Progression

@@ -50,7 +50,7 @@ Python 3.12 or later is required. When upgrading from an earlier version, see th
 
 ## Help
 
-See the [documentation](https://jinyangwang27.github.io/ichingpy/) for more details.
+See the [documentation](https://jinyangwang27.github.io/ichingpy/en/) for more details.
 
 ## Examples
 
@@ -145,7 +145,7 @@ Pass `useful_god=icp.SixRelative.WEALTH` (or another relative, or 世 or 应) to
 and 仇神, and choose a line when it appears twice (两现). With both pillars, the chart also judges whether the 元神
 and 忌神 can act. Each judgment, here and for the hidden lines, is 有效, 无效, 规则冲突 or 依据不足; a conflict is
 settled only where the book or one of its examples settles it. See
-[Readings and charts](https://jinyangwang27.github.io/ichingpy/examples/readings/).
+[Readings and charts](https://jinyangwang27.github.io/ichingpy/en/examples/readings/).
 
 ### Plum Blossom chart (梅花易数)
 
@@ -183,7 +183,7 @@ chart.timing.cast_total, chart.timing.cast_count
 ```
 
 `chart.timing` lists candidates for the timing with their rules, not one answer. Casts from two or three numbers use
-`from_numbers()`. See [Plum Blossom](https://jinyangwang27.github.io/ichingpy/examples/plum_blossom/) for the
+`from_numbers()`. See [Plum Blossom](https://jinyangwang27.github.io/ichingpy/en/examples/plum_blossom/) for the
 strength by season, the images, the outside omens and `PlumBlossomRules`.
 
 ### Export to JSON

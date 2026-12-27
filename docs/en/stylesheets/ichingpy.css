@@ -1,0 +1,90 @@
+/* The colours and home page of the lunar-lite site
+   (https://jinyangwang27.github.io/lunar-lite-rs/), so the two read as one family. */
+
+/* Indigo for buttons, links and the current tab; vermilion, as in the red of
+   printed almanacs, for the title and headings. */
+:root,
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #2b4c7e;
+  --md-primary-fg-color--light: #4a6fa5;
+  --md-primary-fg-color--dark: #1d3557;
+  --md-primary-bg-color: #fff;
+  --md-accent-fg-color: #b22222;
+  --md-typeset-a-color: #2b4c7e;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #8fb3e8;
+  --md-primary-fg-color--light: #b3cdf2;
+  --md-primary-fg-color--dark: #6d93cc;
+  --md-primary-bg-color: #14161a;
+  --md-accent-fg-color: #e0605a;
+  --md-typeset-a-color: #8fb3e8;
+}
+
+.md-typeset a:hover {
+  color: var(--md-accent-fg-color);
+}
+
+/* The theme marks the current page in the accent colour; keep red for the
+   title and headings. */
+.md-nav--primary .md-nav__item .md-nav__link--active {
+  color: var(--md-primary-fg-color);
+  background: color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent);
+}
+
+.md-typeset h2 {
+  border-left: 3px solid var(--md-accent-fg-color);
+  padding-left: 0.5rem;
+}
+
+/* mkdocstrings puts each class under an h2; the bar is for the prose headings. */
+.md-typeset h2.doc-heading {
+  border-left: none;
+  padding-left: 0;
+}
+
+/* Home page. */
+.hero {
+  text-align: center;
+  padding: 3rem 0 2rem;
+}
+
+.md-typeset .hero h1 {
+  color: var(--md-accent-fg-color);
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.hero .headerlink {
+  display: none;
+}
+
+/* The tagline, not the paragraphs of buttons and badges below it. */
+.hero h1 + p {
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+/* The badges, side by side under the buttons. */
+.md-typeset .hero .badges {
+  margin-top: 1.5rem;
+}
+
+.md-typeset .hero .badges img {
+  margin: 0 0.15rem;
+}
+
+/* Four cards: two by two rather than three and one. */
+@media screen and (min-width: 45em) {
+  .md-typeset .grid.cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.md-typeset .grid.cards a {
+  text-decoration: none;
+}

@@ -6,10 +6,10 @@ hide: [navigation, toc]
 
 # IChingPy
 
-An object-oriented Python library for working with the **I-Ching** (周易) with type annotations:<br>
-hexagrams, the Four Pillars, I-Ching readings, and Six Lines and Plum Blossom charts.
+面向对象、带类型标注的**周易** Python 库：<br>
+卦象、四柱八字、周易解卦、六爻排盘和梅花易数排盘。
 
-[Get started](install.md){ .md-button .md-button--primary }
+[快速开始](install.md){ .md-button .md-button--primary }
 [GitHub](https://github.com/JinyangWang27/ichingpy){ .md-button }
 
 <p class="badges" markdown>
@@ -23,57 +23,52 @@ hexagrams, the Four Pillars, I-Ching readings, and Six Lines and Plum Blossom ch
 
 <div class="grid cards" markdown>
 
--   :lucide-layers: **[Hexagrams and Four Pillars](examples/hexagram_generation.md)**
+-   :lucide-layers: **[卦象与四柱](examples/hexagram_generation.md)**
 
     ---
 
-    Cast a hexagram from yarrow stalks, three coins or a datetime, and get the
-    Four Pillars (八字) of a moment with exact solar terms:
-    [Datetime to FourPillars](examples/four_pillars.md).
+    用蓍草、铜钱或时间起卦，并按准确的节气时刻求某一时刻的八字：[公历时间转八字](examples/four_pillars.md)。
 
--   :lucide-book-open: **[I-Ching readings (解卦)](examples/readings.md)**
+-   :lucide-book-open: **[周易解卦](examples/readings.md)**
 
     ---
 
-    The texts of the hexagram and its changing lines, in Chinese or in James
-    Legge's public-domain English translation (1882).
+    本卦及其动爻的经文，可用汉语，也可用理雅各（James Legge）1882 年的公有领域英译本。
 
--   :lucide-scroll-text: **[Six Lines charts (六爻)](examples/six_line_engine.md)**
-
-    ---
-
-    Stems and branches, the six relatives and spirits, void, clashes and
-    combinations and the useful god, following 《增删卜易》.
-
--   :lucide-flower-2: **[Plum Blossom charts (梅花易数)](examples/plum_blossom.md)**
+-   :lucide-scroll-text: **[六爻排盘](examples/six_line_engine.md)**
 
     ---
 
-    Body and use, the strength by season, images, outside omens and timing,
-    with the worked examples of 《梅花易数》 as tests.
+    依《增删卜易》装干支，排六亲、六神，论旬空、冲合与用神。
+
+-   :lucide-flower-2: **[梅花易数排盘](examples/plum_blossom.md)**
+
+    ---
+
+    体用、卦气旺衰、八卦类象、外应与应期，以《梅花易数》书中的卦例作为测试。
 
 </div>
 
-## Installation
+## 安装
 
 ```bash
 pip install ichingpy
 ```
 
-Python 3.12 or later is required. See [Installation](install.md) for the dependencies.
+需要 Python 3.12 或更高版本。依赖见[安装](install.md)。
 
-## Features
+## 特点
 
-- Hexagram generation from yarrow stalks, three coins or a datetime: [Hexagram generation](examples/hexagram_generation.md)
-- Four Pillars with exact solar terms: [Datetime to FourPillars](examples/four_pillars.md)
-- I-Ching readings and Six Lines charts: [Readings and charts](examples/readings.md)
-- Plum Blossom charts (梅花易数) with body and use, the strength by season, images, outside omens and timing: [Plum Blossom](examples/plum_blossom.md)
-- Results as plain data: [Export to JSON](examples/export.md)
-- Chinese and English can be used as the display language. The English I-Ching texts are James Legge's public-domain translation (1882): [Readings and charts](examples/readings.md)
+- 用蓍草、铜钱或时间起卦：[起卦](examples/hexagram_generation.md)
+- 按准确的节气时刻排四柱：[公历时间转八字](examples/four_pillars.md)
+- 周易解卦与六爻排盘：[解卦与排盘](examples/readings.md)
+- 梅花易数排盘，包括体用、卦气旺衰、八卦类象、外应与应期：[梅花易数](examples/plum_blossom.md)
+- 结果可导出为普通数据：[导出为 JSON](examples/export.md)
+- 显示语言支持汉语和英语，周易英文经文用理雅各 1882 年的公有领域英译本：[解卦与排盘](examples/readings.md)
 
-## IChingPy examples
+## IChingPy 示例
 
-To see IChingPy at work, let's start with a simple example, creating a hexagram from a datetime.
+先从一个简单的例子开始：用时间起卦。
 
 ```python
 from datetime import datetime
@@ -96,12 +91,12 @@ hexagram
 """
 ```
 
-Create a Kou Hexagram (Coming to meet, 天风姤)
+创建一个天风姤卦
 ```python
 gou = icp.Hexagram.from_binary([2, 1, 1, 1, 1, 1]) 
 ```
 
-Create an assigner (创建一个干支装卦器)
+创建一个干支装卦器
 ```python
 assigner = icp.SixLinesDivinationEngine()
 assigner.execute(gou) 
@@ -116,7 +111,7 @@ gou
 父母 辛 丑土 -- -- 世
 """
 ```
-Switch display language to English
+切换显示语言至英语
 ```python
 icp.set_language("en")
 gou
@@ -130,15 +125,13 @@ PARENTS  Xin  (8) Chou (2 ) EARTH -- -- SUBJECT
 """
 ```
 
-## What is I-Ching (the Book of Changes)?
-The I-Ching is an ancient Chinese book of 64 hexagrams, each made of six lines that are solid (yang) or broken (yin).
+## 什么是周易？
+《周易》是一部中国古书，共六十四卦，每卦由六爻组成，爻分阳爻（实线）和阴爻（断线）。
 
-## Motivation and Goal
+## 缘起与目标
 
-Most applications (mostly divination methods) of the I-Ching are considered as superstitious. 
-In Chinese, "superstitious" is defined as: to believe blindly.
-This library demonstrates applications often regarded as superstitious, leaving it up to you to decide whether to believe in them or not.
+周易的大多数应用（主要是占卜）被视为迷信。汉语中，"迷信"的意思是盲目相信。本库展示这些常被视为迷信的应用，信与不信由你自己决定。
 
-These applications involve complicated logic. This library implements it in such a way that a proficient Python developer can easily understand how to perform the divination by just reading the code.
+这些应用的逻辑很复杂。本库的实现力求让熟练的 Python 开发者只读代码就能明白如何占卜。
 
-Background knowledge: How to pair [Heavenly Stems](https://en.wikipedia.org/wiki/Heavenly_Stems) and [Earthly Branches](https://en.wikipedia.org/wiki/Earthly_Branches) to [Sexagenary Cycle](https://en.wikipedia.org/wiki/Sexagenary_cycle)?
+背景知识：[天干](https://zh.wikipedia.org/wiki/天干)与[地支](https://zh.wikipedia.org/wiki/地支)如何组合成[六十甲子](https://zh.wikipedia.org/wiki/干支)？

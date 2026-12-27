@@ -1,13 +1,13 @@
-# Six Line Divination (六爻占卜)
+# 六爻占卜
 
 
-Create a Kou Hexagram (Coming to meet, 天风姤)
+创建一个天风姤卦
 ```python
 import ichingpy as icp
 gou = icp.Hexagram.from_binary([2, 1, 1, 1, 1, 1]) 
 ```
 
-Create an assigner (创建一个干支装卦器), the default display language is Chinese.
+创建一个干支装卦器，默认显示语言为汉语。
 ```python
 assigner = icp.SixLinesDivinationEngine()
 assigner.execute(gou) 
@@ -22,7 +22,7 @@ gou
 父母 辛 丑土 -- -- 世
 """
 ```
-Switch display language to English
+切换显示语言至英语
 ```python
 icp.set_language("en")
 gou
@@ -36,4 +36,4 @@ PARENTS  Xin  (8) Chou (2 ) EARTH -- -- SUBJECT
 """
 ```
 
-`execute()` changes what the hexagram displays. For a separate, read-only chart with spirits (六神) and void lines (空亡), see [Readings and charts](readings.md).
+`execute()` 会改变卦象的显示内容。如需另行生成只读的排盘，并带六神和空亡，见[解卦与排盘](readings.md)。

@@ -1,0 +1,173 @@
+# The English documentation site, at /ichingpy/en/. The Chinese site, the
+# default at /ichingpy/, is zensical.toml; see there for how to build both.
+
+[project]
+site_name = "IChingPy"
+site_description = "An object-oriented Python library for working with the I-Ching with type annotations"
+site_url = "https://jinyangwang27.github.io/ichingpy/en/"
+repo_name = "JinyangWang27/ichingpy"
+repo_url = "https://github.com/JinyangWang27/ichingpy"
+docs_dir = "docs/en"
+site_dir = "site/en"
+extra_css = ["stylesheets/ichingpy.css"]
+nav = [
+  { "Get Started" = [
+    { "Welcome to IChingPy" = "index.md" },
+    { "Installation" = "install.md" },
+  ] },
+  { "Examples" = [
+    { "Hexagram generation (起卦)" = "examples/hexagram_generation.md" },
+    { "Readings and charts (解卦与排盘)" = "examples/readings.md" },
+    { "Six Line Divination (六爻占卜)" = "examples/six_line_engine.md" },
+    { "Plum Blossom (梅花易数)" = "examples/plum_blossom.md" },
+    { "Datetime to FourPillars (公历时间转八字)" = "examples/four_pillars.md" },
+    { "SexagenaryCycle (天干地支)" = "examples/sexagenary_cycle.md" },
+    { "Export to JSON (导出为 JSON)" = "examples/export.md" },
+  ] },
+  { "API Documentation" = [
+    { "Enum" = [
+      { "HeavenlyStem" = "api/enum/stem.md" },
+      { "EarthlyBranch" = "api/enum/branch.md" },
+      { "FivePhase" = "api/enum/five_phase.md" },
+      { "MixEnum" = "api/enum/mixed_enum.md" },
+      { "LineStatus" = "api/enum/line_status.md" },
+      { "SeasonalStrength" = "api/enum/seasonal_strength.md" },
+      { "SixSpirit" = "api/enum/six_spirit.md" },
+      { "SixRelative" = "api/enum/six_relative.md" },
+      { "HexagramRole" = "api/enum/hexagram_role.md" },
+      { "DayClash" = "api/enum/day_clash.md" },
+      { "VoidKind" = "api/enum/void_kind.md" },
+      { "GrowthStage" = "api/enum/growth_stage.md" },
+      { "PhaseRelation" = "api/enum/phase_relation.md" },
+      { "ChangeRelation" = "api/enum/change_relation.md" },
+      { "Progression" = "api/enum/progression.md" },
+      { "Recitation" = "api/enum/recitation.md" },
+      { "Combination" = "api/enum/combination.md" },
+      { "HexagramHarmony" = "api/enum/hexagram_harmony.md" },
+      { "LoneLine" = "api/enum/lone_line.md" },
+      { "ClashCombination" = "api/enum/clash_combination.md" },
+      { "GodRole" = "api/enum/god_role.md" },
+      { "GodCondition" = "api/enum/god_condition.md" },
+      { "UsefulSource" = "api/enum/useful_source.md" },
+      { "RuleOutcome" = "api/enum/rule_outcome.md" },
+      { "FlyingRelation" = "api/enum/flying_relation.md" },
+      { "HiddenEmergence" = "api/enum/hidden_emergence.md" },
+      { "CastMethod" = "api/enum/cast_method.md" },
+      { "TrigramPosition" = "api/enum/trigram_position.md" },
+      { "BodyUseRelation" = "api/enum/body_use_relation.md" },
+      { "TrigramRole" = "api/enum/trigram_role.md" },
+      { "SeasonalVigor" = "api/enum/seasonal_vigor.md" },
+      { "PartySide and PartyBalance" = "api/enum/party.md" },
+      { "SupportSide" = "api/enum/support.md" },
+      { "ImageCategory" = "api/enum/image_category.md" },
+      { "OmenKind, OmenBearing and OmenForce" = "api/enum/omen.md" },
+      { "Posture" = "api/enum/posture.md" },
+      { "TimingStage" = "api/enum/timing_stage.md" },
+    ] },
+    { "Model" = [
+      { "FourPillars" = "api/model/four_pillars.md" },
+      { "Line" = "api/model/line.md" },
+      { "Trigram" = "api/model/trigram.md" },
+      { "Hexagram" = "api/model/hexagram.md" },
+      { "SexagenaryCycle" = "api/model/sexagenary_cycle.md" },
+      { "Interpretations" = [
+        { "BaseInterpretation" = "api/model/interpretation/base.md" },
+        { "Line" = [
+          { "SixLineLineInterpretation" = "api/model/interpretation/line/six_line_line.md" },
+        ] },
+      ] },
+    ] },
+    { "Divination" = [
+      { "base" = "api/divination/base.md" },
+      { "IChing" = "api/divination/iching.md" },
+      { "IChingReading" = "api/divination/iching_reading.md" },
+      { "SixLines" = "api/divination/six_lines.md" },
+      { "SixLinesChart" = "api/divination/six_lines_chart.md" },
+      { "SixLinesRules" = "api/divination/six_lines_rules.md" },
+      { "PlumBlossomCast" = "api/divination/plum_blossom_cast.md" },
+      { "PlumBlossomRules" = "api/divination/plum_blossom_rules.md" },
+      { "PlumBlossom" = "api/divination/plum_blossom.md" },
+      { "PlumBlossomChart" = "api/divination/plum_blossom_chart.md" },
+      { "TrigramImage" = "api/divination/plum_blossom_images.md" },
+      { "PlumBlossomOmen" = "api/divination/plum_blossom_omens.md" },
+      { "PlumBlossomTiming" = "api/divination/plum_blossom_timing.md" },
+    ] },
+  ] },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "content.code.annotate",
+  "content.code.copy",
+  "content.tabs.link",
+  "navigation.footer",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.instant.preview",
+  "navigation.instant.progress",
+  "navigation.path",
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[project.theme.icon]
+logo = "material/yin-yang"
+repo = "fontawesome/brands/github"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[[project.extra.alternate]]
+name = "中文"
+link = "https://jinyangwang27.github.io/ichingpy/"
+lang = "zh"
+
+[[project.extra.alternate]]
+name = "English"
+link = "https://jinyangwang27.github.io/ichingpy/en/"
+lang = "en"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+toc.title = "Page contents"
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.extra = {}
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.tabbed.alternate_style = true
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["src"]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+docstring_style = "google"
+show_root_heading = true
+show_root_full_path = false
+
+# Zensical splits Chinese into words only when the site language is Chinese,
+# so start a new word at each Han character: the default separator plus one
+# lookahead. (A lookbehind would break all search in Safari before 16.4.)
+[project.plugins.search]
+separator = '[\s\-_,:!=\[\]()\\"`/]+|\.(?!\d)|(?=\p{Script=Han})'
